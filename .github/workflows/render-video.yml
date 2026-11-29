@@ -146,7 +146,7 @@ jobs:
           echo "video_codec=$VCODEC"
           echo "audio_codec=$ACODEC"
           echo "frames=$FRAMES"
-          ffprobe -v muted -show_entries format=duration,size:stream=codec_name,codec_type,width,height,r_frame_rate,nb_read_frames,sample_rate,channels -of json out/video.mp4 > out/ffprobe.json
+          ffprobe -v error -show_entries format=duration,size:stream=codec_name,codec_type,width,height,r_frame_rate,nb_read_frames,sample_rate,channels -of json out/video.mp4 > out/ffprobe.json
           {
             echo "## Render result"
             echo ""
