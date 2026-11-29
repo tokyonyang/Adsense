@@ -1,0 +1,185 @@
+name: Render blog short video
+
+# 블로그 글 요약 JSON → 1080x1920 쇼츠 MP4 (Remotion + 한국어 AI 나레이션)
+# 기존 애드센스 자동화에는 손대지 않고 video-studio/ 디렉터리에서만 동작합니다.
+#
+# v2 변경점
+#  - 나레이션: edge-tts(ko-KR-SunHiNeural) 로 문장 3개를 음성으로 만들고, 실제 음성 길이에 장면 길이를 맞춤
+#  - 배경 패드/효과음: scripts/prepare_audio.py 가 numpy 로 합성 (외부 음원 없음)
+#  - 폰트: public/fonts 의 Pretendard woff2 사용 → 로컬/CI 결과 동일
+#  - TTS 가 네트워크 문제로 실패하면 커밋된 public/audio/voice-*.mp3 로 자동 폴백
+
+on:
+  workflow_dispatch:
+    inputs:
+      props_file:
+        description: "video-studio/ 기준 props JSON 경로 (props_json 이 비어 있을 때 사용)"
+        required: false
+        default: "props/sample.json"
+      props_json:
+        description: "인라인 props JSON (값이 있으면 props_file 보다 우선)"
+        required: false
+        default: ""
+      preview_frames:
+        description: "PNG로 뽑을 프레임 번호 (쉼표 구분, 비우면 장면별 자동 계산)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: video-studio
+
+jobs:
+  render:
+    name: Remotion render → MP4
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Chromium libs and FFmpeg
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          # Chromium 런타임 라이브러리. Ubuntu 24.04는 일부 패키지가 *t64 로 바뀌었다.
+          sudo apt-get install -y --no-install-recommends \
+            libnss3 libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 libdrm2 \
+            libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 \
+            libgbm1 libasound2t64 libpango-1.0-0 libcairo2 libglib2.0-0t64 \
+            || sudo apt-get install -y --no-install-recommends \
+            libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 \
+            libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 \
+            libgbm1 libasound2 libpango-1.0-0 libcairo2 libglib2.0-0
+          echo "--- ffmpeg:"
+          ffmpeg -version | head -1
+
+      - name: Setup Python (for edge-tts narration)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+          fi
+          node -e "console.log('remotion', require('remotion/package.json').version, '| cli', require('@remotion/cli/package.json').version, '| react', require('react/package.json').version)"
+
+      - name: Install narration tooling
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet --disable-pip-version-check edge-tts==7.3.1 numpy
+
+      - name: Resolve props
+        env:
+          PROPS_FILE: ${{ inputs.props_file }}
+          PROPS_JSON: ${{ inputs.props_json }}
+        run: |
+          if [ -n "${PROPS_JSON}" ]; then
+            printf '%s' "${PROPS_JSON}" > props.resolved.json
+            echo "props source: inline props_json"
+            echo "PROPS_SOURCE=inline props_json" >> "$GITHUB_ENV"
+          else
+            cp "${PROPS_FILE:-props/sample.json}" props.resolved.json
+            echo "props source: ${PROPS_FILE:-props/sample.json}"
+            echo "PROPS_SOURCE=${PROPS_FILE:-props/sample.json}" >> "$GITHUB_ENV"
+          fi
+          node -e "const p=require('./props.resolved.json'); console.log('hook:', p.hookTop, p.hookBigNumber, p.hookUnit); console.log('cards:', p.cards.length); console.log('narration:', Boolean(p.narration))"
+
+      - name: Prepare narration, BGM and scene timing
+        run: |
+          # 1차: 새 나레이션 생성 + props.resolved.json 의 audio(장면별 초) 갱신
+          # 2차(실패 시): 커밋된 public/audio/voice-*.mp3 재사용
+          .venv/bin/python scripts/prepare_audio.py --props props.resolved.json \
+            || .venv/bin/python scripts/prepare_audio.py --props props.resolved.json --no-tts
+
+      - name: Ensure Chrome headless shell
+        run: npx remotion browser ensure
+
+      - name: Render MP4
+        run: |
+          mkdir -p out
+          npx remotion render BlogShorts out/video.mp4 \
+            --props=props.resolved.json \
+            --concurrency=2 \
+            --log=info
+
+      - name: Export PNG previews
+        env:
+          FRAMES: ${{ inputs.preview_frames }}
+          AUTO_FRAMES: ${{ env.PREVIEW_FRAMES }}
+        run: |
+          LIST_RAW="${FRAMES:-${AUTO_FRAMES:-240,700,1095}}"
+          IFS=',' read -ra LIST <<< "${LIST_RAW}"
+          for f in "${LIST[@]}"; do
+            f="$(echo "$f" | tr -d '[:space:]')"
+            [ -n "$f" ] || continue
+            npx remotion still BlogShorts "out/frame-${f}.png" \
+              --frame="$f" \
+              --props=props.resolved.json
+          done
+          ls -la out
+
+      - name: Verify output
+        run: |
+          test -s out/video.mp4 || { echo "::error::video-studio/out/video.mp4 is missing or empty"; exit 1; }
+          SIZE=$(stat -c%s out/video.mp4)
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/video.mp4)
+          RES=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 out/video.mp4)
+          VCODEC=$(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 out/video.mp4)
+          ACODEC=$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 out/video.mp4)
+          FRAMES=$(ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of csv=p=0 out/video.mp4)
+          echo "size_bytes=$SIZE"
+          echo "duration_s=$DUR"
+          echo "resolution=$RES"
+          echo "video_codec=$VCODEC"
+          echo "audio_codec=$ACODEC"
+          echo "frames=$FRAMES"
+          ffprobe -v muted -show_entries format=duration,size:stream=codec_name,codec_type,width,height,r_frame_rate,nb_read_frames,sample_rate,channels -of json out/video.mp4 > out/ffprobe.json
+          {
+            echo "## Render result"
+            echo ""
+            echo "| 항목 | 값 |"
+            echo "| --- | --- |"
+            echo "| props | ${PROPS_SOURCE:-props/sample.json} |"
+            echo "| MP4 크기 | $(du -h out/video.mp4 | cut -f1) (${SIZE} bytes) |"
+            echo "| 길이 | ${DUR} s |"
+            echo "| 해상도 | ${RES} |"
+            echo "| 비디오 | ${VCODEC} |"
+            echo "| 오디오 | ${ACODEC:-없음} |"
+            echo "| 프레임 수 | ${FRAMES} |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$SIZE" -lt 100000 ]; then
+            echo "::error::video.mp4 is suspiciously small (${SIZE} bytes)"
+            exit 1
+          fi
+          if [ -z "$ACODEC" ]; then
+            echo "::error::video.mp4 has no audio stream — 나레이션/효과음이 빠졌습니다 (prepare_audio 단계 확인)"
+            exit 1
+          fi
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: blog-short-render
+          path: |
+            video-studio/out/video.mp4
+            video-studio/out/frame-*.png
+            video-studio/out/ffprobe.json
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Debug listing on failure
+        if: failure()
+        run: ls -la out || true
