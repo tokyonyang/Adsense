@@ -1,0 +1,29 @@
+{
+  "entries": {
+    "voice-1.mp3": {
+      "bytes": 52992,
+      "chars": 63,
+      "hash": "f09f028aa59ac3c0f42b14e7d031cb8f27dd672d5e1a1f32a8eecbeb144f301a",
+      "rate": "+10%",
+      "text": "퇴직금 1억 원을 일시금으로 받으면 세금은 667만 원. IRP에 넣으면 30% 감면이라는 말, 절반만 맞습니다.",
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "voice-2.mp3": {
+      "bytes": 81792,
+      "chars": 95,
+      "hash": "43ac4ec9980b76a840d21f6c1b6a8fbd3634866c29799c923e5f155fa3074b26",
+      "rate": "+10%",
+      "text": "같은 1억, 받는 방식에 따라 세금이 갈립니다. 일시금 667만 원. 연금으로 10년 안에 나눠 받으면 467만 원. 21년차 이후까지 받으면 334만 원까지 줄어듭니다.",
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "voice-3.mp3": {
+      "bytes": 73584,
+      "chars": 83,
+      "hash": "15348cc194bcfce0907bb906634bc381f00323060259dfa33850c1882c8e4b46",
+      "rate": "+10%",
+      "text": "세금만 보면 오래 받는 게 유리합니다. 다만 21년차 감면까지는 한 달 50만 원씩 20년이 넘게 필요합니다. 전체 계산표는 디깅스팟에서 확인하세요.",
+      "voice": "ko-KR-SunHiNeural"
+    }
+  },
+  "version": 1
+}

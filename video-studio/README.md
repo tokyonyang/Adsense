@@ -45,6 +45,8 @@ python3 -m pip install edge-tts numpy
 1. `props.narration` 의 문장 3개(훅 / 비교 / 정리)를 **edge-tts** 로 합성 → `public/audio/voice-1~3.mp3`
    - 기본 보이스 `ko-KR-SunHiNeural`, 속도 `+10%` (props 에서 바꿀 수 있음)
    - API 키 없이 동작하고, 네트워크/서비스 오류 시 **커밋된 mp3 를 그대로 사용**합니다(`--no-tts` 로 강제).
+   - **문장이 바뀌면 자동으로 다시 만듭니다.** 보이스·속도·문장을 SHA-256 지문으로 만들어 `public/audio/voice-hashes.json` 에 남기고, 지금 props 의 지문과 다르면 `--force-tts` 없이도 재생성합니다. 지문이 같으면 `(kept)` 로 빠르게 지나갑니다 — 그래서 새 글 props 로 워크플로를 돌려도 이전 글의 음성이 섞이지 않습니다.
+   - TTS 가 실패해 기존 mp3 로 폴백하면 로그와 Actions Step Summary(`⚠️` 줄)에 경고가 남고, 그 파일의 지문은 갱신하지 않아 다음 실행에서 같은 문장으로 다시 시도합니다. `--no-tts` 로 돌릴 때 지금 나레이션과 음성이 어긋나 있으면 역시 경고합니다.
 2. 배경 패드 `bgm.wav`(16초 루프, Am9–Fmaj7–Cmaj7–G6)와 효과음 `sfx-whoosh / sfx-pop / sfx-chime` 을 numpy 로 합성합니다. 외부 음원·라이선스 없음.
 3. ffprobe 로 실제 음성 길이를 재서 `props.audio.voice[].seconds` 를 채웁니다.
 4. 장면 길이 = `앞 여백 12f + 음성 길이 + 뒤 여백 20f` (최소 84f) → 나레이션이 끝나면 다음 장면으로 넘어갑니다.

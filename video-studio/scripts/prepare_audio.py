@@ -2,6 +2,9 @@
 """블로그 쇼츠 오디오 준비 스크립트.
 
 1) props 의 `narration` 문장 3개(훅 / 비교 / 정리)를 edge-tts 로 한국어 TTS 생성 → public/audio/voice-N.mp3
+   - 보이스·속도·문장을 SHA-256 으로 지문내어 public/audio/voice-hashes.json 에 기록한다.
+     기록과 다르면(= 다른 블로그 글 props) --force-tts 없이도 자동으로 다시 만든다.
+   - TTS 가 네트워크 문제로 실패할 때만 기존 mp3 를 그대로 쓴다(그 사실을 경고로 남긴다).
 2) 배경 패드(bgm.wav)와 전환 효과음(whoosh / pop / chime)을 numpy 로 합성 (외부 음원 없음)
 3) ffprobe 로 실제 음성 길이를 재서 props 의 `audio` 블록(장면별 초)을 채워 넣는다.
 4) 장면 길이/총 프레임/미리보기 프레임을 계산해 출력한다 (src/timeline.ts 와 같은 식).
@@ -13,6 +16,7 @@
 import argparse
 import asyncio
 import glob
+import hashlib
 import json
 import math
 import os
@@ -24,6 +28,9 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AUDIO_DIR = os.path.join(ROOT, "public", "audio")
+HASH_FILE = os.path.join(AUDIO_DIR, "voice-hashes.json")
+HASH_VERSION = 1
+MIN_MP3_BYTES = 2000
 
 FPS = 30
 LEAD_FRAMES = 12   # 장면 시작 후 음성 시작까지 여백
@@ -68,32 +75,124 @@ async def _tts_one(text, out_path, voice, rate):
     os.replace(tmp, out_path)
 
 
-def synth_voice(texts, voice, rate, force, retries=3):
-    """실패해도 기존 mp3 가 있으면 그대로 쓴다(오프라인 러너 대비)."""
+# ------------------------------------------------------- TTS 지문(hash) 기록
+def voice_hash(voice, rate, text):
+    """같은 음성이 나오는 조건(보이스·속도·문장)을 하나의 지문으로 묶는다."""
+    payload = json.dumps({"voice": voice, "rate": rate, "text": text}, ensure_ascii=False, sort_keys=True)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def load_hashes():
+    hashes = {"version": HASH_VERSION, "entries": {}}
+    if not os.path.exists(HASH_FILE):
+        return hashes
+    try:
+        with open(HASH_FILE, encoding="utf-8") as f:
+            raw = json.load(f)
+    except (OSError, json.JSONDecodeError) as exc:
+        print(
+            f"[warn] voice-hashes.json 을 읽지 못했습니다({exc}). 기존 mp3 는 문장 확인이 안 되므로 다시 만듭니다.",
+            file=sys.stderr,
+        )
+        return hashes
+    entries = raw.get("entries") if isinstance(raw, dict) else None
+    if isinstance(entries, dict):
+        hashes["entries"] = entries
+    return hashes
+
+
+def save_hashes(hashes):
+    hashes["version"] = HASH_VERSION
+    tmp = HASH_FILE + ".part"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(hashes, f, ensure_ascii=False, indent=2, sort_keys=True)
+        f.write("\n")
+    os.replace(tmp, HASH_FILE)
+
+
+def hash_entry(voice, rate, text, size):
+    """이 mp3 가 어느 나레이션으로 만들어졌는지 남긴다(해시 + 사람이 읽을 짧은 문장)."""
+    return {
+        "hash": voice_hash(voice, rate, text),
+        "voice": voice,
+        "rate": rate,
+        "chars": len(text),
+        "text": text,
+        "bytes": size,
+    }
+
+
+def check_voice(name, text, voice, rate, force, hashes):
+    """(다시 만들어야 하는가, 사유). mp3 가 없거나 문장/보이스/파일이 기록과 다르면 다시 만든다."""
+    out_path = os.path.join(AUDIO_DIR, name)
+    exists = os.path.exists(out_path) and os.path.getsize(out_path) > MIN_MP3_BYTES
+    if not exists:
+        return True, "mp3 없음"
+    if force:
+        return True, "--force-tts"
+    entry = (hashes.get("entries") or {}).get(name) or {}
+    saved = entry.get("hash")
+    if not saved:
+        return True, "해시 기록 없음"
+    if saved != voice_hash(voice, rate, text):
+        return True, "나레이션 문장/보이스 바뀜"
+    saved_bytes = entry.get("bytes")
+    if isinstance(saved_bytes, int) and saved_bytes != os.path.getsize(out_path):
+        return True, "mp3 가 기록과 다름"
+    return False, "기록 일치"
+
+
+def synth_voice(texts, voice, rate, force, hashes, retries=3):
+    """문장이 바뀌면 자동으로 다시 만들고, TTS 네트워크 실패 시에만 기존 mp3 를 쓴다."""
     results = []
+    entries = hashes.setdefault("entries", {})
+    touched = False
     for i, text in enumerate(texts, start=1):
-        out_path = os.path.join(AUDIO_DIR, f"voice-{i}.mp3")
-        exists = os.path.exists(out_path) and os.path.getsize(out_path) > 2000
-        if exists and not force:
+        name = f"voice-{i}.mp3"
+        out_path = os.path.join(AUDIO_DIR, name)
+        exists = os.path.exists(out_path) and os.path.getsize(out_path) > MIN_MP3_BYTES
+        should_render, reason = check_voice(name, text, voice, rate, force, hashes)
+        if not should_render:
+            print(f"[tts] {name}: 재사용 ({reason})")
             results.append((out_path, "kept"))
             continue
+        print(f"[tts] {name}: 재생성 ({reason})")
         last_error = None
         for attempt in range(retries):
             try:
                 asyncio.run(_tts_one(text, out_path, voice, rate))
-                results.append((out_path, "generated"))
                 last_error = None
                 break
             except Exception as exc:  # noqa: BLE001 - 네트워크/서비스 오류를 모두 같은 방식으로 처리
                 last_error = exc
-                print(f"[warn] TTS 실패 (voice-{i}, 시도 {attempt + 1}/{retries}): {exc}", file=sys.stderr)
-        if last_error is not None:
-            if exists:
-                results.append((out_path, "kept-after-error"))
-                print(f"[warn] voice-{i}.mp3 는 기존 파일을 사용합니다.", file=sys.stderr)
-            else:
-                raise SystemExit(f"TTS 생성 실패, 기존 파일도 없음: voice-{i}")
+                print(f"[warn] TTS 실패 ({name}, 시도 {attempt + 1}/{retries}): {exc}", file=sys.stderr)
+        if last_error is None:
+            entries[name] = hash_entry(voice, rate, text, os.path.getsize(out_path))
+            touched = True
+            results.append((out_path, "generated"))
+            continue
+        if exists:
+            # 실패한 파일의 해시 기록은 건드리지 않는다 — 다음 실행에서 같은 문장으로 다시 시도한다.
+            results.append((out_path, "kept-after-error"))
+            print(f"[warn] {name} 는 기존 파일을 사용합니다(지금 나레이션과 문장이 다를 수 있음).", file=sys.stderr)
+        else:
+            raise SystemExit(f"TTS 생성 실패, 기존 파일도 없음: {name}")
+    if touched:
+        save_hashes(hashes)
+        print(f"[tts] {os.path.relpath(HASH_FILE, ROOT)} 갱신")
     return results
+
+
+def note_step_summary(lines):
+    """GitHub Actions 화면(Step Summary)에도 폴백 사실을 남긴다."""
+    path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if not path:
+        return
+    try:
+        with open(path, "a", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n")
+    except OSError:
+        pass
 
 
 # ---------------------------------------------------------------- WAV
@@ -267,14 +366,27 @@ def main():
     for key, text in zip(SCENE_KEYS, texts):
         print(f"[narration:{key}] {text}")
 
+    hashes = load_hashes()
+
     if args.no_tts:
-        for i in range(1, len(texts) + 1):
-            path = os.path.join(AUDIO_DIR, f"voice-{i}.mp3")
+        stale = []
+        for i, text in enumerate(texts, start=1):
+            name = f"voice-{i}.mp3"
+            path = os.path.join(AUDIO_DIR, name)
             if not os.path.exists(path):
                 raise SystemExit(f"--no-tts 인데 기존 음성이 없습니다: {path}")
+            should_render, reason = check_voice(name, text, voice, rate, False, hashes)
+            if should_render:
+                stale.append(f"{name}({reason})")
+        if stale:
+            print(f"[warn] --no-tts: 지금 나레이션과 맞지 않는 음성입니다 — {', '.join(stale)}", file=sys.stderr)
+            note_step_summary(["⚠️ `--no-tts` 로 기존 음성을 재사용했습니다(나레이션 불일치): " + ", ".join(stale)])
         voice_status = ["reused"] * len(texts)
     else:
-        voice_status = [s for _, s in synth_voice(texts, voice, rate, force=args.force_tts)]
+        voice_status = [s for _, s in synth_voice(texts, voice, rate, force=args.force_tts, hashes=hashes)]
+        stale = [f"voice-{i}.mp3" for i, s in enumerate(voice_status, start=1) if s == "kept-after-error"]
+        if stale:
+            note_step_summary(["⚠️ TTS 재생성 실패로 기존 음성을 사용했습니다: " + ", ".join(stale)])
 
     seconds = []
     voices = []
