@@ -1,0 +1,24 @@
+{
+  "name": "blog-video-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "블로그 글 JSON → 1080x1920 세로 쇼츠 MP4 (Remotion + GitHub Actions)",
+  "scripts": {
+    "dev": "remotion studio",
+    "render": "remotion render BlogShorts out/video.mp4",
+    "still": "remotion still BlogShorts out/frame.png --frame=40",
+    "typecheck": "tsc --noEmit",
+    "bundle": "remotion bundle"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "typescript": "5.6.3"
+  }
+}
