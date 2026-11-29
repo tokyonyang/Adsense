@@ -2,11 +2,13 @@
   "name": "blog-video-studio",
   "version": "0.1.0",
   "private": true,
-  "description": "블로그 글 JSON → 1080x1920 세로 쇼츠 MP4 (Remotion + GitHub Actions)",
+  "description": "블로그 글 JSON → 1080x1920 세로 쇼츠 MP4 (Remotion + AI 나레이션 + GitHub Actions)",
   "scripts": {
     "dev": "remotion studio",
     "render": "remotion render BlogShorts out/video.mp4",
-    "still": "remotion still BlogShorts out/frame.png --frame=40",
+    "audio": "python3 scripts/prepare_audio.py --props props/sample.json",
+    "audio:reuse": "python3 scripts/prepare_audio.py --props props/sample.json --no-tts",
+    "still": "remotion still BlogShorts out/frame.png --frame=240",
     "typecheck": "tsc --noEmit",
     "bundle": "remotion bundle"
   },
