@@ -24,7 +24,8 @@ export const HookScene: React.FC<SceneProps> = ({p, dur, at}) => {
   });
 
   return (
-    <SceneShell dur={dur} padding="150px 88px 170px">
+    // 포스터가 있을 때만 위 여백을 조금 넓힌다 — 상단 브랜드 줄과 겹치지 않게.
+    <SceneShell dur={dur} padding={poster ? '206px 88px 150px' : '150px 88px 170px'}>
       <Reveal at={2} distance={18} style={{flexShrink: 0}}>
         <Kicker color={C.blue}>{p.hookKicker}</Kicker>
       </Reveal>

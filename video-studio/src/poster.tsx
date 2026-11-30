@@ -143,50 +143,40 @@ export const PosterCard: React.FC<{
           }}
         />
         {caption ? (
-          <>
+          <div
+            style={{
+              position: 'absolute',
+              left: 28,
+              bottom: 26,
+              maxWidth: 'calc(100% - 56px)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 10,
+              height: 50,
+              padding: '0 20px',
+              borderRadius: 999,
+              background: 'rgba(6, 10, 20, 0.58)',
+              fontFamily: FONT_STACK,
+              fontSize: 25,
+              fontWeight: 700,
+              color: '#FFFFFF',
+              letterSpacing: 0.1,
+            }}
+          >
             <div
               style={{
-                position: 'absolute',
-                left: 0,
-                right: 0,
-                bottom: 0,
-                height: 200,
-                background:
-                  'linear-gradient(0deg, rgba(6, 10, 20, 0.72) 0%, rgba(6, 10, 20, 0.0) 100%)',
+                flex: 'none',
+                width: 8,
+                height: 8,
+                borderRadius: 4,
+                background: C.blue,
+                boxShadow: '0 0 0 4px rgba(37, 99, 235, 0.30)',
               }}
             />
-            <div
-              style={{
-                position: 'absolute',
-                left: 32,
-                right: 32,
-                bottom: 30,
-                display: 'flex',
-                alignItems: 'center',
-                gap: 12,
-                fontFamily: FONT_STACK,
-                fontSize: 23,
-                fontWeight: 700,
-                color: '#FFFFFF',
-                letterSpacing: 0.2,
-                textShadow: '0 2px 10px rgba(0, 0, 0, 0.35)',
-              }}
-            >
-              <div
-                style={{
-                  flex: 'none',
-                  width: 8,
-                  height: 8,
-                  borderRadius: 4,
-                  background: C.blue,
-                  boxShadow: '0 0 0 4px rgba(37, 99, 235, 0.25)',
-                }}
-              />
-              <div style={{overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'}}>
-                {caption}
-              </div>
+            <div style={{overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'}}>
+              {caption}
             </div>
-          </>
+          </div>
         ) : null}
       </div>
     </div>
