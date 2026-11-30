@@ -7,17 +7,20 @@ import {buildTimeline} from './timeline';
 import {hookNumberAt, takeawayCtaAt} from './beats';
 import {usePretendard} from './fonts';
 import {BrandMark} from './ui';
+import {PosterWash, hasPoster} from './poster';
 import {HookScene} from './scenes/HookScene';
 import {CompareScene} from './scenes/CompareScene';
 import {TakeawayScene} from './scenes/TakeawayScene';
 
-/** 밝은 배경 + 아주 옅은 색 번짐 두 개. 장식은 이게 전부다. */
-const Backdrop: React.FC = () => (
+/** 밝은 배경 + 아주 옅은 색 번짐 두 개. 장식은 이게 전부다.
+ *  posterUrl 이 있으면 그 사진을 크게 흐린 틴트 한 겹만 더 깐다(글자 대비는 흰색 덮개로 유지). */
+const Backdrop: React.FC<{poster?: string}> = ({poster}) => (
   <AbsoluteFill
     style={{
       background: `linear-gradient(180deg, ${C.bgTop} 0%, ${C.bg} 100%)`,
     }}
   >
+    {poster ? <PosterWash src={poster} /> : null}
     <div
       style={{
         position: 'absolute',
@@ -160,7 +163,7 @@ export const BlogShorts: React.FC<BlogShortProps> = (props) => {
 
   return (
     <AbsoluteFill style={{backgroundColor: C.bg, fontFamily: FONT_STACK}}>
-      <Backdrop />
+      <Backdrop poster={hasPoster(p) ? (p.posterUrl as string) : undefined} />
       <TopBar brand={p.brand} category={p.category} />
 
       {/* 배경 패드 — 음성보다 확실히 아래(-24dB 근처)에 깔린다. */}

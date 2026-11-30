@@ -20,17 +20,28 @@ import hashlib
 import json
 import math
 import os
+import re
 import subprocess
 import sys
+import time
+import urllib.request
 import wave
 
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AUDIO_DIR = os.path.join(ROOT, "public", "audio")
+PUBLIC_DIR = os.path.join(ROOT, "public")
 HASH_FILE = os.path.join(AUDIO_DIR, "voice-hashes.json")
 HASH_VERSION = 1
 MIN_MP3_BYTES = 2000
+
+# 포스터(선택) — 원격 URL 을 렌더 전에 public/poster.<ext> 로 내려받아 둔다.
+POSTER_STEM = "poster"
+POSTER_EXTS = ("jpg", "png", "webp", "gif", "avif")
+POSTER_MAX_BYTES = 25 * 1024 * 1024
+POSTER_MIN_BYTES = 1500
+POSTER_UA = "Mozilla/5.0 (compatible; video-studio/1.0; +https://github.com/tokyonyang/Adsense)"
 
 FPS = 30
 LEAD_FRAMES = 12   # 장면 시작 후 음성 시작까지 여백
@@ -63,6 +74,194 @@ def audio_seconds(path):
         check=True,
     )
     return round(float(out.stdout.strip()), 3)
+
+
+# ---------------------------------------------------------------- 포스터(선택)
+def sniff_image_ext(data):
+    """파일 앞머리 바이트로 이미지 종류를 판별한다(HTML 오류 페이지를 걸러내기 위해)."""
+    if data[:3] == b"\xff\xd8\xff":
+        return "jpg"
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return "png"
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        return "webp"
+    if data[:6] in (b"GIF87a", b"GIF89a"):
+        return "gif"
+    if data[4:12] in (b"ftypavif", b"ftypavis"):
+        return "avif"
+    return None
+
+
+def _jpeg_size(data):
+    i, n = 2, len(data)
+    while i < n - 9:
+        if data[i] != 0xFF:
+            i += 1
+            continue
+        marker = data[i + 1]
+        if marker == 0xFF:
+            i += 1
+            continue
+        if marker in (0xD8, 0xD9, 0x01) or 0xD0 <= marker <= 0xD7:
+            i += 2
+            continue
+        seg_len = int.from_bytes(data[i + 2 : i + 4], "big")
+        if seg_len < 2:
+            return None
+        if 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):
+            h = int.from_bytes(data[i + 5 : i + 7], "big")
+            w = int.from_bytes(data[i + 7 : i + 9], "big")
+            return w, h
+        i += 2 + seg_len
+    return None
+
+
+def _webp_size(data):
+    chunk = data[12:16]
+    if chunk == b"VP8X":
+        w = int.from_bytes(data[24:27], "little") + 1
+        h = int.from_bytes(data[27:30], "little") + 1
+        return w, h
+    if chunk == b"VP8 ":
+        if data[23:26] != b"\x9d\x01\x2a":
+            return None
+        w = int.from_bytes(data[26:28], "little") & 0x3FFF
+        h = int.from_bytes(data[28:30], "little") & 0x3FFF
+        return w, h
+    if chunk == b"VP8L":
+        bits = int.from_bytes(data[21:25], "little")
+        return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+    return None
+
+
+def image_size(data):
+    """가로, 세로만 헤더에서 읽는다(Pillow 없이). 모르면 None."""
+    try:
+        ext = sniff_image_ext(data)
+        if ext == "png":
+            return int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+        if ext == "gif":
+            return int.from_bytes(data[6:8], "little"), int.from_bytes(data[8:10], "little")
+        if ext == "jpg":
+            return _jpeg_size(data)
+        if ext == "webp":
+            return _webp_size(data)
+    except (IndexError, ValueError):
+        return None
+    return None
+
+
+def _poster_stale_files(keep):
+    return [
+        os.path.join(PUBLIC_DIR, f)
+        for f in os.listdir(PUBLIC_DIR)
+        if f.startswith(POSTER_STEM + ".") and f != keep
+    ]
+
+
+def prepare_poster(props):
+    """props.posterUrl 이 원격 URL 이면 public/poster.<ext> 로 내려받고 경로를 바꿔 둔다.
+
+    - 렌더 단계에서 원격 서버를 다시 부르지 않으므로 CI 네트워크가 흔들려도 결과가 같다.
+    - 이미 받은 URL 이면(public/poster.url 의 지문과 같음) 다시 받지 않는다.
+    - 내려받기에 실패하면 posterUrl 을 그대로 둔다(Remotion 이 직접 불러오는 길도 남겨 둔다).
+    """
+    url = props.get("posterUrl")
+    if not isinstance(url, str) or not url.strip():
+        return
+    url = url.strip()
+    if not re.match(r"^https?://", url, re.I):
+        print(f"[poster] 로컬 경로 사용: {url}")
+        return
+
+    marker = os.path.join(PUBLIC_DIR, f"{POSTER_STEM}.url")
+    known = None
+    if os.path.exists(marker):
+        try:
+            with open(marker, encoding="utf-8") as f:
+                known = f.read().strip()
+        except OSError:
+            known = None
+    if known == url:
+        cached = [e for e in POSTER_EXTS if os.path.exists(os.path.join(PUBLIC_DIR, f"{POSTER_STEM}.{e}"))]
+        if cached:
+            ext = cached[0]
+            props["posterUrl"] = f"{POSTER_STEM}.{ext}"
+            print(f"[poster] 이미 받아 둔 파일 재사용: public/{POSTER_STEM}.{ext}")
+            _fill_poster_meta(props)
+            return
+
+    data = None
+    for attempt in range(1, 4):
+        try:
+            req = urllib.request.Request(
+                url,
+                headers={"User-Agent": POSTER_UA, "Accept": "image/*,*/*;q=0.8"},
+            )
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                data = resp.read(POSTER_MAX_BYTES + 1)
+            break
+        except Exception as exc:  # noqa: BLE001 - 네트워크/HTTP 무엇이든 다음 시도로
+            print(f"[poster] 다운로드 실패({attempt}/3): {exc}", file=sys.stderr)
+            time.sleep(1.5 * attempt)
+
+    if not data:
+        print("[warn] 포스터를 내려받지 못했습니다 — posterUrl 을 원격 URL 그대로 둡니다.", file=sys.stderr)
+        note_step_summary([f"⚠️ 포스터 다운로드 실패: {url}"])
+        return
+    if len(data) > POSTER_MAX_BYTES:
+        print(f"[warn] 포스터가 너무 큽니다({len(data)} bytes) — 원격 URL 그대로 둡니다.", file=sys.stderr)
+        return
+
+    ext = sniff_image_ext(data)
+    if not ext:
+        print(
+            "[warn] 내려받은 내용이 이미지가 아닙니다(HTML 오류 페이지 가능) — posterUrl 을 그대로 둡니다.",
+            file=sys.stderr,
+        )
+        note_step_summary([f"⚠️ 포스터가 이미지가 아님: {url}"])
+        return
+    if len(data) < POSTER_MIN_BYTES:
+        print(f"[warn] 포스터 파일이 너무 작습니다({len(data)} bytes) — 그대로 쓰되 확인이 필요합니다.", file=sys.stderr)
+
+    os.makedirs(PUBLIC_DIR, exist_ok=True)
+    name = f"{POSTER_STEM}.{ext}"
+    target = os.path.join(PUBLIC_DIR, name)
+    tmp = target + ".part"
+    with open(tmp, "wb") as f:
+        f.write(data)
+    os.replace(tmp, target)
+    for stale in _poster_stale_files(name):
+        try:
+            os.remove(stale)
+        except OSError:
+            pass
+    with open(marker, "w", encoding="utf-8") as f:
+        f.write(url + "\n")
+
+    props["posterUrl"] = name
+    size = image_size(data)
+    shape = f"{size[0]}x{size[1]}" if size else "크기 미상"
+    print(f"[poster] {url}\n[poster] → public/{name} ({len(data)} bytes, {shape})")
+    _fill_poster_meta(props, size)
+    note_step_summary([f"🖼️ 포스터 내려받음: public/{name} ({shape})"])
+
+
+def _fill_poster_meta(props, size=None):
+    """posterRatio 가 비어 있으면 이미지에서 잰 비율로 채운다(카드가 잘리지 않게)."""
+    current = props.get("posterRatio")
+    if isinstance(current, (int, float)) and current > 0:
+        return
+    if size is None:
+        path = os.path.join(PUBLIC_DIR, str(props.get("posterUrl")))
+        try:
+            with open(path, "rb") as f:
+                size = image_size(f.read(200_000))
+        except OSError:
+            size = None
+    if size and size[0] and size[1]:
+        props["posterRatio"] = round(size[0] / size[1], 4)
+        print(f"[poster] posterRatio={props['posterRatio']} (이미지 {size[0]}x{size[1]})")
 
 
 # ---------------------------------------------------------------- TTS
@@ -347,6 +546,9 @@ def main():
         props = json.load(f)
 
     os.makedirs(AUDIO_DIR, exist_ok=True)
+
+    # 포스터(선택)는 TTS 와 무관하게 항상 먼저 받아 둔다 — --no-tts 경로에서도 그대로 쓴다.
+    prepare_poster(props)
 
     # 배경음/효과음은 매번 같은 결과(고정 시드)로 다시 만든다 — 커밋된 파일과 동일.
     make_bgm(os.path.join(AUDIO_DIR, "bgm.wav"))

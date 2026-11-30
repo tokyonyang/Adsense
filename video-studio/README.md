@@ -4,6 +4,7 @@
 v2 는 라이트 테마 + 굵은 타이포 + 한국어 AI 나레이션 + 배경 패드/효과음까지 들어간 "진짜 쇼츠" 버전입니다.
 
 - 화면: `src/` (장면 3개 — 훅 / 비교 / 정리), 밝은 배경(`#F7F9FC`) + Pretendard 굵은 글씨 + 색 카드/막대
+- 포스터: `posterUrl` 한 줄(선택) → 훅에 둥근 포스터/스틸 카드 (없으면 예전과 동일)
 - 데이터: `props/sample.json` (디깅스팟 「퇴직연금 일시금 vs 연금수령 2026」 실측 수치)
 - 음성·효과음: `public/audio/` (edge-tts 나레이션 + numpy 합성 패드/효과음)
 - 폰트: `public/fonts/Pretendard-*.woff2` (저장소에 동봉 → 로컬/CI 결과 동일)
@@ -18,6 +19,11 @@ gh workflow run render-video.yml -R tokyonyang/Adsense
 # 다른 글 props로 렌더 (경로는 video-studio/ 기준)
 gh workflow run render-video.yml -R tokyonyang/Adsense \
   -f props_file=props/national-pension.json
+
+# 공식 포스터/스틸을 넣어서 렌더 (props 의 posterUrl 을 덮어쓴다)
+gh workflow run render-video.yml -R tokyonyang/Adsense \
+  -f props_file=props/sample.json \
+  -f poster_url=https://example.com/poster.jpg
 
 # 결과 확인 (아티팩트: video.mp4 + frame-*.png + ffprobe.json)
 gh run list -R tokyonyang/Adsense --workflow=render-video.yml --limit 5
@@ -42,6 +48,8 @@ python3 -m pip install edge-tts numpy
 
 ## 오디오 파이프라인 (`scripts/prepare_audio.py`)
 
+0. `props.posterUrl` 이 원격 URL 이면 `public/poster.<ext>` 로 내려받고 `posterRatio` 가 비어 있으면
+   이미지 크기에서 채웁니다(위 「포스터(선택)」 참고). TTS 와 무관하게 항상 먼저 실행됩니다.
 1. `props.narration` 의 문장 3개(훅 / 비교 / 정리)를 **edge-tts** 로 합성 → `public/audio/voice-1~3.mp3`
    - 기본 보이스 `ko-KR-SunHiNeural`, 속도 `+10%` (props 에서 바꿀 수 있음)
    - API 키 없이 동작하고, 네트워크/서비스 오류 시 **커밋된 mp3 를 그대로 사용**합니다(`--no-tts` 로 강제).
@@ -71,11 +79,48 @@ python3 -m pip install edge-tts numpy
 | `takeawayKicker`, `takeawayTitle`, `takeawayHighlight`, `takeawaySub` | 3장면(정리). `takeawayHighlight` 문구만 형광펜처럼 칠해집니다 |
 | `ctaLabel`, `url`, `source` | 마무리 카드 라벨 / 블로그 주소 / 계산 기준 각주 |
 | `accent` | 대표 강조색(기본 `#2563EB`) |
+| `posterUrl` | **선택** 공식 포스터/스틸 이미지. `https://` 원격 URL 또는 `public/` 기준 경로 |
+| `posterCaption` | **선택** 포스터 카드 아래 한 줄 캡션(예: `넷플릭스 공식 스틸`) |
+| `posterRatio` | **선택** 카드 가로÷세로. 비우면 `prepare_audio.py` 가 이미지에서 재서 채운다 |
 | `narration` | `{voice, rate, hook, compare, takeaway}` — TTS 문장과 보이스 설정 |
 | `audio` | `{voice:[{src, seconds}], bgm:{src, volume}, sfx:{...}}` — `prepare_audio.py` 가 채웁니다 |
 
 `--props=props.resolved.json` 이 `defaultProps`를 통째로 덮어쓰므로, JSON에는 모든 필드를 넣습니다.
 `audio` 가 없는 JSON 도 렌더되지만(장면당 7초 가정, 무음) 나레이션이 없으니 `narration` 을 함께 넣고 `npm run audio` 를 돌리세요.
+
+## 포스터(선택) — `posterUrl`
+
+`posterUrl` 한 줄만 넣으면 훅(1장면) 위쪽에 **둥근 포스터 카드**가 들어갑니다.
+
+```jsonc
+{
+  // ... 나머지 props 는 그대로 ...
+  "posterUrl": "https://blogger.googleusercontent.com/.../bridgerton-s4-masquerade-still.jpg",
+  "posterCaption": "넷플릭스 공식 스틸",
+  "posterRatio": 1.5   // 생략 가능 — 생략하면 다운로드한 이미지 크기에서 자동 계산
+}
+```
+
+```bash
+gh workflow run render-video.yml -R tokyonyang/Adsense --ref main \
+  -f props_json="$(cat props.json)" \
+  -f poster_url=https://blogger.googleusercontent.com/.../still.jpg
+```
+
+- **렌더 전에 미리 받습니다.** `posterUrl` 이 `http(s)://` 면 `scripts/prepare_audio.py` 가 렌더 단계 전에
+  `public/poster.<ext>` 로 내려받고 props 의 경로를 그 파일로 바꿉니다. 그래서 렌더 중 네트워크가 흔들리거나
+  원본 서버가 핫링크를 막아도 결과가 같습니다. 받은 URL 은 `public/poster.url` 에 남겨 같은 URL 이면 다시 받지 않습니다.
+  내려받기에 실패하면 경고를 남기고 원격 URL 그대로 렌더합니다(그 경우만 네트워크에 의존).
+- **글자는 그대로 라이트 테마입니다.** 사진을 배경으로 쓰면서 흰 글씨로 뒤집지 않고, 사진은
+  (1) 아주 크게 흐린 옅은 틴트로 배경에 한 겹, (2) 둥근 카드 한 장으로만 보여줍니다.
+  사진 위에 글자를 얹지 않으므로 한글 대비가 떨어지지 않습니다.
+- **카드 크기는 남는 공간을 자동으로 씁니다.** 카드가 `flex` 로 남는 세로 공간을 차지하고, 그만큼
+  훅의 글자 크기·여백이 조금 줄어듭니다. 사진은 `contain`(잘리지 않음) + 같은 사진을 흐리게 깐 여백으로
+  어떤 비율(세로 포스터 2:3, 가로 스틸 16:9)이든 깔끔하게 들어갑니다. 아주 느린 줌(Ken Burns)이 붙습니다.
+- **`posterUrl` 이 없으면 예전과 1프레임도 다르지 않습니다.** 기존 `props_json` 페이로드는 그대로 동작합니다.
+  포스터는 훅 장면에만 나오고, 비교/정리 장면 레이아웃은 손대지 않았습니다.
+- 저장소에 포스터를 같이 넣고 싶으면 `public/posters/xxx.jpg` 처럼 다른 이름으로 두고
+  `posterUrl` 에 그 경로를 쓰세요(`public/poster.*` 는 생성물이라 `.gitignore` 에 있습니다).
 
 ## 한글 폰트
 

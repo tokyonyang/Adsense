@@ -4,3 +4,5 @@ props.resolved.json
 *.log
 .DS_Store
 .vercel
+# prepare_audio.py 가 posterUrl 을 내려받아 두는 자리(생성물). 저장소에 넣으려면 다른 이름으로 두세요.
+public/poster.*

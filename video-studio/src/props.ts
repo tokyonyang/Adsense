@@ -72,6 +72,18 @@ export type BlogShortProps = {
   url: string;
   source: string;
   accent: string;
+  /**
+   * 공식 포스터/스틸 이미지 (선택).
+   * - `https://...` 원격 URL, 또는 public/ 기준 경로(`poster.jpg`) 둘 다 된다.
+   * - 값이 없으면 예전과 **완전히 같은** 화면이 나온다(카드 없음, 배경도 그대로).
+   * - 원격 URL 은 `scripts/prepare_audio.py` 가 렌더 전에 `public/poster.<ext>` 로
+   *   내려받아 두기 때문에 CI 에서 네트워크가 흔들려도 결과가 같다.
+   */
+  posterUrl?: string;
+  /** 포스터 카드 아래에 얹는 짧은 출처 캡션 (예: "넷플릭스 공식 스틸"). 없으면 캡션 없음 */
+  posterCaption?: string;
+  /** 포스터 카드 가로÷세로 비율. 비우면 prepare_audio.py 가 이미지에서 재서 채운다(기본 0.7 = 세로 포스터) */
+  posterRatio?: number;
   narration?: NarrationProps;
   audio?: AudioProps;
 };
@@ -125,6 +137,7 @@ export const defaultProps: BlogShortProps = {
   url: 'diggingspot.blogspot.com',
   source: '계산 기준 2026년 11월 · 소득세법 시행령 제40조의2·제40조의3',
   accent: '#2563EB',
+  // posterUrl / posterCaption / posterRatio 는 선택 — 기본값에서는 넣지 않는다(기존 화면 유지).
   narration: {
     voice: 'ko-KR-SunHiNeural',
     rate: '+10%',
