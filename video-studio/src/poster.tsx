@@ -76,14 +76,14 @@ export const PosterCard: React.FC<{
   const res = posterSrc(src);
   const r = safeRatio(ratio);
   /** 프레임 안에서 사진이 차지하는 여백 — 줌이 잘라 먹는 범위보다 크게 둔다. */
-  const INSET = 24;
+  const INSET = 20;
 
   const enter = interpolate(frame, [0, 16], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
     easing: Easing.out(Easing.cubic),
   });
-  const zoom = interpolate(frame, [0, Math.max(1, dur)], [1.01, 1.045], {
+  const zoom = interpolate(frame, [0, Math.max(1, dur)], [1.01, 1.04], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
@@ -117,12 +117,12 @@ export const PosterCard: React.FC<{
           boxSizing: 'border-box',
           borderRadius: 44,
           overflow: 'hidden',
-          background: C.ink,
+          background: C.surface,
           border: '1px solid rgba(255, 255, 255, 0.6)',
-          boxShadow: '0 34px 80px rgba(11, 18, 32, 0.20), 0 0 0 1px rgba(11, 18, 32, 0.05)',
+          boxShadow: '0 34px 80px rgba(11, 18, 32, 0.18), 0 0 0 1px rgba(11, 18, 32, 0.05)',
         }}
       >
-        {/* 여백 메우기 — 같은 사진을 크게 흐리게. 사진이 잘리지 않게 contain 과 짝을 이룬다. */}
+        {/* 테두리 여백 — 같은 사진을 크게 흐리게 밝힌 "글로우"로 매우 얇게 둔다(먹빛 액자처럼 보이지 않게). */}
         <Img
           src={res}
           style={{
@@ -131,10 +131,11 @@ export const PosterCard: React.FC<{
             width: '100%',
             height: '100%',
             objectFit: 'cover',
-            filter: 'blur(30px) saturate(1.1) brightness(0.85)',
+            filter: 'blur(46px) saturate(1.1) brightness(1.2)',
             transform: 'scale(1.2)',
           }}
         />
+        <AbsoluteFill style={{background: 'rgba(255, 255, 255, 0.22)'}} />
         <Img
           src={res}
           style={{
