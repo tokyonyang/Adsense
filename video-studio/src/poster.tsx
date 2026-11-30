@@ -63,6 +63,8 @@ export const PosterWash: React.FC<{src: string}> = ({src}) => (
  * 포스터 카드 — 라운드 프레임 + 아주 느린 줌(Ken Burns) + 캡션 한 줄.
  * 남는 세로 공간을 flex 로 다 쓰고(글자 길이에 따라 자동으로 커지고 작아진다),
  * 사진은 잘리지 않도록 contain 으로 넣고 뒤에는 같은 사진을 흐리게 깔아 여백을 메운다.
+ * 줌은 프레임 안쪽 여백(INSET) 안에서만 일어나서 포스터에 찍힌 글자(방송 시간·로고)가
+ * 가장자리에서 잘리지 않는다. 캡션은 사진 위가 아니라 카드 **밖** 아래에 한 줄로 둔다.
  */
 export const PosterCard: React.FC<{
   src: string;
@@ -73,13 +75,15 @@ export const PosterCard: React.FC<{
   const frame = useCurrentFrame();
   const res = posterSrc(src);
   const r = safeRatio(ratio);
+  /** 프레임 안에서 사진이 차지하는 여백 — 줌이 잘라 먹는 범위보다 크게 둔다. */
+  const INSET = 24;
 
   const enter = interpolate(frame, [0, 16], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
     easing: Easing.out(Easing.cubic),
   });
-  const zoom = interpolate(frame, [0, Math.max(1, dur)], [1.015, 1.075], {
+  const zoom = interpolate(frame, [0, Math.max(1, dur)], [1.01, 1.045], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
@@ -95,11 +99,12 @@ export const PosterCard: React.FC<{
       style={{
         flex: '1 1 0px',
         minHeight: 0,
+        position: 'relative',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
         paddingTop: 30,
-        paddingBottom: 6,
+        paddingBottom: caption ? 64 : 6,
         boxSizing: 'border-box',
         opacity: enter,
         transform: `translateY(${(1 - enter) * 18}px)`,
@@ -134,51 +139,39 @@ export const PosterCard: React.FC<{
           src={res}
           style={{
             position: 'absolute',
-            inset: 0,
-            width: '100%',
-            height: '100%',
+            inset: INSET,
+            width: `calc(100% - ${INSET * 2}px)`,
+            height: `calc(100% - ${INSET * 2}px)`,
             objectFit: 'contain',
             transform: `scale(${zoom})`,
             transformOrigin: 'center',
           }}
         />
-        {caption ? (
-          <div
-            style={{
-              position: 'absolute',
-              left: 28,
-              bottom: 26,
-              maxWidth: 'calc(100% - 56px)',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 10,
-              height: 50,
-              padding: '0 20px',
-              borderRadius: 999,
-              background: 'rgba(6, 10, 20, 0.58)',
-              fontFamily: FONT_STACK,
-              fontSize: 25,
-              fontWeight: 700,
-              color: '#FFFFFF',
-              letterSpacing: 0.1,
-            }}
-          >
-            <div
-              style={{
-                flex: 'none',
-                width: 8,
-                height: 8,
-                borderRadius: 4,
-                background: C.blue,
-                boxShadow: '0 0 0 4px rgba(37, 99, 235, 0.30)',
-              }}
-            />
-            <div style={{overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'}}>
-              {caption}
-            </div>
-          </div>
-        ) : null}
       </div>
+      {caption ? (
+        <div
+          style={{
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            bottom: 8,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: 10,
+            fontFamily: FONT_STACK,
+            fontSize: 23,
+            fontWeight: 600,
+            color: C.inkMuted,
+            letterSpacing: -0.1,
+          }}
+        >
+          <div style={{flex: 'none', width: 7, height: 7, borderRadius: 4, background: C.blue}} />
+          <div style={{overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'}}>
+            {caption}
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 };
