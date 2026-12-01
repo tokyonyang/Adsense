@@ -1,16 +1,25 @@
 import React from 'react';
-import {AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {
+  AbsoluteFill,
+  Easing,
+  Img,
+  interpolate,
+  staticFile,
+  useCurrentFrame,
+} from 'remotion';
 import type {BlogShortProps} from './props';
-import {C, FONT_STACK} from './theme';
+import {HERO} from './theme';
+import {ease} from './ui';
 
 /**
- * 공식 포스터/스틸 한 장을 "조용히" 얹는 부품들.
+ * 공식 포스터/스틸 한 장을 1장면(훅)의 **히어로 배경**으로 쓰는 부품들.
  *
  * 원칙
  *  - posterUrl 이 없으면 아무것도 그리지 않는다 → 기존 렌더 결과가 1프레임도 바뀌지 않는다.
- *  - 글자는 지금의 라이트 테마 그대로 둔다(어두운 배경 + 흰 글씨로 뒤집지 않는다).
- *    그래서 배경은 "사진을 아주 옅게 번지게 한 틴트"로만 쓰고, 흰색을 덮어 대비를 지킨다.
- *  - 포스터는 카드 한 장으로만 보여준다(테두리·라운드·그림자). 사진 위에 글자를 얹지 않는다.
+ *  - 0프레임에 바로 보인다(빈 화면/흰 화면에서 페이드인하지 않는다). 피드 첫 프레임·썸네일이 목적이다.
+ *  - 사진은 화면을 가득 채우고, 글자는 아래쪽에만 얹는다. 그 자리는 진한 스크림으로 덮어
+ *    어떤 사진 위에서도 흰 글씨 대비가 유지된다.
+ *  - 2·3장면(비교/정리)은 라이트 테마 그대로 — 히어로는 1장면에서만 쓰인다.
  */
 
 /** 이미지가 없을 때 쓰는 기본 비율(가로÷세로). 0.7 ≈ 세로 포스터 2:3 */
@@ -32,8 +41,56 @@ const safeRatio = (ratio?: number): number =>
     : DEFAULT_POSTER_RATIO;
 
 /**
- * 배경용 옅은 사진 — 크게 흐리고, 흰색을 덮어 글자 대비를 지킨다.
- * 장면 전체에 깔리므로 그 자체로는 움직이지 않는다(움직임은 카드에만).
+ * 히어로(1장면)가 빠져나가는 구간의 불투명도.
+ * TopBar·블로그 주소 줄이 이 값으로 교차 페이드해서, 장면 경계에서 색이 튀지 않는다.
+ */
+export const heroOpacity = (frame: number, dur: number): number => 1 - ease(frame, dur - 10, dur - 1);
+
+/** 히어로 글자 폭 — 좌우 88px 안전 여백을 뺀 904px */
+export const HERO_TEXT_WIDTH = 904;
+
+/** 한 줄 폭을 글자 종류별로 어림한다 — 한글 1.0em, 라틴/숫자 0.56em, 공백 0.3em. */
+const emWidth = (line: string): number => {
+  let w = 0;
+  for (const ch of line) {
+    if (ch === ' ') w += 0.3;
+    else if (/[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(ch)) w += 1;
+    else if (/[0-9]/.test(ch)) w += 0.56;
+    else if (/[A-Za-z]/.test(ch)) w += 0.58;
+    else w += 0.45;
+  }
+  return w;
+};
+
+/**
+ * 헤드라인 크기 — props 의 줄바꿈(\n)을 그대로 두고, 가장 긴 줄이 904px 을 넘지 않는
+ * 가장 큰 크기를 고른다. 글이 길어도 3줄을 넘겨 화면을 밀어내지 않게 한다.
+ */
+export const heroHeadlineSize = (text: string, width = HERO_TEXT_WIDTH): number => {
+  const lines = (text ?? '').split('\n');
+  const widest = Math.max(1, ...lines.map((l) => emWidth(l)));
+  const ladder = lines.length >= 3 ? [88, 82, 76, 70, 64, 58] : [96, 90, 84, 78, 72, 66, 60];
+  for (const size of ladder) {
+    if (widest * size <= width) {
+      return size;
+    }
+  }
+  return ladder[ladder.length - 1];
+};
+
+/** 큰 숫자 크기 — 자릿수가 많을수록 줄인다("2,395" 같은 금액도 한 줄에 들어가게). */
+export const heroNumberSize = (value: string): number => {
+  const len = (value ?? '').replace(/\s/g, '').length;
+  if (len <= 2) return 236;
+  if (len === 3) return 214;
+  if (len === 4) return 186;
+  if (len === 5) return 158;
+  return 132;
+};
+
+/**
+ * 배경용 옅은 사진 — 2·3장면(라이트 테마)에서만 보이는 아주 옅은 틴트.
+ * 1장면은 PosterHero 가 화면을 다 덮으므로 이 틴트는 보이지 않는다.
  */
 export const PosterWash: React.FC<{src: string}> = ({src}) => (
   <AbsoluteFill style={{overflow: 'hidden'}}>
@@ -60,69 +117,57 @@ export const PosterWash: React.FC<{src: string}> = ({src}) => (
 );
 
 /**
- * 포스터 카드 — 라운드 프레임 + 아주 느린 줌(Ken Burns) + 캡션 한 줄.
- * 남는 세로 공간을 flex 로 다 쓰고(글자 길이에 따라 자동으로 커지고 작아진다),
- * 사진은 잘리지 않도록 contain 으로 넣고 뒤에는 같은 사진을 흐리게 깔아 여백을 메운다.
- * 줌은 프레임 안쪽 여백(INSET) 안에서만 일어나서 포스터에 찍힌 글자(방송 시간·로고)가
- * 가장자리에서 잘리지 않는다. 캡션은 사진 위가 아니라 카드 **밖** 아래에 한 줄로 둔다.
+ * 스크림 — 위(브랜드 줄)와 아래(헤드라인) 두 곳만 진하게 덮고 가운데는 사진을 살린다.
+ * 경계를 부드럽게 풀어 "사진 위에 판을 얹은" 느낌이 나지 않게 한다.
  */
-export const PosterCard: React.FC<{
-  src: string;
-  ratio?: number;
-  caption?: string;
-  dur: number;
-}> = ({src, ratio, caption, dur}) => {
+const SCRIM =
+  'linear-gradient(180deg,' +
+  'rgba(7, 10, 16, 0.92) 0%,' +
+  'rgba(7, 10, 16, 0.88) 3%,' +
+  'rgba(7, 10, 16, 0.79) 7%,' +
+  'rgba(7, 10, 16, 0.54) 11%,' +
+  'rgba(7, 10, 16, 0.21) 16%,' +
+  'rgba(7, 10, 16, 0.04) 22%,' +
+  'rgba(7, 10, 16, 0) 30%,' +
+  'rgba(7, 10, 16, 0.10) 40%,' +
+  'rgba(7, 10, 16, 0.30) 46%,' +
+  'rgba(7, 10, 16, 0.50) 52%,' +
+  'rgba(7, 10, 16, 0.68) 58%,' +
+  'rgba(7, 10, 16, 0.83) 66%,' +
+  'rgba(7, 10, 16, 0.92) 76%,' +
+  'rgba(7, 10, 16, 0.97) 88%,' +
+  'rgba(7, 10, 16, 0.98) 100%)';
+
+/**
+ * 히어로 배경 — 화면 전체를 덮는 사진 한 장 + 스크림.
+ *
+ * - 세로 포스터/정사각(비율 ≤ 1.15): cover 로 화면을 꽉 채운다(좌우만 살짝 잘린다).
+ * - 가로 스틸(비율 > 1.15): 화면을 꽉 채우면 인물이 잘리므로, 상단에 원본 비율 그대로
+ *   폭 100% 밴드로 크게 놓고 나머지는 같은 사진을 크게 흐린 블리드로 메운다.
+ * - 줌은 아주 느린 Ken Burns. 0프레임의 배율이 이미 1보다 커서 가장자리가 비지 않는다.
+ */
+export const PosterHero: React.FC<{src: string; ratio?: number; dur: number}> = ({
+  src,
+  ratio,
+  dur,
+}) => {
   const frame = useCurrentFrame();
   const res = posterSrc(src);
   const r = safeRatio(ratio);
-  /** 프레임 안에서 사진이 차지하는 여백 — 줌이 잘라 먹는 범위보다 크게 둔다. */
-  const INSET = 20;
+  const wide = r > 1.15;
 
-  const enter = interpolate(frame, [0, 16], [0, 1], {
+  const zoom = interpolate(frame, [0, Math.max(1, dur)], [1.035, 1.11], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
-    easing: Easing.out(Easing.cubic),
-  });
-  const zoom = interpolate(frame, [0, Math.max(1, dur)], [1.01, 1.04], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
+    easing: Easing.out(Easing.quad),
   });
 
-  // 가로 스틸은 폭 기준, 세로 포스터는 높이 기준으로 카드를 잡아야 빈 여백이 안 생긴다.
-  const frameSize: React.CSSProperties =
-    r > 1.05
-      ? {width: '100%', aspectRatio: String(r), maxHeight: '100%'}
-      : {height: '100%', aspectRatio: String(r), maxWidth: '100%'};
+  // 가로 스틸 밴드 높이 — 화면 폭에 맞춘 원본 비율. 너무 낮으면 잘라서라도 크게 만든다.
+  const bandHeight = Math.min(980, Math.max(720, Math.round(1080 / r)));
 
   return (
-    <div
-      style={{
-        flex: '1 1 0px',
-        minHeight: 0,
-        position: 'relative',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        paddingTop: 30,
-        paddingBottom: caption ? 64 : 6,
-        boxSizing: 'border-box',
-        opacity: enter,
-        transform: `translateY(${(1 - enter) * 18}px)`,
-      }}
-    >
-      <div
-        style={{
-          ...frameSize,
-          position: 'relative',
-          boxSizing: 'border-box',
-          borderRadius: 44,
-          overflow: 'hidden',
-          background: C.surface,
-          border: '1px solid rgba(255, 255, 255, 0.6)',
-          boxShadow: '0 34px 80px rgba(11, 18, 32, 0.18), 0 0 0 1px rgba(11, 18, 32, 0.05)',
-        }}
-      >
-        {/* 테두리 여백 — 같은 사진을 크게 흐리게 밝힌 "글로우"로 매우 얇게 둔다(먹빛 액자처럼 보이지 않게). */}
+    <AbsoluteFill style={{backgroundColor: HERO.base, overflow: 'hidden'}}>
+      {wide ? (
         <Img
           src={res}
           style={{
@@ -131,48 +176,57 @@ export const PosterCard: React.FC<{
             width: '100%',
             height: '100%',
             objectFit: 'cover',
-            filter: 'blur(46px) saturate(1.1) brightness(1.2)',
-            transform: 'scale(1.2)',
+            filter: 'blur(64px) brightness(0.42) saturate(1.05)',
+            transform: 'scale(1.35)',
           }}
         />
-        <AbsoluteFill style={{background: 'rgba(255, 255, 255, 0.22)'}} />
+      ) : null}
+
+      {wide ? (
+        <div
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: 1080,
+            height: bandHeight,
+            overflow: 'hidden',
+          }}
+        >
+          <Img
+            src={res}
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              transform: `scale(${zoom})`,
+              transformOrigin: '50% 50%',
+            }}
+          />
+          {/* 밴드 아래 모서리를 배경으로 부드럽게 잇는다(사진이 딱 끊겨 보이지 않게). */}
+          <AbsoluteFill
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(7, 10, 16, 0) 58%, rgba(7, 10, 16, 0.5) 82%, rgba(7, 10, 16, 0.9) 100%)',
+            }}
+          />
+        </div>
+      ) : (
         <Img
           src={res}
           style={{
             position: 'absolute',
-            inset: INSET,
-            width: `calc(100% - ${INSET * 2}px)`,
-            height: `calc(100% - ${INSET * 2}px)`,
-            objectFit: 'contain',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
             transform: `scale(${zoom})`,
-            transformOrigin: 'center',
+            transformOrigin: '50% 45%',
           }}
         />
-      </div>
-      {caption ? (
-        <div
-          style={{
-            position: 'absolute',
-            left: 0,
-            right: 0,
-            bottom: 8,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: 10,
-            fontFamily: FONT_STACK,
-            fontSize: 23,
-            fontWeight: 600,
-            color: C.inkMuted,
-            letterSpacing: -0.1,
-          }}
-        >
-          <div style={{flex: 'none', width: 7, height: 7, borderRadius: 4, background: C.blue}} />
-          <div style={{overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'}}>
-            {caption}
-          </div>
-        </div>
-      ) : null}
-    </div>
+      )}
+
+      <AbsoluteFill style={{background: SCRIM}} />
+    </AbsoluteFill>
   );
 };

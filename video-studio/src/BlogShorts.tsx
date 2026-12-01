@@ -2,12 +2,12 @@ import React from 'react';
 import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import type {BlogShortProps} from './props';
 import {defaultProps} from './props';
-import {C, FONT_STACK} from './theme';
+import {C, FONT_STACK, HERO} from './theme';
 import {buildTimeline} from './timeline';
 import {hookNumberAt, takeawayCtaAt} from './beats';
 import {usePretendard} from './fonts';
-import {BrandMark} from './ui';
-import {PosterWash, hasPoster} from './poster';
+import {BrandMark, clamp01} from './ui';
+import {PosterWash, hasPoster, heroOpacity} from './poster';
 import {HookScene} from './scenes/HookScene';
 import {CompareScene} from './scenes/CompareScene';
 import {TakeawayScene} from './scenes/TakeawayScene';
@@ -46,7 +46,13 @@ const Backdrop: React.FC<{poster?: string}> = ({poster}) => (
   </AbsoluteFill>
 );
 
-const TopBar: React.FC<{brand: string; category: string}> = ({brand, category}) => (
+const TopBar: React.FC<{
+  brand: string;
+  category: string;
+  /** 포스터 히어로(어두운 배경) 위에 얹는 밝은 버전 */
+  onDark?: boolean;
+  opacity?: number;
+}> = ({brand, category, onDark, opacity = 1}) => (
   <div
     style={{
       position: 'absolute',
@@ -57,11 +63,22 @@ const TopBar: React.FC<{brand: string; category: string}> = ({brand, category}) 
       alignItems: 'center',
       justifyContent: 'space-between',
       fontFamily: FONT_STACK,
+      opacity,
     }}
   >
     <div style={{display: 'flex', alignItems: 'center', gap: 16}}>
-      <BrandMark size={46} />
-      <div style={{fontSize: 36, fontWeight: 800, color: C.ink, letterSpacing: -0.8}}>{brand}</div>
+      <BrandMark size={46} onDark={onDark} />
+      <div
+        style={{
+          fontSize: 36,
+          fontWeight: 800,
+          color: onDark ? HERO.ink : C.ink,
+          letterSpacing: -0.8,
+          textShadow: onDark ? '0 2px 14px rgba(0, 0, 0, 0.55)' : undefined,
+        }}
+      >
+        {brand}
+      </div>
     </div>
     <div
       style={{
@@ -71,21 +88,28 @@ const TopBar: React.FC<{brand: string; category: string}> = ({brand, category}) 
         height: 52,
         padding: '0 22px',
         borderRadius: 999,
-        background: C.surface,
-        border: `1px solid ${C.line}`,
+        background: onDark ? 'rgba(10, 14, 22, 0.42)' : C.surface,
+        border: onDark ? `1px solid ${HERO.glassLine}` : `1px solid ${C.line}`,
         fontSize: 26,
         fontWeight: 700,
-        color: C.inkSoft,
+        color: onDark ? HERO.inkSoft : C.inkSoft,
         letterSpacing: -0.4,
       }}
     >
-      <div style={{width: 9, height: 9, borderRadius: 5, background: C.blue}} />
+      <div
+        style={{
+          width: 9,
+          height: 9,
+          borderRadius: 5,
+          background: onDark ? HERO.accent : C.blue,
+        }}
+      />
       {category}
     </div>
   </div>
 );
 
-const BottomAnchor: React.FC<{url: string}> = ({url}) => (
+const BottomAnchor: React.FC<{url: string; opacity?: number}> = ({url, opacity = 1}) => (
   <div
     style={{
       position: 'absolute',
@@ -98,6 +122,7 @@ const BottomAnchor: React.FC<{url: string}> = ({url}) => (
       fontWeight: 600,
       letterSpacing: 1.6,
       color: 'rgba(11, 18, 32, 0.30)',
+      opacity,
     }}
   >
     {url}
@@ -161,10 +186,17 @@ export const BlogShorts: React.FC<BlogShortProps> = (props) => {
   const popAt = hook.start + hookNumberAt(hook.frames, hookBeat);
   const chimeAt = takeaway.start + takeawayCtaAt(takeaway.frames, takeawayBeat);
 
+  // 포스터 히어로는 1장면에서만.
+  // 장면이 빠져나가는 마지막 10프레임에 맞춰 TopBar·블로그 주소 줄을 교차 페이드한다.
+  const heroFade = hasPoster(p) ? heroOpacity(frame - hook.start, hook.frames) : 0;
+
+  // 포스터 캡션(1장면 아래)과 블로그 주소가 같은 자리라, 히어로가 있는 동안 주소는 감춘다.
+  // 히어로가 빠져나간 뒤 비교 장면 앞 8프레임에서 살짝 나타난다.
+  const anchorOpacity = hasPoster(p) ? clamp01((frame - compare.start) / 8) : 1;
+
   return (
     <AbsoluteFill style={{backgroundColor: C.bg, fontFamily: FONT_STACK}}>
       <Backdrop poster={hasPoster(p) ? (p.posterUrl as string) : undefined} />
-      <TopBar brand={p.brand} category={p.category} />
 
       {/* 배경 패드 — 음성보다 확실히 아래(-24dB 근처)에 깔린다. */}
       {audio?.bgm ? (
@@ -245,7 +277,14 @@ export const BlogShorts: React.FC<BlogShortProps> = (props) => {
         </Sequence>
       ) : null}
 
-      {frame < takeaway.start ? <BottomAnchor url={p.url} /> : null}
+      {/* 장면 위에 올린다 — 포스터 히어로가 화면 끝까지 덮으므로 브랜드 줄은 히어로보다 위층에 있어야 한다.
+          히어로 구간에서는 밝은 버전, 라이트 장면에서는 기존 버전이 같은 자리에서 교차 페이드된다. */}
+      <TopBar brand={p.brand} category={p.category} opacity={1 - heroFade} />
+      {heroFade > 0 ? (
+        <TopBar brand={p.brand} category={p.category} onDark opacity={heroFade} />
+      ) : null}
+
+      {frame < takeaway.start ? <BottomAnchor url={p.url} opacity={anchorOpacity} /> : null}
       <Progress total={timeline.total} />
     </AbsoluteFill>
   );

@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Easing, interpolate, useCurrentFrame} from 'remotion';
-import {C, FONT_STACK} from './theme';
+import {C, FONT_STACK, HERO} from './theme';
 
 export const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
@@ -35,28 +35,36 @@ export const Reveal: React.FC<{
   );
 };
 
-/** 장면 공통 프레임 — 안전 여백 + 등장/퇴장 페이드. */
+/**
+ * 장면 공통 프레임 — 안전 여백 + 등장/퇴장 페이드.
+ *
+ * bleed: 장면 전체를 덮는 배경 레이어(포스터 히어로). 패딩·세로 정렬의 영향을 받지 않는다.
+ * fadeIn: false 면 0프레임부터 바로 보인다(첫 프레임이 빈 화면이면 안 되는 장면용). 퇴장 페이드는 그대로.
+ */
 export const SceneShell: React.FC<{
   dur: number;
   padding?: string;
   children: React.ReactNode;
   justify?: React.CSSProperties['justifyContent'];
-}> = ({dur, padding = '150px 88px 200px', children, justify = 'center'}) => {
+  bleed?: React.ReactNode;
+  fadeIn?: boolean;
+}> = ({dur, padding = '150px 88px 200px', children, justify = 'center', bleed, fadeIn = true}) => {
   const frame = useCurrentFrame();
-  const enter = ease(frame, 0, 10);
+  const enter = fadeIn ? ease(frame, 0, 10) : 1;
   const exit = 1 - ease(frame, dur - 10, dur - 1);
   return (
-    <AbsoluteFill
-      style={{
-        fontFamily: FONT_STACK,
-        padding,
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: justify,
-        opacity: Math.min(enter, exit),
-      }}
-    >
-      {children}
+    <AbsoluteFill style={{fontFamily: FONT_STACK, opacity: Math.min(enter, exit)}}>
+      {bleed}
+      <AbsoluteFill
+        style={{
+          padding,
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: justify,
+        }}
+      >
+        {children}
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };
@@ -107,13 +115,16 @@ export const Pill: React.FC<{
   </div>
 );
 
-/** 브랜드 마크 — 작은 막대 그래프 아이콘. */
-export const BrandMark: React.FC<{size?: number}> = ({size = 46}) => (
+/** 브랜드 마크 — 작은 막대 그래프 아이콘. onDark: 포스터 히어로 위(어두운 배경)용. */
+export const BrandMark: React.FC<{size?: number; onDark?: boolean}> = ({size = 46, onDark}) => (
   <svg width={size} height={size} viewBox="0 0 46 46" style={{display: 'block'}}>
-    <rect width="46" height="46" rx="14" fill={C.ink} />
+    <rect width="46" height="46" rx="14" fill={onDark ? 'rgba(255, 255, 255, 0.16)' : C.ink} />
+    {onDark ? (
+      <rect x="0.75" y="0.75" width="44.5" height="44.5" rx="13.5" fill="none" stroke="rgba(255,255,255,0.28)" strokeWidth="1.5" />
+    ) : null}
     <rect x="11" y="27" width="6" height="8" rx="2" fill="#FFFFFF" opacity="0.75" />
     <rect x="20" y="21" width="6" height="14" rx="2" fill="#FFFFFF" opacity="0.9" />
-    <rect x="29" y="14" width="6" height="21" rx="2" fill={C.blue} />
+    <rect x="29" y="14" width="6" height="21" rx="2" fill={onDark ? HERO.accent : C.blue} />
   </svg>
 );
 

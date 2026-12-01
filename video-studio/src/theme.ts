@@ -17,6 +17,22 @@ export const C = {
   coralSoft: '#FFEBEF',
 } as const;
 
+/**
+ * 포스터 히어로(1장면) 전용 — 어두운 스크림 위에 얹는 색.
+ * 2·3장면의 라이트 테마와 섞지 않는다.
+ */
+export const HERO = {
+  base: '#070A10',
+  ink: '#FFFFFF',
+  inkSoft: 'rgba(255, 255, 255, 0.86)',
+  inkMuted: 'rgba(255, 255, 255, 0.66)',
+  accent: '#7EA8FF',
+  accentBar: '#3B82F6',
+  number: '#FF4D6A',
+  glass: 'rgba(255, 255, 255, 0.10)',
+  glassLine: 'rgba(255, 255, 255, 0.22)',
+} as const;
+
 export type Tone = 'coral' | 'blue' | 'emerald';
 
 export const TONES: Record<Tone, {solid: string; soft: string}> = {

@@ -4,7 +4,7 @@
 v2 는 라이트 테마 + 굵은 타이포 + 한국어 AI 나레이션 + 배경 패드/효과음까지 들어간 "진짜 쇼츠" 버전입니다.
 
 - 화면: `src/` (장면 3개 — 훅 / 비교 / 정리), 밝은 배경(`#F7F9FC`) + Pretendard 굵은 글씨 + 색 카드/막대
-- 포스터: `posterUrl` 한 줄(선택) → 훅에 둥근 포스터/스틸 카드 (없으면 예전과 동일)
+- 포스터: `posterUrl` 한 줄(선택) → 0초부터 화면을 가득 채우는 **히어로 배경** + 하단 스크림 위 헤드라인 (없으면 예전과 완전히 동일)
 - 데이터: `props/sample.json` (디깅스팟 「퇴직연금 일시금 vs 연금수령 2026」 실측 수치)
 - 음성·효과음: `public/audio/` (edge-tts 나레이션 + numpy 합성 패드/효과음)
 - 폰트: `public/fonts/Pretendard-*.woff2` (저장소에 동봉 → 로컬/CI 결과 동일)
@@ -20,10 +20,10 @@ gh workflow run render-video.yml -R tokyonyang/Adsense
 gh workflow run render-video.yml -R tokyonyang/Adsense \
   -f props_file=props/national-pension.json
 
-# 공식 포스터/스틸을 넣어서 렌더 (props 의 posterUrl 을 덮어쓴다)
-gh workflow run render-video.yml -R tokyonyang/Adsense \
-  -f props_file=props/sample.json \
-  -f poster_url=https://example.com/poster.jpg
+# 공식 포스터/스틸을 넣어서 렌더 (props 안의 posterUrl 로 넘긴다 — 워크플로에 별도 input 은 없다)
+gh workflow run render-video.yml -R tokyonyang/Adsense --ref main \
+  -f props_json="$(cat my-props-with-poster.json)" \
+  -f preview_frames=0,90,150
 
 # 결과 확인 (아티팩트: video.mp4 + frame-*.png + ffprobe.json)
 gh run list -R tokyonyang/Adsense --workflow=render-video.yml --limit 5
@@ -80,17 +80,19 @@ python3 -m pip install edge-tts numpy
 | `ctaLabel`, `url`, `source` | 마무리 카드 라벨 / 블로그 주소 / 계산 기준 각주 |
 | `accent` | 대표 강조색(기본 `#2563EB`) |
 | `posterUrl` | **선택** 공식 포스터/스틸 이미지. `https://` 원격 URL 또는 `public/` 기준 경로 |
-| `posterCaption` | **선택** 포스터 카드 아래 한 줄 캡션(예: `넷플릭스 공식 스틸`) |
-| `posterRatio` | **선택** 카드 가로÷세로. 비우면 `prepare_audio.py` 가 이미지에서 재서 채운다 |
+| `posterCaption` | **선택** 포스터 아래 한 줄 출처 캡션(예: `넷플릭스 공식 스틸`). 히어로 하단에 표시 |
+| `posterRatio` | **선택** 포스터 가로÷세로. 비우면 `prepare_audio.py` 가 이미지에서 재서 채운다 |
 | `narration` | `{voice, rate, hook, compare, takeaway}` — TTS 문장과 보이스 설정 |
 | `audio` | `{voice:[{src, seconds}], bgm:{src, volume}, sfx:{...}}` — `prepare_audio.py` 가 채웁니다 |
 
 `--props=props.resolved.json` 이 `defaultProps`를 통째로 덮어쓰므로, JSON에는 모든 필드를 넣습니다.
 `audio` 가 없는 JSON 도 렌더되지만(장면당 7초 가정, 무음) 나레이션이 없으니 `narration` 을 함께 넣고 `npm run audio` 를 돌리세요.
 
-## 포스터(선택) — `posterUrl`
+## 포스터(선택) — `posterUrl` (1장면 히어로)
 
-`posterUrl` 한 줄만 넣으면 훅(1장면) 위쪽에 **둥근 포스터 카드**가 들어갑니다.
+`posterUrl` 한 줄만 넣으면 **0프레임(영상 첫 장면)부터** 공식 포스터/스틸이 화면을 가득 채우고,
+아래쪽 어두운 스크림 위에 헤드라인·큰 숫자·출처 캡션이 얹힙니다. 피드 첫 프레임과
+유튜브가 자동으로 잡는 썸네일이 공식 비주얼로 바로 보이게 하는 것이 목적입니다.
 
 ```jsonc
 {
@@ -101,24 +103,22 @@ python3 -m pip install edge-tts numpy
 }
 ```
 
-```bash
-gh workflow run render-video.yml -R tokyonyang/Adsense --ref main \
-  -f props_json="$(cat props.json)" \
-  -f poster_url=https://blogger.googleusercontent.com/.../still.jpg
-```
-
-- **렌더 전에 미리 받습니다.** `posterUrl` 이 `http(s)://` 면 `scripts/prepare_audio.py` 가 렌더 단계 전에
-  `public/poster.<ext>` 로 내려받고 props 의 경로를 그 파일로 바꿉니다. 그래서 렌더 중 네트워크가 흔들리거나
-  원본 서버가 핫링크를 막아도 결과가 같습니다. 받은 URL 은 `public/poster.url` 에 남겨 같은 URL 이면 다시 받지 않습니다.
-  내려받기에 실패하면 경고를 남기고 원격 URL 그대로 렌더합니다(그 경우만 네트워크에 의존).
-- **글자는 그대로 라이트 테마입니다.** 사진을 배경으로 쓰면서 흰 글씨로 뒤집지 않고, 사진은
-  (1) 아주 크게 흐린 옅은 틴트로 배경에 한 겹, (2) 둥근 카드 한 장으로만 보여줍니다.
-  사진 위에 글자를 얹지 않으므로 한글 대비가 떨어지지 않습니다.
-- **카드 크기는 남는 공간을 자동으로 씁니다.** 카드가 `flex` 로 남는 세로 공간을 차지하고, 그만큼
-  훅의 글자 크기·여백이 조금 줄어듭니다. 사진은 `contain`(잘리지 않음) + 같은 사진을 흐리게 깐 여백으로
-  어떤 비율(세로 포스터 2:3, 가로 스틸 16:9)이든 깔끔하게 들어갑니다. 아주 느린 줌(Ken Burns)이 붙습니다.
-- **`posterUrl` 이 없으면 예전과 1프레임도 다르지 않습니다.** 기존 `props_json` 페이로드는 그대로 동작합니다.
-  포스터는 훅 장면에만 나오고, 비교/정리 장면 레이아웃은 손대지 않았습니다.
+- **0프레임에 바로 보입니다.** 1장면은 등장 페이드인을 끄고(`SceneShell fadeIn={false}`), 사진·헤드라인·
+  큰 숫자가 첫 프레임부터 완성된 상태입니다. 퇴장 페이드(장면이 빠져나갈 때)만 남깁니다.
+- **풀블리드 + 스크림.** 세로 포스터/정사각(비율 ≤ 1.15)은 `cover` 로 화면을 꽉 채우고(좌우만 조금 잘림),
+  가로 스틸(비율 > 1.15)은 인물이 잘리지 않도록 **폭 100% 밴드**를 위에 크게 놓고 남는 자리는 같은 사진을
+  크게 흐린 블리드로 메웁니다. 어느 쪽이든 위(브랜드 줄)·아래(헤드라인) 두 곳만 진한 그라데이션으로 덮어
+  흰 글씨 대비를 지키고, 가운데는 사진이 살아 있습니다. 줌은 아주 느린 Ken Burns(1.035→1.11).
+- **글자 크기는 자동.** 헤드라인은 가장 긴 줄이 904px 을 넘지 않는 크기를 고르고(3줄이면 한 단계 작게),
+  큰 숫자는 자릿수에 따라 줄어듭니다(`2,395` 같은 금액도 한 줄). 내용은 아래에서 위로 쌓이므로
+  글이 길어져도 잘리거나 브랜드 줄을 침범하지 않습니다.
+- **브랜드 줄·블로그 주소는 자동 반전.** 히어로 구간에서는 흰 글씨 버전으로 바뀌고, 장면이 빠져나가는
+  마지막 10프레임에서 라이트 버전과 교차 페이드합니다. 포스터 캡션과 주소가 같은 자리라
+  주소는 히어로가 끝난 뒤(비교 장면 시작) 나타납니다.
+- **2·3장면은 그대로.** 비교/정리 장면은 기존 라이트 테마 레이아웃을 손대지 않았습니다(배경 틴트만 유지).
+- **`posterUrl` 이 없으면 예전과 1프레임도 다르지 않습니다**(렌더 픽셀 비교로 확인).
+- **렌더 전에 미리 받습니다.** `posterUrl` 이 `http(s)://` 면 `scripts/prepare_audio.py` 가
+  `public/poster.<ext>` 로 내려받고 props 경로를 그 파일로 바꿉니다(같은 URL 이면 재사용).
 - 저장소에 포스터를 같이 넣고 싶으면 `public/posters/xxx.jpg` 처럼 다른 이름으로 두고
   `posterUrl` 에 그 경로를 쓰세요(`public/poster.*` 는 생성물이라 `.gitignore` 에 있습니다).
 
