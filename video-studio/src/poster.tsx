@@ -176,7 +176,7 @@ export const PosterHero: React.FC<{src: string; ratio?: number; dur: number}> = 
             width: '100%',
             height: '100%',
             objectFit: 'cover',
-            filter: 'blur(64px) brightness(0.42) saturate(1.05)',
+            filter: 'blur(80px) brightness(0.30) saturate(1.02)',
             transform: 'scale(1.35)',
           }}
         />
@@ -201,13 +201,9 @@ export const PosterHero: React.FC<{src: string; ratio?: number; dur: number}> = 
               objectFit: 'cover',
               transform: `scale(${zoom})`,
               transformOrigin: '50% 50%',
-            }}
-          />
-          {/* 밴드 아래 모서리를 배경으로 부드럽게 잇는다(사진이 딱 끊겨 보이지 않게). */}
-          <AbsoluteFill
-            style={{
-              background:
-                'linear-gradient(180deg, rgba(7, 10, 16, 0) 58%, rgba(7, 10, 16, 0.5) 82%, rgba(7, 10, 16, 0.9) 100%)',
+              // 아래 모서리를 투명으로 풀어 준다 — 바로 아래 깔린 같은 사진(흐림)과 이음매 없이 섞인다.
+              maskImage: 'linear-gradient(180deg, #000 74%, rgba(0, 0, 0, 0) 100%)',
+              WebkitMaskImage: 'linear-gradient(180deg, #000 74%, rgba(0, 0, 0, 0) 100%)',
             }}
           />
         </div>
