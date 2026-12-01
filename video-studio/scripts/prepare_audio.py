@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """블로그 쇼츠 오디오 준비 스크립트.
 
-1) props 의 `narration` 문장 3개(훅 / 비교 / 정리)를 edge-tts 로 한국어 TTS 생성 → public/audio/voice-N.mp3
-   - 보이스·속도·문장을 SHA-256 으로 지문내어 public/audio/voice-hashes.json 에 기록한다.
-     기록과 다르면(= 다른 블로그 글 props) --force-tts 없이도 자동으로 다시 만든다.
+1) props 의 `narration` 문장 3개(훅 / 비교 / 정리)를 음성으로 생성 → public/audio/voice-N.mp3
+   - props 에 `voiceboxUrl` + `voiceboxProfileId` 가 있으면 먼저 세현님 PC 의 Voicebox 서버로 만든다
+     (생성 → 앞뒤 무음 정밀 트림 → 음량 정규화 → mp3). 서버가 꺼져 있거나 실패하면 edge-tts 로 자동 폴백.
+   - 그 외에는 edge-tts 로 한국어 TTS (voiceboxUrl 이 비어 있는 기본 경로).
+   - 보이스·속도·문장(Voicebox 는 주소+프로파일)을 SHA-256 으로 지문내어 public/audio/voice-hashes.json 에 기록한다.
+     기록과 다르면(= 다른 블로그 글 props, 다른 목소리) --force-tts 없이도 자동으로 다시 만든다.
    - TTS 가 네트워크 문제로 실패할 때만 기존 mp3 를 그대로 쓴다(그 사실을 경고로 남긴다).
 2) 배경 패드(bgm.wav)와 전환 효과음(whoosh / pop / chime)을 numpy 로 합성 (외부 음원 없음)
 3) ffprobe 로 실제 음성 길이를 재서 props 의 `audio` 블록(장면별 초)을 채워 넣는다.
@@ -21,8 +24,10 @@ import json
 import math
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.request
 import wave
@@ -42,6 +47,15 @@ POSTER_EXTS = ("jpg", "png", "webp", "gif", "avif")
 POSTER_MAX_BYTES = 25 * 1024 * 1024
 POSTER_MIN_BYTES = 1500
 POSTER_UA = "Mozilla/5.0 (compatible; video-studio/1.0; +https://github.com/tokyonyang/Adsense)"
+
+# Voicebox(선택) — 세현님 PC 의 로컬 TTS 서버. props 의 voiceboxUrl/voiceboxProfileId 가 있을 때만 쓴다.
+# 주소·프로파일 ID 는 코드에 두지 않는다(공개 저장소). 로그에도 그대로 찍지 않는다.
+VOICEBOX_POLL_TIMEOUT = 420   # 문장 하나 생성 대기 상한(초). CPU 백엔드에서 문장당 40~90초.
+VOICEBOX_TOTAL_BUDGET = 900   # 세 문장 전체 상한(초). 넘으면 남은 문장은 edge-tts 폴백.
+VOICEBOX_HTTP_TIMEOUT = 60
+VOICEBOX_MP3_BITRATE = "64k"
+VOICEBOX_MP3_RATE = 24000
+TRIM_PAD = 0.05               # 트림 후 남기는 여유(초)
 
 FPS = 30
 LEAD_FRAMES = 12   # 장면 시작 후 음성 시작까지 여백
@@ -64,6 +78,17 @@ def ffprobe_path():
         if os.access(c, os.X_OK):
             return c
     return "ffprobe"
+
+
+def ffmpeg_path():
+    env = os.environ.get("FFMPEG")
+    if env and os.path.exists(env):
+        return env
+    cands = sorted(glob.glob(os.path.join(ROOT, "node_modules", "@remotion", "compositor-*", "ffmpeg")))
+    for c in cands:
+        if os.access(c, os.X_OK):
+            return c
+    return "ffmpeg"
 
 
 def audio_seconds(path):
@@ -264,6 +289,204 @@ def _fill_poster_meta(props, size=None):
         print(f"[poster] posterRatio={props['posterRatio']} (이미지 {size[0]}x{size[1]})")
 
 
+# ---------------------------------------------------------------- Voicebox (선택)
+#
+# props 에 voiceboxUrl / voiceboxProfileId 가 둘 다 있을 때만 이 경로를 쓴다.
+#   1) POST {url}/generate  {text, profile_id, language:"ko", normalize:true}  → {id}
+#   2) GET  {url}/history/{id}  → status: generating | completed | failed
+#   3) GET  {url}/audio/{id}    → WAV 24kHz mono 16bit
+#   4) 앞뒤 무음 정밀 트림 + 음량 정규화(loudnorm) → public/audio/voice-N.mp3
+# 주소나 프로파일 ID 는 로그·지문 파일·커밋 어디에도 그대로 남기지 않는다(지문은 sha256 앞 16자만).
+
+def voicebox_fingerprint(url, profile_id):
+    """목소리가 바뀌면 mp3 지문도 바뀌도록 URL+프로파일을 해시한 짧은 값만 남긴다."""
+    payload = "%s|%s" % (url.rstrip("/"), profile_id)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:16]
+
+
+def mask_secret(text, secrets):
+    """오류 메시지에 섞여 나오는 서버 주소를 지운다 — Actions 로그는 공개된다."""
+    out = str(text)
+    for secret in secrets:
+        if secret:
+            out = out.replace(secret, "***").replace(secret.rstrip("/"), "***")
+    return out
+
+
+def _voicebox_request(url, payload=None, timeout=VOICEBOX_HTTP_TIMEOUT):
+    data = None
+    headers = {"User-Agent": "video-studio/1.0 (+https://github.com/tokyonyang/Adsense)"}
+    if payload is not None:
+        data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, data=data, headers=headers, method="POST" if data else "GET")
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.read()
+
+
+def _voicebox_json(url, payload=None, timeout=VOICEBOX_HTTP_TIMEOUT):
+    raw = _voicebox_request(url, payload=payload, timeout=timeout)
+    return json.loads(raw.decode("utf-8"))
+
+
+def voicebox_ready(base):
+    """서버가 응답하고 모델이 올라와 있는지. PC 꺼짐/터널 끊김은 여기서 걸러진다."""
+    health = _voicebox_json(base + "/health", timeout=20)
+    status = str(health.get("status") or "").lower()
+    if status not in ("healthy", "ok"):
+        raise RuntimeError("health status=%s" % (status or "?"))
+    return health
+
+
+def voicebox_generate_wav(base, profile_id, text, out_wav, poll_timeout, deadline):
+    """문장 하나를 생성해 WAV 로 받는다. 완료까지 폴링한다."""
+    started = _voicebox_json(
+        base + "/generate",
+        payload={"text": text, "profile_id": profile_id, "language": "ko", "normalize": True},
+        timeout=90,
+    )
+    gid = started.get("id")
+    if not gid:
+        raise RuntimeError("generate 응답에 id 가 없습니다")
+    print("[voicebox] 요청 %s (%d자)" % (gid[:8], len(text)))
+
+    t0 = time.time()
+    info = {}
+    while True:
+        info = _voicebox_json(base + "/history/" + gid)
+        status = str(info.get("status") or "").lower()
+        if status == "completed":
+            break
+        if status in ("failed", "cancelled"):
+            raise RuntimeError("status=%s error=%s" % (status, info.get("error")))
+        if time.time() - t0 > poll_timeout or time.time() > deadline:
+            raise TimeoutError("생성 대기 초과(%ds) %s" % (int(time.time() - t0), gid[:8]))
+        time.sleep(3.0)
+
+    data = _voicebox_request(base + "/audio/" + gid, timeout=180)
+    if len(data) < 1000 or data[:4] != b"RIFF":
+        raise RuntimeError("오디오 응답이 WAV 가 아닙니다(%d bytes)" % len(data))
+    tmp = out_wav + ".part"
+    with open(tmp, "wb") as f:
+        f.write(data)
+    os.replace(tmp, out_wav)
+    print("[voicebox] 완료 %s gen=%ss audio=%ss" % (gid[:8], int(time.time() - t0), info.get("duration")))
+    return {"id": gid, "duration": info.get("duration"), "gen_seconds": round(time.time() - t0, 1)}
+
+
+def read_wav(path):
+    """생성된 WAV(모노 16bit) 전체 샘플을 numpy 로 읽는다."""
+    with wave.open(path, "rb") as f:
+        channels, width, rate, count = f.getnchannels(), f.getsampwidth(), f.getframerate(), f.getnframes()
+        raw = f.readframes(count)
+    if width != 2:
+        raise RuntimeError("지원하지 않는 WAV 샘플 폭: %d bytes" % width)
+    data = np.frombuffer(raw, dtype="<i2").astype(np.float64) / 32768.0
+    if channels > 1:
+        data = data.reshape(-1, channels).mean(axis=1)
+    return data, rate
+
+
+def wav_trim_span(path):
+    """앞뒤 무음을 10ms 프레임 RMS 로 찾아 (샘플, 샘플레이트, 시작, 길이, 설명) 을 돌려준다.
+
+    무음 바닥과 음성 피크의 중간(35%)을 문턱으로 잡아 녹음마다 다른 노이즈 플로어에 맞춘다
+    (예: 음성 -18dB / 바닥 -52dB → 문턱 약 -40dB). ffmpeg silencedetect 는 빌드·임계값에 따라
+    결과가 달라져서(공개 저장소의 Remotion 번들 ffmpeg 등) 같은 입력에도 결과가 흔들린다.
+    """
+    data, rate = read_wav(path)
+    duration = len(data) / float(rate)
+    frame = max(1, int(rate * 0.01))
+    frames = len(data) // frame
+    if frames < 10:
+        return data, rate, 0.0, duration, "유지(짧은 파일)"
+    chunk = data[: frames * frame].reshape(frames, frame)
+    db = 20.0 * np.log10(np.maximum(np.sqrt(np.mean(chunk ** 2, axis=1)), 1e-6))
+    floor = float(np.percentile(db, 10))
+    speech = float(np.percentile(db, 95))
+    if speech - floor < 10.0:
+        return data, rate, 0.0, duration, "유지(음성/무음 구분 약함: %.0f~%.0fdB)" % (floor, speech)
+    threshold = floor + (speech - floor) * 0.35
+    voiced = np.where(db > threshold)[0]
+    if not len(voiced):
+        return data, rate, 0.0, duration, "유지(음성 미검출)"
+    step = frame / float(rate)
+    start = max(0.0, voiced[0] * step - TRIM_PAD)
+    end = min(duration, (voiced[-1] + 1) * step + TRIM_PAD)
+    if end - start < 0.4:
+        return data, rate, 0.0, duration, "유지(구간 과소)"
+    return (
+        data,
+        rate,
+        round(start, 3),
+        round(end - start, 3),
+        "%.2fs~%.2fs (문턱 %.0fdB)" % (start, end, threshold),
+    )
+
+
+def peak_db(data, rate, start, span):
+    """트림 구간의 피크(dBFS). loudnorm 을 못 쓰는 ffmpeg 에서는 이 값으로 볼륨을 맞춘다."""
+    seg = data[int(start * rate): int((start + span) * rate)]
+    if not len(seg):
+        return None
+    return 20.0 * math.log10(max(float(np.max(np.abs(seg))), 1e-6))
+
+
+def encode_voice_mp3(wav, mp3, start, dur, peak=None):
+    """트림한 구간을 음량 정규화해 24kHz 모노 mp3 로 저장. loudnorm 실패 시 피크 기준 볼륨 보정."""
+    # 확장자를 .mp3 로 유지해야 muxer 를 고를 수 있다(.part 로 끝나면 "Invalid argument").
+    tmp = os.path.splitext(mp3)[0] + ".tmp.mp3"
+    head = [
+        ffmpeg_path(), "-hide_banner", "-loglevel", "error", "-y",
+        "-ss", "%.3f" % start, "-t", "%.3f" % dur, "-i", wav,
+    ]
+    tail = [
+        "-ac", "1", "-ar", str(VOICEBOX_MP3_RATE),
+        "-c:a", "libmp3lame", "-b:a", VOICEBOX_MP3_BITRATE, tmp,
+    ]
+    proc = subprocess.run(
+        head + ["-af", "loudnorm=I=-16:TP=-1.5:LRA=11,aresample=%d" % VOICEBOX_MP3_RATE] + tail,
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode == 0 and os.path.exists(tmp) and os.path.getsize(tmp) > MIN_MP3_BYTES:
+        os.replace(tmp, mp3)
+        return
+    loudnorm_error = "%s %s" % (proc.returncode, (proc.stderr or "").strip()[-200:])
+    # loudnorm 을 지원하지 않는 ffmpeg(Remotion 번들 등)를 위한 피크 기반 폴백
+    if peak is None:
+        gain_filter = "aresample=%d" % VOICEBOX_MP3_RATE
+    else:
+        gain = max(-18.0, min(12.0, -1.5 - peak))
+        gain_filter = "volume=%.1fdB,aresample=%d" % (gain, VOICEBOX_MP3_RATE)
+        print("[voicebox] loudnorm 사용 불가 — 피크 %.1fdB 기준 %+.1fdB 보정" % (peak, gain))
+    proc = subprocess.run(head + ["-af", gain_filter] + tail, capture_output=True, text=True)
+    if proc.returncode == 0 and os.path.exists(tmp) and os.path.getsize(tmp) > MIN_MP3_BYTES:
+        os.replace(tmp, mp3)
+        return
+    raise RuntimeError("mp3 인코딩 실패: %s %s" % (loudnorm_error, (proc.stderr or "").strip()[-200:]))
+
+
+def voicebox_to_mp3(base, profile_id, text, mp3_path, poll_timeout, deadline):
+    """한 문장: 생성 → WAV → 앞뒤 무음 트림 → 음량 정규화 → mp3."""
+    tmpdir = tempfile.mkdtemp(prefix="voicebox-")
+    try:
+        wav = os.path.join(tmpdir, "take.wav")
+        info = voicebox_generate_wav(base, profile_id, text, wav, poll_timeout, deadline)
+        data, rate, start, span, how = wav_trim_span(wav)
+        raw = round(len(data) / float(rate), 3)
+        encode_voice_mp3(wav, mp3_path, start, span, peak_db(data, rate, start, span))
+        out = audio_seconds(mp3_path)
+        print(
+            "[voicebox] %s 원본 %.2fs → 트림 %s (%.2fs) → mp3 %.2fs"
+            % (os.path.basename(mp3_path), raw, how, span, out)
+        )
+        info.update({"raw_seconds": raw, "trim_start": start, "trim_seconds": span, "mp3_seconds": out})
+        return info
+    finally:
+        shutil.rmtree(tmpdir, ignore_errors=True)
+
+
 # ---------------------------------------------------------------- TTS
 async def _tts_one(text, out_path, voice, rate):
     import edge_tts
@@ -275,9 +498,12 @@ async def _tts_one(text, out_path, voice, rate):
 
 
 # ------------------------------------------------------- TTS 지문(hash) 기록
-def voice_hash(voice, rate, text):
-    """같은 음성이 나오는 조건(보이스·속도·문장)을 하나의 지문으로 묶는다."""
-    payload = json.dumps({"voice": voice, "rate": rate, "text": text}, ensure_ascii=False, sort_keys=True)
+def voice_hash(voice, rate, text, voicebox_fp=None):
+    """같은 음성이 나오는 조건(보이스·속도·문장, 또는 Voicebox 프로파일·문장)을 하나의 지문으로 묶는다."""
+    if voicebox_fp:
+        payload = json.dumps({"voicebox": voicebox_fp, "text": text}, ensure_ascii=False, sort_keys=True)
+    else:
+        payload = json.dumps({"voice": voice, "rate": rate, "text": text}, ensure_ascii=False, sort_keys=True)
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
@@ -309,19 +535,29 @@ def save_hashes(hashes):
     os.replace(tmp, HASH_FILE)
 
 
-def hash_entry(voice, rate, text, size):
-    """이 mp3 가 어느 나레이션으로 만들어졌는지 남긴다(해시 + 사람이 읽을 짧은 문장)."""
-    return {
-        "hash": voice_hash(voice, rate, text),
-        "voice": voice,
-        "rate": rate,
+def hash_entry(voice, rate, text, size, voicebox_fp=None):
+    """이 mp3 가 어느 나레이션으로 만들어졌는지 남긴다(해시 + 사람이 읽을 짧은 문장).
+
+    Voicebox 를 쓴 경우 서버 주소·프로파일 ID 대신 해시 앞자리(voice_fp)만 남긴다 —
+    이 파일은 공개 저장소에 커밋된다.
+    """
+    entry = {
+        "hash": voice_hash(voice, rate, text, voicebox_fp),
         "chars": len(text),
         "text": text,
         "bytes": size,
     }
+    if voicebox_fp:
+        entry["engine"] = "voicebox"
+        entry["voice_fp"] = voicebox_fp
+    else:
+        entry["engine"] = "edge-tts"
+        entry["voice"] = voice
+        entry["rate"] = rate
+    return entry
 
 
-def check_voice(name, text, voice, rate, force, hashes):
+def check_voice(name, text, voice, rate, force, hashes, voicebox_fp=None):
     """(다시 만들어야 하는가, 사유). mp3 가 없거나 문장/보이스/파일이 기록과 다르면 다시 만든다."""
     out_path = os.path.join(AUDIO_DIR, name)
     exists = os.path.exists(out_path) and os.path.getsize(out_path) > MIN_MP3_BYTES
@@ -333,7 +569,11 @@ def check_voice(name, text, voice, rate, force, hashes):
     saved = entry.get("hash")
     if not saved:
         return True, "해시 기록 없음"
-    if saved != voice_hash(voice, rate, text):
+    if saved != voice_hash(voice, rate, text, voicebox_fp):
+        if voicebox_fp and entry.get("voice_fp") and entry.get("voice_fp") != voicebox_fp:
+            return True, "Voicebox 목소리 바뀜"
+        if voicebox_fp and entry.get("engine") != "voicebox":
+            return True, "Voicebox 로 전환"
         return True, "나레이션 문장/보이스 바뀜"
     saved_bytes = entry.get("bytes")
     if isinstance(saved_bytes, int) and saved_bytes != os.path.getsize(out_path):
@@ -341,7 +581,7 @@ def check_voice(name, text, voice, rate, force, hashes):
     return False, "기록 일치"
 
 
-def synth_voice(texts, voice, rate, force, hashes, retries=3):
+def synth_edge_tts(texts, voice, rate, force, hashes, retries=3):
     """문장이 바뀌면 자동으로 다시 만들고, TTS 네트워크 실패 시에만 기존 mp3 를 쓴다."""
     results = []
     entries = hashes.setdefault("entries", {})
@@ -380,6 +620,50 @@ def synth_voice(texts, voice, rate, force, hashes, retries=3):
         save_hashes(hashes)
         print(f"[tts] {os.path.relpath(HASH_FILE, ROOT)} 갱신")
     return results
+
+
+def synth_voicebox(texts, force, hashes, url, profile_id):
+    """Voicebox 로 세 문장을 만든다. 한 문장이라도 실패하면 예외를 그대로 올려보낸다(호출자 폴백)."""
+    base = url.rstrip("/")
+    fp = voicebox_fingerprint(base, profile_id)
+    voicebox_ready(base)
+    print(f"[voicebox] 서버 준비됨 — 프로파일 지문 {fp}")
+    deadline = time.time() + VOICEBOX_TOTAL_BUDGET
+    results = []
+    entries = hashes.setdefault("entries", {})
+    touched = False
+    for i, text in enumerate(texts, start=1):
+        name = f"voice-{i}.mp3"
+        out_path = os.path.join(AUDIO_DIR, name)
+        should_render, reason = check_voice(name, text, None, None, force, hashes, voicebox_fp=fp)
+        if not should_render:
+            print(f"[voicebox] {name}: 재사용 ({reason})")
+            results.append((out_path, "kept"))
+            continue
+        print(f"[voicebox] {name}: 생성 ({reason})")
+        voicebox_to_mp3(base, profile_id, text, out_path, VOICEBOX_POLL_TIMEOUT, deadline)
+        entries[name] = hash_entry(None, None, text, os.path.getsize(out_path), voicebox_fp=fp)
+        touched = True
+        results.append((out_path, "generated"))
+    if touched:
+        save_hashes(hashes)
+        print(f"[voicebox] {os.path.relpath(HASH_FILE, ROOT)} 갱신")
+    return results
+
+
+def synth_voice(texts, voice, rate, force, hashes, voicebox=None):
+    """Voicebox 가 지정되어 있으면 먼저 시도하고, 어떤 이유로든 실패하면 edge-tts 로 통째로 폴백한다."""
+    if voicebox:
+        url = voicebox.get("url") or ""
+        try:
+            return synth_voicebox(texts, force=force, hashes=hashes, url=url, profile_id=voicebox.get("profile_id"))
+        except Exception as exc:  # noqa: BLE001 - PC 꺼짐·터널 끊김·생성 오류를 모두 같은 방식으로 처리
+            reason = mask_secret(exc, [url])
+            print(f"[warn] Voicebox 실패 — edge-tts 로 폴백합니다: {reason}", file=sys.stderr)
+            note_step_summary([f"⚠️ Voicebox 실패 → edge-tts 폴백: {reason[:300]}"])
+            # 문장마다 목소리가 섞이지 않게 세 문장을 모두 edge-tts 로 다시 만든다(지문 불일치라 재생성된다).
+            force = True
+    return synth_edge_tts(texts, voice, rate, force=force, hashes=hashes)
 
 
 def note_step_summary(lines):
@@ -541,6 +825,11 @@ def main():
     parser.add_argument("--force-tts", action="store_true", help="기존 mp3 가 있어도 다시 생성")
     args = parser.parse_args()
 
+    try:
+        sys.stdout.reconfigure(line_buffering=True)  # Voicebox 생성처럼 오래 걸리는 단계가 Actions 로그에 바로 보이게
+    except (AttributeError, ValueError):
+        pass
+
     props_path = args.props if os.path.isabs(args.props) else os.path.join(ROOT, args.props)
     with open(props_path, encoding="utf-8") as f:
         props = json.load(f)
@@ -561,6 +850,22 @@ def main():
     voice = args.voice or narration.get("voice") or "ko-KR-SunHiNeural"
     rate = args.rate or narration.get("rate") or "+8%"
 
+    # Voicebox(선택): props 의 voiceboxUrl + voiceboxProfileId 가 둘 다 있을 때만 쓴다.
+    # 주소는 지문/로그/커밋에 남기지 않는다. props.resolved.json 에서도 바로 지운다.
+    raw_url = props.pop("voiceboxUrl", None)
+    raw_profile = props.pop("voiceboxProfileId", None)
+    vb_url = raw_url.strip() if isinstance(raw_url, str) else ""
+    vb_profile = raw_profile.strip() if isinstance(raw_profile, str) else ""
+    voicebox = None
+    if vb_url and vb_profile:
+        if re.match(r"^https?://", vb_url, re.I):
+            voicebox = {"url": vb_url, "profile_id": vb_profile}
+            print(f"[voicebox] props 지정됨 — 프로파일 지문 {voicebox_fingerprint(vb_url, vb_profile)}")
+        else:
+            print("[warn] voiceboxUrl 이 http(s) 주소가 아닙니다 — edge-tts 를 씁니다.", file=sys.stderr)
+    elif vb_url or vb_profile:
+        print("[warn] voiceboxUrl/voiceboxProfileId 는 둘 다 있어야 합니다 — edge-tts 를 씁니다.", file=sys.stderr)
+
     texts = [(narration.get(key) or "").strip() for key in SCENE_KEYS]
     missing = [SCENE_KEYS[i] for i, t in enumerate(texts) if not t]
     if missing:
@@ -577,7 +882,10 @@ def main():
             path = os.path.join(AUDIO_DIR, name)
             if not os.path.exists(path):
                 raise SystemExit(f"--no-tts 인데 기존 음성이 없습니다: {path}")
-            should_render, reason = check_voice(name, text, voice, rate, False, hashes)
+            should_render, reason = check_voice(
+                name, text, voice, rate, False, hashes,
+                voicebox_fp=voicebox_fingerprint(voicebox["url"], voicebox["profile_id"]) if voicebox else None,
+            )
             if should_render:
                 stale.append(f"{name}({reason})")
         if stale:
@@ -585,7 +893,7 @@ def main():
             note_step_summary(["⚠️ `--no-tts` 로 기존 음성을 재사용했습니다(나레이션 불일치): " + ", ".join(stale)])
         voice_status = ["reused"] * len(texts)
     else:
-        voice_status = [s for _, s in synth_voice(texts, voice, rate, force=args.force_tts, hashes=hashes)]
+        voice_status = [s for _, s in synth_voice(texts, voice, rate, force=args.force_tts, hashes=hashes, voicebox=voicebox)]
         stale = [f"voice-{i}.mp3" for i, s in enumerate(voice_status, start=1) if s == "kept-after-error"]
         if stale:
             note_step_summary(["⚠️ TTS 재생성 실패로 기존 음성을 사용했습니다: " + ", ".join(stale)])
