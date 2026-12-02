@@ -83,10 +83,24 @@ python3 -m pip install edge-tts numpy
 | `posterCaption` | **선택** 포스터 아래 한 줄 출처 캡션(예: `넷플릭스 공식 스틸`). 히어로 하단에 표시 |
 | `posterRatio` | **선택** 포스터 가로÷세로. 비우면 `prepare_audio.py` 가 이미지에서 재서 채운다 |
 | `narration` | `{voice, rate, hook, compare, takeaway}` — TTS 문장과 보이스 설정 |
+| `voiceboxUrl`, `voiceboxProfileId` | **선택** 이 둘이 다 있으면 edge-tts 대신 Voicebox 서버에서 나레이션을 만든다(아래 「Voicebox로 내레이션」). 주소·프로파일 ID 는 코드·커밋에 적지 않고 실행할 때만 넘긴다 |
 | `audio` | `{voice:[{src, seconds}], bgm:{src, volume}, sfx:{...}}` — `prepare_audio.py` 가 채웁니다 |
 
 `--props=props.resolved.json` 이 `defaultProps`를 통째로 덮어쓰므로, JSON에는 모든 필드를 넣습니다.
 `audio` 가 없는 JSON 도 렌더되지만(장면당 7초 가정, 무음) 나레이션이 없으니 `narration` 을 함께 넣고 `npm run audio` 를 돌리세요.
+
+## Voicebox로 내레이션 (선택)
+
+`props.voiceboxUrl` 과 `props.voiceboxProfileId` 를 **둘 다** 넣으면 `prepare_audio.py` 가 그 서버로 나레이션을 만든다.
+또는 같은 값을 환경변수 `VOICEBOX_URL` / `VOICEBOX_PROFILE_ID` 로 넘겨도 된다(props 가 우선) — Actions Secrets 로 넘기면 로그에서 가려진다.
+
+1. `POST {url}/generate` (text, profile_id, language=ko, normalize=true) → `GET /history/{id}` 폴링 → `GET /audio/{id}` (WAV)
+2. 앞뒤 무음을 10ms 프레임 RMS(적응형 문턱)로 잘라내고 loudnorm(-16 LUFS)으로 음량을 맞춰 `public/audio/voice-N.mp3`(24kHz 모노 64k) 저장
+3. `voice-hashes.json` 에는 주소·프로파일 ID 대신 `engine: "voicebox"` + `voice_fp`(sha256 앞 16자)만 남긴다 — 목소리나 문장이 바뀌면 자동 재생성
+4. 서버가 꺼져 있거나(터널 끊김) 생성이 실패하면 경고만 남기고 **세 문장 모두** edge-tts 로 폴백한다(목소리 섞임 방지, Step Summary 에 ⚠️)
+
+CPU 백엔드에서 문장당 40~120초, 세 문장 5~6분 걸린다(문장당 상한 420초, 전체 900초). 주소·프로파일 ID 는 공개 저장소이므로
+props 예시·문서·커밋에 값 자체를 적지 말고 실행할 때만(또는 Secret 으로) 넣는다.
 
 ## 포스터(선택) — `posterUrl` (1장면 히어로)
 
