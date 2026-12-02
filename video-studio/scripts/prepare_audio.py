@@ -856,11 +856,18 @@ def main():
     raw_profile = props.pop("voiceboxProfileId", None)
     vb_url = raw_url.strip() if isinstance(raw_url, str) else ""
     vb_profile = raw_profile.strip() if isinstance(raw_profile, str) else ""
+    if not (vb_url and vb_profile):
+        # props 를 쓸 수 없을 때의 보조 경로: 워크플로가 secrets 를 env 로 넘기면 Actions 가 로그에서 가린다.
+        env_url = (os.environ.get("VOICEBOX_URL") or "").strip()
+        env_profile = (os.environ.get("VOICEBOX_PROFILE_ID") or "").strip()
+        if env_url and env_profile:
+            vb_url, vb_profile = env_url, env_profile
+            print("[voicebox] 환경변수 VOICEBOX_URL/VOICEBOX_PROFILE_ID 사용")
     voicebox = None
     if vb_url and vb_profile:
         if re.match(r"^https?://", vb_url, re.I):
             voicebox = {"url": vb_url, "profile_id": vb_profile}
-            print(f"[voicebox] props 지정됨 — 프로파일 지문 {voicebox_fingerprint(vb_url, vb_profile)}")
+            print(f"[voicebox] 사용 — 프로파일 지문 {voicebox_fingerprint(vb_url, vb_profile)}")
         else:
             print("[warn] voiceboxUrl 이 http(s) 주소가 아닙니다 — edge-tts 를 씁니다.", file=sys.stderr)
     elif vb_url or vb_profile:
