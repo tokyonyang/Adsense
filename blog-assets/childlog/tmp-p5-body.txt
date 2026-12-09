@@ -1,0 +1,270 @@
+<style>.cl-checklist li:before{content:"" !important;width:10px;height:5px;border-left:2.5px solid #2563eb;border-bottom:2.5px solid #2563eb;transform:rotate(-45deg);font-size:0;top:15px;left:2px;margin-top:1px;}</style>
+
+<figure class="cl-figure"><img alt="도서관 공작실에서 엄마와 6살 아이가 크리스마스 케이크를 함께 꾸미는 모습을 그린 일러스트" src="https://cdn.jsdelivr.net/gh/tokyonyang/Adsense@main/blog-assets/childlog/childlog-5-hero.jpg" /><figcaption>6살이 좋아하는 만들기 체험 6곳 — 케이크&#183;썬캐처&#183;마그넷&#183;공예를 6살 기준으로 정리했습니다. (이미지는 이해를 돕기 위한 일러스트입니다)</figcaption></figure>
+
+<div class="cl-lead">
+<p>6살이 좋아하는 만들기 체험만 모았다. 케이크, 썬캐처, 마그넷, 공예까지, 이번에 새로 찾은 6곳이다.</p>
+<p>앞선 글에서 케이크&#183;리스&#183;카드를 이미 많이 다뤘다. 1편의 부산 서구 포일아트 카드&#183;케이크, 2편의 해운대 보틀케이크&#183;청도 리스&#183;광주 푸른길 리스&#183;아산 카드&#183;원주 미리내 마카롱, 3편 서울형 키즈카페 컵케이크&#183;미니트리&#183;리스, 4편 김해 리스&#183;파주 오너먼트&#183;명장 테라리움&#183;모루 리스는 이번 글에서 뺐다. 그래서 이번 글은 앞선 글에 없던 만들기만 모았다.</p>
+<p>기준은 1&#183;2&#183;3&#183;4편이랑 똑같다. 첫째, 6살이 직접 손으로 만드는가. 둘째, 만든 걸 들고 오는가. 셋째, 지금 신청할 수 있는가. 여기에 하나를 더했다. 넷째, 시간대가 6살 체력에 맞는가. 평일 밤 7시 시작은 6살에겐 늦다.</p>
+<p>이번 글도 1&#183;2&#183;3&#183;4편이랑 똑같다. 아직 열리지 않은 행사라 다녀온 후기가 없다. 그래서 공식 공지, 보도자료, 도서관&#183;센터 공식 안내를 3개 이상 겹쳐서 봤다. 여러 곳에서 반복되는 날짜&#183;대상&#183;신청 방법만 남겼다. 한 곳에서만 나오는 얘기는 빼거나 &#8216;확인 필요&#8217;라고 적었다. 기대평은 우리 집 6살 기준이다.</p>
+<p>리스&#183;마카롱&#183;카드는 이번에 새로 찾은 프로그램이 없어서 들어가지 않았다. 용인 청덕도서관 쿠키&#183;루돌프 케이크 만들기도 날짜&#183;대상&#183;신청 방법이 어느 공지에도 안 나와 있어서 이번 글에서는 뺐다. 용인시도서관 누리집에서 직접 확인해야 한다.</p>
+</div>
+
+<div class="cl-summary">
+<span class="cl-summary-t">3줄 요약</span>
+<ul>
+<li><strong>신청 마감이 제일 급한 곳은 정선군가족센터 크리스마스 공예 체험</strong>입니다. 오늘 12월 9일 16:00까지, 추가모집 7가정뿐입니다.</li>
+<li><strong>6살 나이가 딱 맞는 곳은 부산 금정도서관 꼬마 산타 케이크 만들기</strong>입니다. 유아 6~7세반, 12월 13일 일요일 오전 10시 30분, 재료비 8,000원입니다.</li>
+<li><strong>예약 없이 갈 수 있는 곳은 금정도서관 썬캐처와 성남 중원도서관 바다유리 마그넷</strong>입니다. 12월 13일 금정도서관, 12월 19일 중원도서관 1층 로비에서 현장 체험으로 안내돼 있습니다.</li>
+</ul>
+</div>
+
+<h2>한눈에 보기 &#8212; 12월 9일 기준, 만들기만 모은 것</h2>
+
+<div class="cl-table-wrap">
+<table>
+<thead><tr><th>어디</th><th>뭐 하는 데</th><th>언제</th><th>누구</th><th>돈</th><th>예약</th></tr></thead>
+<tbody>
+<tr><td>정선군가족센터</td><td>크리스마스 공예 체험 &#8212; 트리&#183;도어벨 장식 만들기</td><td>12/16 수 19:00~21:00 (2시간)</td><td>유&#183;초등 자녀 둔 가족, 추가모집 7가정</td><td>미확인(공지에 금액 없음)</td><td>~12/9 16:00 가족센터 홈페이지 선착순</td></tr>
+<tr><td>부산 금정도서관</td><td>꼬마 산타의 크리스마스 케이크 만들기</td><td>유아반 12/13 일 10:30~12:00, 초등반 12/19 토 10:30~12:00</td><td>유아 6~7세+보호자, 초등 1~3학년+보호자, 각 12팀</td><td>재료비 8,000원</td><td>11/27부터 홈페이지 선착순</td></tr>
+<tr><td>부산 금정도서관</td><td>겨울빛을 담은 명화 썬캐처 만들기</td><td>12/13 일 10:00~15:00, 운영시간 내 자율체험</td><td>미확인(공지에 대상 없음)</td><td>미확인(공지에 금액 없음)</td><td>예약 없음, 1인 1개, 재료 소진 시 종료</td></tr>
+<tr><td>경기도교육청평생학습관</td><td>슈크림트리 케이크 만들기</td><td>12/19 토 13:30~15:30 (2시간)</td><td>유아&#183;초등 1~2학년+보호자, 15가족</td><td>무료(재료비 없음)</td><td>12/1~12/11 18:00 홈페이지 선착순, 정원 마감&#183;대기자만</td></tr>
+<tr><td>성남 중원도서관</td><td>바다유리 마그넷&#183;포인세티아 화분 만들기</td><td>화분 12/12 토 12:00~14:00, 마그넷 12/19 토 10:00~14:00</td><td>미확인(공지에 대상 없음)</td><td>미확인(공지에 금액 없음)</td><td>미확인(공지에 신청 방법 없음)</td></tr>
+<tr><td>원주 그림책도서관</td><td>크리스마스 케이크 만들기</td><td>12/20 일, 시간 미확인</td><td>가족(세부 연령 미확인)</td><td>미확인(공지에 금액 없음)</td><td>12/4~12/16 그림책도서관 누리집</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="cl-tip">
+<span class="cl-tip-t">이번 글에서 뺀 것</span>
+<p>1편에서 다룬 안성 선물공장 카드&#183;종이트리, 부산 서구 포일아트 카드&#183;케이크, 천안 문학관은 이미 다뤄서 반복하지 않았다. 2편에서 다룬 해운대 보틀케이크, 청도 리스, 광주 푸른길 리스, 아산 카드, 원주 미리내 마카롱도 마찬가지다. 3편 서울형 키즈카페 컵케이크&#183;미니트리&#183;리스&#183;트리 오르골, 4편 김해 리스&#183;파주 오너먼트&#183;명장 테라리움&#183;모루 리스도 뺐다.</p>
+<p>정선군가족센터 크리스마스 쿠키 만들기는 공지에 &#8216;마감&#8217;이라고 적혀 있어서 뺐다. 평생학습관 크리스마스 도넛 만들기는 초등 3~6학년 대상이라 6살은 안 맞아서 뺐다. 원주 그림책도서관 영어 그림책 팝업카드 만들기도 초등 대상이라 뺐다.</p>
+</div>
+
+<h2>먼저 알아둘 것 &#8212; 만들기만 모은 기준</h2>
+
+<p>프로그램으로 들어가기 전에 이번 글의 기준부터 정리한다.</p>
+
+<ul>
+<li><strong>만들기만:</strong> 보고 듣는 프로그램은 넣지 않았다. 만든 걸 들고 오는 게 기준이다. 케이크는 만들어서 집에 가져오고, 썬캐처&#183;마그넷&#183;화분은 집에 걸거나 붙여서 크리스마스까지 본다.</li>
+<li><strong>날짜:</strong> 신청 마감&#183;날짜가 지난 프로그램은 넣지 않았다. 정선군가족센터 쿠키 만들기처럼 공지에 &#8216;마감&#8217;이라고 적힌 곳도 뺐다.</li>
+<li><strong>미확인 표기:</strong> 비용&#183;대상&#183;예약 방법이 공지에 없는 곳은 &#8216;미확인&#8217;으로 적었다. 공지에 없는 걸 &#8216;무료&#8217;라고 단정하지 않았다.</li>
+<li><strong>신청 전 확인:</strong> 신청 전에 공식 페이지에서 최종 확인하는 게 먼저다.</li>
+</ul>
+
+<h2>1. 정선군가족센터 &#8212; 크리스마스 공예 체험, 신청이 오늘 16시까지다</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v"><strong>12월 16일(수)</strong> &#183; 19:00~21:00 (2시간)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">정선군가족센터 1층 교육실 1&#183;3, 쿠킹스튜디오, 대강당</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">유&#183;초등 자녀를 둔 가족 &#183; <strong>추가모집 A반 3가정&#183;B반 4가정</strong></span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v">미확인(공지에 금액 없음)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v">가족센터 홈페이지 선착순 &#183; <strong>~12월 9일(수) 16:00까지</strong></span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">미확인(공지에 가족센터 전용 전화번호 없음 &#183; 정선군청 대표전화 1544-9053)</span></div>
+</div>
+
+<p>정선군가족센터는 12월 16일&#183;17일에 &#8216;해피 미리 크리스마스!&#8217;를 한다. 쿠키 만들기는 이미 마감이라고 공지에 적혀 있다. 남은 건 공예 체험과 원예 체험, 인형극이다.</p>
+
+<p>공예 체험은 가족이 함께 크리스마스 장식(트리 및 도어벨)을 만든다. 추가모집이라 A반 3가정, B반 4가정, 합쳐서 7가정만 받는다. 같은 날 같은 시간에 원예 체험도 있다. 미니 화분과 트리 바구니를 만드는데 10가정 24명을 모집한다. 12월 17일에는 가족 인형극 공연이 19:00~20:00에 있고 전화로 접수한다. 행사에 참여한 아이에게는 귀가할 때 산타가 과자 선물꾸러미를 준다고 적혀 있다.</p>
+
+<div class="cl-tip">
+<span class="cl-tip-t">확인 포인트 &#8212; 비용과 가족센터 전화번호가 공지에 없다</span>
+<p>공지에 금액이 없어서 무료인지 재료비가 따로 드는지 알 수 없다. 가족센터 전용 전화번호도 공지에 없어서, 정선군청 대표전화(1544-9053)로는 가족센터 프로그램 문의를 바로 하기 어렵다. 가족센터 홈페이지에서 신청 방법과 비용을 확인하는 게 먼저다. 첨부된 홍보안내문 이미지 2건은 이번 확인에서 열지 못했으니, 세부 내용이 이미지 안에 더 있을 수 있다.</p>
+</div>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>신청 마감이 오늘 16시라 제일 급하다. 추가모집이 7가정뿐이라 정선 근처라면 지금 바로 신청해야 한다. 다만 19시 시작이라 6살에겐 늦다. 2시간이면 끝나는 21시라 평일 밤에는 무리다. 트리&#183;도어벨은 집에 가져와서 크리스마스까지 본다는 게 장점이다. 쿠키 만들기는 이미 마감이라, 쿠키를 노리고 갔다면 헛걸음이다.</p>
+</div>
+
+<h2>2. 부산 금정도서관 &#8212; 꼬마 산타의 크리스마스 케이크 만들기, 유아반이 6살 딱 맞는다</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v">유아가족반 <strong>12월 13일(일)</strong> 10:30~12:00 (1시간 30분) &#183; 초등가족반 12월 19일(토) 10:30~12:00</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">금정도서관 1층 창의공작소 강의실</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">유아 <strong>6세~7세(2020~2021년생)</strong>+보호자 1인, 초등 1~3학년+보호자 1인 &#183; <strong>각 12팀</strong></span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v"><strong>재료비 8,000원</strong>(신청 시, 입금 안내 예정)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v"><strong>11월 27일(금) 10:00부터</strong> 선착순 &#183; 금정도서관 홈페이지 온라인수강신청</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">어린이자료실 051-519-5626</span></div>
+</div>
+
+<p>금정도서관은 12월 &#8216;크리스마스in금정&#8217; 행사로 &#8216;꼬마 산타의 크리스마스 케이크 만들기&#8217;를 한다. 미니 크리스마스 케이크를 만들고 예쁘게 꾸미는 체험이다.</p>
+
+<p>유아반은 6~7세, 초등반은 1~3학년으로 나뉜다. 각 12팀씩 받는다. 도서관 공식 공지 2곳에서 날짜&#183;대상&#183;재료비&#183;신청 방법이 똑같이 나온다.</p>
+
+<div class="cl-tip">
+<span class="cl-tip-t">확인 포인트 &#8212; 12팀이 찼는지 공지에서 확인이 안 된다</span>
+<p>신청이 11월 27일부터 선착순이라, 12월 9일인 지금 12팀이 남았는지는 공지에서 알 수 없다. 신청 전에 금정도서관 홈페이지 온라인수강신청 페이지에서 잔여 여부를 확인해야 한다. 재료비 8,000원은 신청할 때 입금 안내를 받는다고 적혀 있다.</p>
+</div>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>2020년생 6살이 딱 맞는 나이다. 유아반이 따로 있어서 초등 형&#183;누나랑 섞이지 않는다. 1시간 30분이라 케이크 꾸미기에는 적당하고, 일요일 오전 10시 30분이라 주말 일정 짜기 좋다. 미니 케이크라 들고 오면 당일 간식으로 끝낸다. 크리스마스까지 두고 보는 장식은 아니다. 12팀이라 경쟁은 있다.</p>
+</div>
+
+<h2>3. 부산 금정도서관 &#8212; 겨울빛을 담은 명화 썬캐처 만들기, 예약 없이 가서 만든다</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v"><strong>12월 13일(일)</strong> 10:00~15:00 (운영시간 내 자율체험)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">금정도서관</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">미확인(공지에 대상 없음 &#183; 어린이 체험 행사로 안내)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v">미확인(공지에 금액 없음)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v">예약 없음 &#183; <strong>1인 1개</strong> &#183; 재료 소진 시 종료</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">어린이자료실 051-519-5626</span></div>
+</div>
+
+<p>금정도서관 &#8216;크리스마스in금정&#8217; 행사에는 썬캐처 만들기도 있다. 명화와 겨울빛을 담은 썬캐처를 만드는 어린이 체험 행사다. 운영시간 안에 가서 자율적으로 체험하는 방식이라 예약이 없다.</p>
+
+<p>1인 1개씩 만든다. 재료가 소진되면 행사가 끝난다. 12월 6일 회차는 지났고 12월 13일 회차만 남았다.</p>
+
+<div class="cl-tip">
+<span class="cl-tip-t">확인 포인트 &#8212; 공지 날짜 표기에 연도 오류가 있다</span>
+<p>도서관 공지 2곳에 모두 &#8216;2025. 12. 6.(일), 13.(일)&#8217;이라고 적혀 있다. 그런데 2025년 12월 13일은 토요일이고, 2026년 12월 13일이 일요일이다. 행사 기간이 2026년 12월인 걸 보면 연도 표기 오류로 보인다. 12월 13일 일요일이 맞는지는 방문 전에 도서관(051-519-5626)에 확인하는 게 안전하다.</p>
+</div>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>예약 없이 가서 만든다는 게 제일 편하다. 1인 1개라 형제끼리 가면 각자 하나씩 받는다. 케이크 반이랑 같은 날이라 오전에 케이크 만들고 썬캐처까지 이어서 할 수 있다. 다만 재료 소진 시 종료라 오후 늦게 가면 없을 수 있다. 오전에 가는 게 낫다.</p>
+</div>
+
+<figure class="cl-figure"><img alt="겨울 창가에서 아이와 엄마가 바다유리와 꽃으로 만든 썬캐처를 들어 올려 보는 모습을 그린 일러스트" src="https://cdn.jsdelivr.net/gh/tokyonyang/Adsense@main/blog-assets/childlog/childlog-5-mid.jpg" /><figcaption>바다유리와 겨울 꽃으로 만든 썬캐처, 창가에 걸면 빛이 색으로 갈라진다. (일러스트)</figcaption></figure>
+
+<h2>4. 경기도교육청평생학습관 &#8212; 슈크림트리 케이크 만들기, 정원 찼고 대기자만 받는다</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v"><strong>12월 19일(토)</strong> 13:30~15:30 (2시간)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">경기도교육청평생학습관 제1회의실(4층)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">유아, 초등 1~2학년+보호자 &#183; <strong>15가족</strong>(자녀 1~2명+보호자 1명, 최대 3명)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v"><strong>무료</strong>(재료비 없음)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v"><strong>12월 1일 10:00~12월 11일(금) 18:00</strong> &#183; 평생학습관 홈페이지 선착순</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">어린이실 031-259-1081</span></div>
+</div>
+
+<p>경기도교육청평생학습관은 크리스마스 독서체험 &#8216;책과 함께 달콤한 크리스마스&#8217;를 한다. 슈크림트리 케이크 만들기는 가족이 함께 크리스마스 케이크를 만드는 프로그램이다. 가족당 케이크 1개를 만든다.</p>
+
+<p>같은 행사에 크리스마스 도넛 만들기도 있는데 초등 3~6학년 대상이라 6살은 안 맞아서 이번 글에서는 뺐다. 겨울간식 미니어처 만들기도 초등 3~6학년 대상이다.</p>
+
+<div class="cl-tip">
+<span class="cl-tip-t">확인 포인트 &#8212; 정원 15가족이 찼고 대기자도 11명이다</span>
+<p>공식 강의 상세 페이지 기준, 현재 참여 15명&#183;모집 15명으로 정원이 찼다. 대기자도 11명(대기자 정원 10명)이 올라 있다. 신청 기간이 12월 11일까지 열려 있어도, 지금 신청하면 대기자로만 걸 수 있고 대기자 정원도 찬 상태다. 신청할 때는 보호자 계정으로 신청할 수 없고, 참가자 본인 이름으로 회원가입을 먼저 해야 한다.</p>
+</div>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>무료라 부담은 없는데 정원이 15가족뿐이라 이미 찼다. 2시간이라 6살에겐 조금 길 수 있지만, 가족당 케이크 1개를 같이 만드니 손이 바쁘다. 대기자로 걸어둘 수는 있지만 11명이나 대기 중이라 기대는 낮게 잡는 게 낫다. 신청 기간이 12월 11일 18시까지라, 대기자라도 걸려면 그 전에 해야 한다.</p>
+</div>
+
+<h2>5. 성남 중원도서관 &#8212; 바다유리 마그넷&#183;포인세티아 화분, 로비에서 그냥 만든다</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v">포인세티아 화분 <strong>12월 12일(토)</strong> 12:00~14:00 &#183; 바다유리 마그넷 <strong>12월 19일(토)</strong> 10:00~14:00</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">중원도서관 1층 로비</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">미확인(공지에 대상 없음)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v">미확인(공지에 금액 없음)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v">미확인(공지에 신청 방법 없음 &#183; 로비 체험으로 안내)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">미확인(공지에 문의처 없음 &#183; 성남시도서관 누리집에서 확인 필요)</span></div>
+</div>
+
+<p>성남 중원도서관은 12월 &#8216;송년의 달&#8217; 프로그램으로 만들기 체험을 로비에서 한다. 12월 12일에는 업사이클링 포인세티아 화분 만들기와 겨울 마크라메 걱정인형 만들기가 12시부터 2시간 동안 열린다. 12월 19일에는 바다 유리를 업사이클링해서 겨울을 담은 마그넷을 만든다.</p>
+
+<p>같은 날 크리스마스 트리 포토존에서 사진을 찍고 인화하는 체험도 있다. 12월 5일부터 31일까지는 소원카드에 새해 소원을 적어 트리에 거는 소원트리도 운영한다.</p>
+
+<div class="cl-tip">
+<span class="cl-tip-t">확인 포인트 &#8212; 대상&#183;비용&#183;예약 방법이 공지에 없다</span>
+<p>도서관 공지에 날짜&#183;장소&#183;내용만 있고, 대상 연령&#183;비용&#183;신청 방법이 안 나와 있다. 로비 체험이라 현장에서 바로 참여하는 것으로 보이지만 단정할 수 없다. 방문 전에 성남시도서관 누리집 공지나 전화로 확인하는 게 안전하다. 12월 13일에는 책놀이책 배부도 있는데 유아&#183;어린이 대출회원 선착순 30명이라 도서관 회원이 아니면 받기 어렵다.</p>
+</div>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>예약 방법이 안 적혀 있다는 게 오히려 편할 수도 있고, 헛걸음할 수도 있다. 12월 12일 포인세티아는 점심시간 12시 시작이라 밥 먹고 가면 딱 맞는다. 바다유리는 버려진 유리를 다시 쓴다는 얘기라 만든 마그넷이 집 냉장고에 붙으면 오래 본다. 마크라메 걱정인형은 실을 매듭짓는 거라 6살 손에는 조금 어려울 수 있다.</p>
+</div>
+
+<h2>6. 원주 그림책도서관 &#8212; 크리스마스 케이크 만들기, 신청이 12월 16일까지다</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v"><strong>12월 20일(일)</strong> &#183; 시간 미확인(공지&#183;보도자료에 시간 없음)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">원주시 그림책도서관</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">가족(세부 연령 미확인)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v">미확인(공지에 금액 없음)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v"><strong>12월 4일 10:00~12월 16일</strong> &#183; 그림책도서관 누리집</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">미확인(공지에 문의처 없음 &#183; 그림책도서관 누리집에서 확인 필요)</span></div>
+</div>
+
+<p>원주시 그림책도서관은 12월 19일&#183;20일에 크리스마스 특별 프로그램을 한다. 12월 20일에는 가족이 함께 아이싱과 데코레이션 기법을 익혀 과일 케이크를 완성하는 &#8216;크리스마스 케이크 만들기&#8217;가 있다. 같은 날 그림책과 연계한 아로마 향기 체험 &#8216;메리 아로마 크리스마스&#8217;도 한다.</p>
+
+<p>12월 19일에는 영어 그림책을 읽으며 팝업카드를 만드는 프로그램이 있는데 초등 대상이라 6살은 대상이 아니라서 이번 글에서는 뺐다. 연합뉴스와 지역 매체에서 날짜&#183;신청 기간이 똑같이 나온다.</p>
+
+<div class="cl-tip">
+<span class="cl-tip-t">확인 포인트 &#8212; 케이크 만들기 시간&#183;정원&#183;비용이 안 나와 있다</span>
+<p>보도자료와 도서관 안내 어디에도 케이크 만들기 시간&#183;정원&#183;비용이 안 나와 있다. 신청 기간(12월 4일~16일)과 신청처(그림책도서관 누리집)만 확인된다. 신청 전에 그림책도서관 누리집에서 시간&#183;정원&#183;비용을 확인해야 한다. 원주 생각자람&#183;미리내 도서관은 2편에서 이미 다뤘고, 여기는 그림책도서관이라 다른 곳이다.</p>
+</div>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>날짜는 일요일이라 좋은데 시간이 안 나와서 일정을 못 짠다. 가족 단위라 6살도 보호자랑 같이 만들 수 있다는 건 확인됐지만, 정원&#183;비용이 미확인이라 신청 전에 누리집 확인이 먼저다. 과일 케이크라 집에 가져와서 바로 먹을 수 있다는 건 장점이다.</p>
+</div>
+
+<h2>우리 집 기준으로 고르면</h2>
+
+<p>6살, 주말에 갈 수 있는 부모, 만든 걸 들고 오는 게 기준이라면 순서는 이렇다.</p>
+
+<ol>
+<li><strong>금정도서관 꼬마 산타 케이크 만들기(12/13)</strong> &#8212; 유아 6~7세반이라 나이가 딱 맞고, 일요일 오전이라 체력 부담도 적다.</li>
+<li><strong>중원도서관 바다유리 마그넷&#183;포인세티아 화분</strong> &#8212; 예약 없이 가서 만든다는 게 제일 가볍다.</li>
+<li><strong>원주 그림책도서관 케이크 만들기(12/20)</strong> &#8212; 일요일이라 날짜는 좋은데 시간&#183;비용이 미확인이라 신청 전 확인이 먼저다.</li>
+<li><strong>금정도서관 썬캐처</strong> &#8212; 케이크랑 같은 날이라 오전에 이어서 할 수 있다.</li>
+<li><strong>평생학습관 슈크림트리 케이크</strong> &#8212; 무료지만 정원 찼고 대기자만 받는다.</li>
+<li><strong>정선군가족센터 공예 체험</strong> &#8212; 오늘 16시까지 신청해야 하는데 평일 밤 19시 시작이라 6살에겐 늦다. 정선 근처가 아니면 무리다.</li>
+</ol>
+
+<h2>신청 전에 체크할 것</h2>
+
+<ul class="cl-checklist">
+<li><strong>정선 공예 체험:</strong> 오늘 12월 9일 16:00까지 가족센터 홈페이지에서 신청해야 한다. 비용&#183;가족센터 전화번호는 공지에 없어서 홈페이지에서 확인해야 한다. 쿠키 만들기는 이미 마감이다.</li>
+<li><strong>금정 케이크:</strong> 12팀이 찼는지 홈페이지 온라인수강신청 페이지에서 잔여를 확인하고, 재료비 8,000원 입금 안내를 받아야 한다. 유아반은 12월 13일, 초등반은 12월 19일이다.</li>
+<li><strong>금정 썬캐처:</strong> 공지 날짜 표기가 &#8216;2025&#8217;로 돼 있다. 12월 13일 일요일이 맞는지 도서관(051-519-5626)에 확인하고, 재료 소진 시 종료라 오전에 가는 게 낫다.</li>
+<li><strong>평생학습관 슈크림트리 케이크:</strong> 정원이 찼고 대기자도 11명이다. 대기자로 걸려면 12월 11일 18:00 전에, 참가자 본인 이름으로 회원가입한 뒤 신청해야 한다. 보호자 계정으로는 신청이 안 된다.</li>
+<li><strong>중원도서관 마그넷&#183;화분:</strong> 대상&#183;비용&#183;예약 방법이 공지에 없다. 방문 전에 성남시도서관 누리집이나 전화로 현장 참여인지 확인해야 한다.</li>
+<li><strong>원주 그림책 케이크:</strong> 시간&#183;정원&#183;비용이 미확인이다. 신청 마감 12월 16일 전에 그림책도서관 누리집에서 확인해야 한다.</li>
+<li><strong>용인 청덕도서관 쿠키&#183;루돌프 케이크:</strong> 날짜&#183;대상&#183;신청 방법이 공지에 없어서 이번 글에 넣지 않았다. 용인시도서관 누리집에서 직접 확인해야 한다.</li>
+</ul>
+
+<h2>자주 묻는 질문</h2>
+
+<div class="cl-faq">
+<p class="cl-faq-q"><span class="q">Q.</span>마카롱 만들기는 왜 없나요?</p>
+<p class="cl-faq-a">원주 미리내도서관 크리스마스 마카롱 꾸미기는 2편에서 이미 다뤘다. 이번에 새로 찾은 마카롱 프로그램은 없어서 넣지 않았다. 2편은 <a href="https://childlog.blogspot.com/2026/12/12-7.html">12월 중순부터 연말까지 아직 신청 가능한 전국 영유아 크리스마스 체험 7선</a>에서 볼 수 있다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>케이크 만들기는 1편&#183;2편에도 있었는데 왜 또 나오나요?</p>
+<p class="cl-faq-a">해운대 보틀케이크(2편), 부산 서구 케이크(1편), 서울형 키즈카페 컵케이크(3편)는 이미 다뤄서 이번 글에서는 뺐다. 이번 케이크는 금정도서관&#183;평생학습관&#183;원주 그림책도서관 세 곳으로, 앞선 글에 없던 곳만 모았다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>리스 만들기는 왜 없나요?</p>
+<p class="cl-faq-a">청도 리스(2편), 광주 푸른길 리스(2편), 김해 리스(4편)는 이미 다뤘다. 이번에 새로 찾은 리스 프로그램은 없어서 케이크&#183;마그넷&#183;썬캐처&#183;공예 위주로 모았다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>이 글은 직접 가본 건가요?</p>
+<p class="cl-faq-a">아니다. 공식 공지&#183;보도자료&#183;공식 안내에서 공통으로 나오는 얘기만 모았다. 아직 열리지 않은 행사라 다녀온 후기는 쓸 수 없었고, 후기가 생기면 그때 다시 정리하겠다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>전부 무료인가요?</p>
+<p class="cl-faq-a">아니다. 평생학습관 슈크림트리 케이크만 재료비 없음이 확인됐다. 금정 케이크는 재료비 8,000원이고, 정선 공예&#183;썬캐처&#183;중원 마그넷&#183;원주 케이크는 공지에 금액이 없어서 미확인으로 적었다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>용인 청덕도서관 쿠키&#183;루돌프 케이크는 왜 없나요?</p>
+<p class="cl-faq-a">날짜&#183;대상&#183;신청 방법이 어느 공지에도 안 나와 있어서 이번 글에 넣지 않았다. 용인시도서관 누리집(lib.yongin.go.kr)에서 직접 확인해야 한다.</p>
+</div>
+
+<h2>이 글은 어떻게 만들었나</h2>
+
+<p>이 글은 직접 다녀온 후기가 아니다. 아직 열리지 않은 행사라 후기가 없다. 같은 프로그램에 대해 공식 공지, 보도자료, 도서관&#183;센터 공식 안내를 3개 이상 겹쳐서 봤다. 여러 곳에서 반복되는 날짜&#183;대상&#183;신청 방법만 남기고, 한 곳에서만 나오는 얘기는 빼거나 &#8216;확인 필요&#8217;라고 적었다. 날짜&#183;대상&#183;비용&#183;신청 방법은 공식 공지 기준이다.</p>
+
+<p>기대평은 우리 집 6살 기준이다. 다른 집 아이랑은 다를 수 있다. 이번 글은 &#8216;만들기&#8217;라는 기준을 하나 더 뒀다. 보고 듣는 프로그램은 넣지 않았고, 만든 걸 들고 오는 곳만 모았다. 공지에 금액이 없는 곳은 &#8216;무료&#8217;라고 단정하지 않고 미확인으로 적었다.</p>
+
+<h2>출처</h2>
+
+<p class="cl-src">정선군가족센터 해피 미리 크리스마스! 안내 &#8212; <a href="https://jeongseon.go.kr/portal/openadmin/communication/residentsboard/freeboard?articleSeq=313585" rel="noopener" target="_blank">https://jeongseon.go.kr/portal/openadmin/communication/residentsboard/freeboard?articleSeq=313585</a></p>
+<p class="cl-src">금정도서관 꼬마 산타의 크리스마스 케이크 만들기 수강생 모집 &#8212; <a href="https://www.geumjeong.go.kr/board/view.geumj?boardId=BBS_0000131&amp;menuCd=DOM_000000613001000000&amp;paging=ok&amp;startPage=35&amp;dataSid=984817" rel="noopener" target="_blank">https://www.geumjeong.go.kr/board/view.geumj?boardId=BBS_0000131&amp;menuCd=DOM_000000613001000000&amp;paging=ok&amp;startPage=35&amp;dataSid=984817</a></p>
+<p class="cl-src">금정도서관 크리스마스in금정 운영 안내 &#8212; <a href="https://www.geumjeong.go.kr/board/view.geumj?boardId=BBS_0000131&amp;menuCd=DOM_000000613001000000&amp;dataSid=984680" rel="noopener" target="_blank">https://www.geumjeong.go.kr/board/view.geumj?boardId=BBS_0000131&amp;menuCd=DOM_000000613001000000&amp;dataSid=984680</a></p>
+<p class="cl-src">경기도교육청평생학습관 책과 함께 달콤한 크리스마스 안내 &#8212; <a href="https://lib.goe.go.kr/gglec/board/view.do?manage_idx=69&amp;board_idx=205098&amp;menu_idx=40" rel="noopener" target="_blank">https://lib.goe.go.kr/gglec/board/view.do?manage_idx=69&amp;board_idx=205098&amp;menu_idx=40</a></p>
+<p class="cl-src">경기도교육청평생학습관 슈크림트리 케이크 만들기 강의 상세 &#8212; <a href="https://lib.goe.go.kr/lib/module/teach/detail.do?homepage_id=h13&amp;group_idx=240&amp;category_idx=0&amp;teach_idx=4211&amp;large_category_idx=0&amp;menu_idx=29" rel="noopener" target="_blank">https://lib.goe.go.kr/lib/module/teach/detail.do?homepage_id=h13&amp;group_idx=240&amp;category_idx=0&amp;teach_idx=4211&amp;large_category_idx=0&amp;menu_idx=29</a></p>
+<p class="cl-src">성남 중원도서관 송년의 달 프로그램 안내 &#8212; <a href="https://www.snlib.go.kr/jw/20001/bbsPostDetail.do?postIdx=211617" rel="noopener" target="_blank">https://www.snlib.go.kr/jw/20001/bbsPostDetail.do?postIdx=211617</a></p>
+<p class="cl-src">원주 어린이도서관 크리스마스 특별 프로그램 보도 &#8212; <a href="https://www.yna.co.kr/view/AKR20261202050300062" rel="noopener" target="_blank">https://www.yna.co.kr/view/AKR20261202050300062</a></p>
+<p class="cl-src">원주시 그림책도서관 크리스마스 특별 프로그램 보도 &#8212; <a href="https://m.sportsseoul.com/news/read/1653673" rel="noopener" target="_blank">https://m.sportsseoul.com/news/read/1653673</a></p>
+<p class="cl-src">용인시 도서관 연말 독서문화 행사 보도(청덕 제외 확인용) &#8212; <a href="https://www.yna.co.kr/view/AKR20261201046400061" rel="noopener" target="_blank">https://www.yna.co.kr/view/AKR20261201046400061</a></p>
+
+<div class="cl-note">
+<p><strong>면책:</strong> 이 글의 정보는 2026년 12월 9일 공개 검색 기준이며, 주최 측 사정에 따라 일정&#183;대상&#183;비용이 변경될 수 있습니다. 신청&#183;방문 전 반드시 공식 페이지에서 최종 확인하세요.</p>
+<p>&#9654; 이어서 보기: <a href="https://childlog.blogspot.com/2026/12/2026-12-8-6.html">2026년 12월 전국 영유아 체험 8선</a> &#183; <a href="https://childlog.blogspot.com/2026/12/12-7.html">12월 중순부터 연말까지 아직 신청 가능한 전국 영유아 크리스마스 체험 7선</a> &#183; <a href="https://childlog.blogspot.com/2026/12/12-6-6.html">서울형 키즈카페 지점별 12월 프로그램 비교</a> &#183; <a href="https://childlog.blogspot.com/2026/12/6-6-12.html">무료로만 가는 크리스마스&#183;연말 영유아 체험 6선</a></p>
+</div>
