@@ -1,0 +1,268 @@
+<style>.cl-checklist li:before{content:"" !important;width:10px;height:5px;border-left:2.5px solid #2563eb;border-bottom:2.5px solid #2563eb;transform:rotate(-45deg);font-size:0;top:15px;left:2px;margin-top:1px;}</style>
+
+<figure class="cl-figure"><img alt="도서관 공작실에서 엄마와 6살 아이가 크리스마스 화분에 겨울 식물을 심는 모습을 그린 일러스트" src="https://cdn.jsdelivr.net/gh/tokyonyang/Adsense@main/blog-assets/childlog/childlog-6-hero.jpg" /><figcaption>경기도에서 12월 10일 지금 신청할 수 있는 겨울·크리스마스 체험 6곳을 6살 기준으로 정리했습니다. (이미지는 이해를 돕기 위한 일러스트입니다)</figcaption></figure>
+
+<div class="cl-lead">
+<p>경기도 육아종합지원센터 12월 프로그램을 찾다가, 이번 글은 방향이 조금 달라졌다. 시·군 센터의 12월 특집 프로그램은 대부분 11월에 모집이 끝났고, 12월 일정은 보육교직원 교육이나 사업보고회 위주였다. 공개 검색에서 확인된 센터 자체 12월 프로그램은 경기도육아종합지원센터 명사특강 1건뿐이다.</p>
+<p>그래서 이번 글은 그 1건을 맨 앞에 두고, 같은 경기도에서 12월 10일인 지금 신청할 수 있는 도서관·박물관·문화센터 프로그램을 센터와 구분해서 모았다.</p>
+<p>기준은 1·2·3·4·5편이랑 똑같다. 첫째, 지금 신청할 수 있는가. 둘째, 6살이 참여할 수 있는가. 셋째, 직접 만들거나 참여하는가.</p>
+<p>앞선 글에서 다룬 곳은 이번 글에서 뺐다. 4편의 파주 조리도서관 오너먼트, 5편의 경기도교육청평생학습관 슈크림트리 케이크와 성남 중원도서관 마그넷·화분은 이미 다뤄서 반복하지 않았다. 부천활박물관 크리스마스 공방도 4편에서 다뤘다.</p>
+<p>이번 글도 아직 열리지 않은 행사라 다녀온 후기가 없다. 공식 공지, 보도자료, 센터·도서관 공식 안내를 겹쳐서 봤다. 여러 곳에서 반복되는 날짜·대상·신청 방법만 남겼다. 한 곳에서만 나오는 얘기는 빼거나 ‘확인 필요’라고 적었다.</p>
+</div>
+
+<div class="cl-summary">
+<span class="cl-summary-t">3줄 요약</span>
+<ul>
+<li><strong>접수가 제일 급한 곳은 평택 어린이교통공원 12월 30일 회차</strong>입니다. 교육일 2주 전 마감이라 12월 16일까지 접수하고, 시흥 따오기아동문화관은 행사가 12월 11일 금요일입니다.</li>
+<li><strong>6살 나이가 딱 맞는 곳은 경기도교육청화성도서관 ‘눈사람 마을의 크리스마스’</strong>입니다. 유아 6~7세 대상, 12월 20일 일요일 오후 1시입니다. 다만 정원 10명이 이미 찼고 대기자로만 신청할 수 있습니다.</li>
+<li><strong>주말에 가족이 같이 가는 곳은 파주놀이구름 겨울 가족 체험</strong>입니다. 12월 12일 토요일·13일 일요일, 제스모나이트 화분을 만들어 겨울 식물을 심어 집에 가져옵니다.</li>
+</ul>
+</div>
+
+<h2>한눈에 보기 — 12월 10일 기준, 경기도에서 지금 신청 가능한 것</h2>
+
+<div class="cl-table-wrap">
+<table>
+<thead><tr><th>어디</th><th>뭐 하는 데</th><th>언제</th><th>누구</th><th>돈</th><th>예약</th></tr></thead>
+<tbody>
+<tr><td>경기도육아종합지원센터</td><td>부모 명사특강 ‘행복한 육아, 행복한 가정’ (ZOOM)</td><td>12/23 수 12:00~13:30</td><td>경기도 내 영유아 부모</td><td>미확인(공지에 금액 없음)</td><td>12/8~12/18 구글폼 선착순</td></tr>
+<tr><td>시흥 따오기아동문화관</td><td>메리 그린 크리스마스 — 생화 미니 트리 + 성인 갈란드</td><td>12/11 금 16:20~17:40 (80분)</td><td>아동 6~9세 + 성인 보호자, 묶음 접수</td><td>아동 5,000원 / 성인 25,000원</td><td>11/20부터 시흥교육캠퍼스 쏙, 시흥시민 우선</td></tr>
+<tr><td>파주놀이구름</td><td>겨울 가족 체험 — 제스모나이트 크리스마스 화분 만들기</td><td>12/11 금 13:00·15:00 / 12/12 토·12/13 일 13:00·15:00·17:00</td><td>12/11은 24개월 미만 영아 동반 가족, 주말은 미취학~초등 저학년 가족</td><td>입장 시 5,000원 / 체험만 20,000원</td><td>미확인(기사 본문에 신청 경로 없음)</td></tr>
+<tr><td>경기도교육청화성도서관</td><td>눈사람 마을의 크리스마스 — 그림책 + 플라워 아이스크림 센터피스 만들기</td><td>12/20 일 13:00~15:00 (2시간)</td><td>유아 6~7세+부모 1인, 정원 10명</td><td>미확인(페이지에 재료비란이 비어 있음)</td><td>12/8~12/18 00:00 선착순, 정원 찼고 대기자만</td></tr>
+<tr><td>고양어린이박물관</td><td>반짝반짝 크리스마스 — 소원 트리·카드·스노우글로브·메이커캠프 + 공연</td><td>체험 12/22 화~27 일 / 공연 12/24 목~26 토</td><td>어린이와 가족(세부 연령 미확인)</td><td>미확인(공지에 금액 없음)</td><td>미확인(세부 시간표·예약은 공식 누리집 확인 필요)</td></tr>
+<tr><td>평택 어린이교통공원</td><td>겨울방학 가족 교통안전교실 — 입체 퍼즐 교통수단 만들기 + 교통안전교육</td><td>12/30 수~2027/1/6 수, 오전·오후 각 1회, 약 2시간</td><td>보호자 동반 어린이, 회차별 어린이+보호자 합 30명</td><td>무료</td><td>12/1~12/23 누리집, 회차별 교육일 2주 전 마감</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="cl-tip">
+<span class="cl-tip-t">이번 글에서 뺀 것</span>
+<p>수원·성남·용인·안산·안양·고양·부천·평택·파주·김포·남양주·의정부 등 시·군 육아종합지원센터의 12월 영유아 특집 프로그램은 공개 검색에서 확인되지 않았거나, 11월에 모집이 끝났거나, 보육교직원 대상이라 이번 글에 넣지 않았다.</p>
+<p>성남시육아종합지원센터 12월 일정은 교직원 교육 5건뿐이고 모두 마감 표시였다. 부천시육아종합지원센터 사업보고회(12/18)는 부모 강연이 있지만 보고회 성격이라 프로그램 섹션에는 넣지 않았다. 김포시육아종합지원센터 어린이 소공연장은 매월 셋째 주 목요일(12월 17일)에 운영되는 건 확인됐지만 12월 공연명이 공지에서 확인되지 않아 넣지 않았다.</p>
+</div>
+
+<h2>먼저 알아둘 것 — 센터 12월 특집이 거의 없는 이유</h2>
+
+<p>육아종합지원센터는 어린이집 지원과 부모교육이 본업이라, 12월은 부모-자녀 체험 모집을 11월에 마치고 교직원 교육·사업보고회로 넘어가는 시기다. 그래서 ‘센터 프로그램 모음’이라고 하면 12월 특집만으로는 6곳이 나오지 않는다.</p>
+
+<p>이번 글은 그 사실을 숨기지 않고, 확인된 센터 프로그램 1건과 같은 경기도에서 지금 신청 가능한 도서관·박물관·문화센터 프로그램 5건을 구분해서 적었다. 2~6번은 육아종합지원센터 프로그램이 아니다.</p>
+
+<p>비용·대상·예약 방법이 공지에 없는 곳은 ‘미확인’으로 적었다. 공지에 없는 걸 ‘무료’라고 단정하지 않았다. 신청 전에 공식 페이지에서 최종 확인하는 게 먼저다.</p>
+
+<h2>1. 경기도육아종합지원센터 — 부모 명사특강, 접수 12월 18일까지다</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v"><strong>12월 23일(수)</strong> 12:00~13:30 (1시간 30분)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">비대면 실시간(ZOOM)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">경기도 내 영유아 부모</span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v">미확인(공지에 금액 없음)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v">구글폼 신청 · <strong>접수 12월 8일~12월 18일</strong> · 참여 방법은 12월 21일(월) 개별 문자 안내 예정</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">031-258-1485</span></div>
+</div>
+
+<p>경기도육아종합지원센터가 한 해를 마무리하며 정은표·김하얀 부부를 초청해 ‘행복한 육아, 행복한 가정’ 명사특강을 한다. 두 사람의 양육 경험을 나누는 부모 대상 특강이다.</p>
+
+<p>아이가 참여하는 체험이 아니라 부모가 듣는 강의라, 이번 글 6곳 중 유일하게 아이 동반 프로그램이 아니다. 이수증이나 참여확인증은 발급되지 않는다. 센터 공식 공지와 행사 목록 2곳에서 날짜·시간·접수 기간이 똑같이 나온다.</p>
+
+<div class="cl-tip">
+<span class="cl-tip-t">확인 포인트 — 비용이 공지에 없다</span>
+<p>공지에 금액이 없어서 무료인지 알 수 없다. 구글폼 신청 페이지에서 비용을 확인해야 한다. 접수는 12월 18일까지 열려 있고, 참여 방법은 12월 21일에 개별 문자로 안내된다고 적혀 있다.</p>
+</div>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>12시부터 1시간 30분이라 점심시간에 듣는 강의다. 아이가 같이 듣는 프로그램이 아니라 부모만 듣는다. 6살은 옆에서 놀고 부모가 듣는 구조라, 아이 체험으로 잡으면 안 된다. 접수 마감이 12월 18일이라 급하지만, 아이 데리고 가는 곳이 아니라는 걸 먼저 알아야 한다.</p>
+</div>
+
+<h2>2. 시흥 따오기아동문화관 — 메리 그린 크리스마스, 12월 11일 오후 4시 20분이다</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v"><strong>12월 11일(금)</strong> 16:20~17:40 (80분)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">따오기아동문화관 커뮤니티관 (시흥시 동서로 902-20)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">아동 <strong>6~9세</strong> + 성인 보호자 · 아동 정원 15명, 성인 정원 12명 · <strong>묶음 접수</strong></span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v">아동 <strong>5,000원</strong> / 성인 <strong>25,000원</strong> (재료비)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v"><strong>11월 20일(금) 10:00부터</strong> 시흥교육캠퍼스 쏙(SSOC) 접수 · 시흥시민 우선, 남는 인원만 다른 지역 신청자 순서대로 확정</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">따오기아동문화관 031-310-6994 / 031-310-6992</span></div>
+</div>
+
+<p>시흥 따오기아동문화관은 12월 11일에 ‘메리 그린 크리스마스’를 한다. 아이는 생화 미니 트리를 만들고, 같은 시간에 보호자는 크리스마스 갈란드를 만든다. 아이 수업은 2층, 성인 수업은 1층이라 따로 진행된다.</p>
+
+<p>성인·아동 수업을 따로 신청하는 게 아니라 두 수업이 묶인 하나의 프로그램으로 한 번에 접수한다. 재료비는 카카오톡 ‘시흥시 재난&amp;소통 알리미’로 따로 안내된다. 경기진 기사와 시흥시 게시판 2곳에서 날짜·시간·비용·접수 방법이 똑같이 나온다.</p>
+
+<div class="cl-tip">
+<span class="cl-tip-t">확인 포인트 — 12월 11일 행사라 잔여석 확인이 먼저다</span>
+<p>접수가 11월 20일부터 열렸고 시흥시민을 우선해 확정한다. 12월 10일 기준 아동 15명·성인 12명 정원에 남았는지는 공지에서 알 수 없다. 참가 확정 여부는 개별 안내된다. 납부한 재료비는 환불되지 않고, 확정 뒤 취소하면 향후 프로그램 신청이 제한될 수 있다고 적혀 있다.</p>
+</div>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>6~9세라 6살이 맨 아래 나이다. 80분이라 생화 미니 트리 만들기에는 적당한 길이다. 다만 12월 11일 금요일 오후 4시 20분 시작이라 평일 하원·퇴근 시간과 겹친다. 성인까지 25,000원이라 부모·아이 합쳐서 30,000원이다. 미니 트리는 집에 가져와서 크리스마스까지 본다는 게 장점이다.</p>
+</div>
+
+<h2>3. 파주놀이구름 — 겨울 가족 체험, 주말 회차가 3번씩 있다</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v"><strong>12월 11일(금)</strong> 13:00·15:00 / <strong>12월 12일(토)·13일(일)</strong> 13:00·15:00·17:00</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">파주놀이구름</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">12월 11일은 <strong>24개월 미만 영아 동반 가족</strong> · 12월 12일·13일은 <strong>미취학 아동~초등 저학년 자녀 가족</strong></span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v">파주놀이구름 입장 시 <strong>5,000원</strong> / 체험만 참여 시 <strong>20,000원</strong></span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v">미확인(기사 본문에 신청 경로 없음 · 파주놀이구름 누리집에서 확인 필요)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">미확인(기사에 문의처 없음)</span></div>
+</div>
+
+<p>파주놀이구름은 12월 11일부터 13일까지 가족이 함께하는 겨울 원예 체험을 한다. 제스모나이트에 좋아하는 색을 섞어 틀에 부어 크리스마스 화분을 만들고, 완성한 화분에 겨울 식물을 심고 캐릭터 토퍼와 화분 가방으로 꾸민다. 실내 체험이라 추운 날에도 할 수 있다.</p>
+
+<p>한 가족은 1개 회차만 신청할 수 있고, 회차를 바꾸거나 여러 회차에 중복 신청하면 모두 미선정 처리된다. 선정·입금 뒤에는 취소해도 재료비 환불이 어렵다고 적혀 있다.</p>
+
+<div class="cl-tip">
+<span class="cl-tip-t">확인 포인트 — 신청 경로와 문의처가 기사에 없다</span>
+<p>경기진 기사 1곳만 확인됐고, 기사 본문에 신청 방법·문의처가 안 나와 있다. 파주놀이구름 누리집에서 신청 경로와 잔여 회차를 확인해야 한다. 금요일 회차는 24개월 미만 영아 동반 가족만 대상이라, 6살은 토요일·일요일 회차로 가야 한다.</p>
+</div>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>토요일·일요일에 13시·15시·17시, 3번씩이라 시간 고르기가 편하다. 미취학~초등 저학년이라 6살이 들어간다. 화분에 겨울 식물을 심어 집에 가져오니 크리스마스까지 본다. 다만 체험만 하면 20,000원이라 입장해서 5,000원으로 하는 게 낫다. 회차 변경이 안 되니 날짜를 정하고 신청해야 한다.</p>
+</div>
+
+<figure class="cl-figure"><img alt="어린이박물관 로비의 크리스마스트리에 아이가 소원 카드를 거는 모습을 그린 일러스트" src="https://cdn.jsdelivr.net/gh/tokyonyang/Adsense@main/blog-assets/childlog/childlog-6-mid.jpg" /><figcaption>크리스마스 주간에는 소원 트리·카드·스노우글로브와 공연이 같은 기간에 겹칩니다. (일러스트)</figcaption></figure>
+
+<h2>4. 경기도교육청화성도서관 — 눈사람 마을의 크리스마스, 정원 찼고 대기자만 받는다</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v"><strong>12월 20일(일)</strong> 13:00~15:00 (2시간)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">경기도교육청화성도서관 2층 열린강의실</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">유아 <strong>6~7세(부모 1인 동반)</strong> · <strong>정원 10명</strong></span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v">미확인(페이지에 재료비란이 비어 있음)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v"><strong>12월 8일 10:00~12월 18일 00:00</strong> · 선착순 · <strong>현재 참여 10명/모집 10명, 정원 찼음 · 대기자 0명/10명</strong></span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">미확인(페이지에 문의처 없음 · 화성도서관 누리집에서 확인 필요)</span></div>
+</div>
+
+<p>경기도교육청화성도서관은 12월 20일에 ‘눈사람 마을의 크리스마스’를 한다. 그림책 『눈사람 마음의 아이스크림』을 감상하고, 꽃과 자연 소재로 ‘플라워 아이스크림 센터피스’를 만든다.</p>
+
+<p>유아 6~7세 대상이라 6살이 딱 맞는다. 도서관 공식 강의 상세 페이지에서 날짜·대상·접수 기간이 확인된다.</p>
+
+<div class="cl-tip">
+<span class="cl-tip-t">확인 포인트 — 정원 10명이 찼고 대기자로만 신청할 수 있다</span>
+<p>공식 페이지 기준 현재 참여 10명·모집 10명으로 정원이 찼다. 대기자 정원 10명에는 아직 0명이라 대기자로는 걸 수 있다. 접수 기간은 12월 18일까지 열려 있다. 재료비란이 비어 있어서 비용이 드는지 공지에서는 알 수 없다.</p>
+</div>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>유아 6~7세라 6살이 딱 맞는 나이다. 일요일 오후 1시라 주말 일정 짜기 좋다. 2시간이라 6살에겐 조금 길 수 있지만, 그림책 보고 센터피스까지 만드니 손이 바쁘다. 정원 10명이라 이미 찼고 대기자로만 걸 수 있다. 센터피스는 집에 가져와서 크리스마스까지 본다.</p>
+</div>
+
+<h2>5. 고양어린이박물관 — 반짝반짝 크리스마스, 체험은 12월 22일부터다</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v">체험 <strong>12월 22일(화)~27일(일)</strong> · 공연 <strong>12월 24일(목)~26일(토)</strong> · 트리·포토존 12월 1일~27일</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">고양어린이박물관</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">어린이와 가족 단위 관람객(세부 연령 미확인)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v">미확인(공지에 금액 없음)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v">미확인(프로그램별 세부 시간표·사전 예약 방법은 공식 누리집 확인 필요)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">미확인(보도에 문의처 없음 · 고양어린이박물관 공식 누리집에서 확인 필요)</span></div>
+</div>
+
+<p>고양어린이박물관은 12월 1일부터 27일까지 ‘반짝반짝 크리스마스’를 한다. 로비에 대형 크리스마스트리와 포토존이 있다. 만들기 체험은 12월 22일부터 27일까지 6일간 열린다. 소원을 적어 트리에 거는 체험, 크리스마스 카드 만들기, 스노우글로브 만들기, 메이커캠프가 있다.</p>
+
+<p>12월 24일부터 26일까지는 산타와 사진 찍기, 벌룬쇼, 밴드 공연, 마술 공연이 있다. 광교신문·위드뉴스·뉴스픽 3곳에서 기간·체험·공연 내용이 똑같이 나온다.</p>
+
+<div class="cl-tip">
+<span class="cl-tip-t">확인 포인트 — 세부 시간표·예약 방법·비용이 보도에 없다</span>
+<p>보도 3곳 모두 ‘자세한 내용은 공식 누리집에서 확인하라’고 적혀 있다. 체험별 시간, 예약이 필요한지, 입장료가 따로 드는지는 박물관 공식 누리집에서 확인해야 한다. 대상 연령도 ‘어린이와 가족’이라고만 돼 있다.</p>
+</div>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>12월 22일부터 27일까지라 크리스마스 주간에 간다. 소원 트리·카드·스노우글로브가 다 만든 걸 들고 오는 체험이다. 12월 24일부터 26일에는 산타 사진·벌룬쇼·마술까지 있어서 하루 코스로 잡을 수 있다. 다만 세부 시간표가 안 나와서 가기 전에 누리집 확인이 먼저다.</p>
+</div>
+
+<h2>6. 평택 어린이교통공원 — 겨울방학 가족 교통안전교실, 신청이 12월 23일까지다</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v"><strong>12월 30일(수)~2027년 1월 6일(수)</strong> · 오전·오후 각 1회 · 한 회 약 2시간</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">평택시 어린이교통공원</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">보호자 동반 어린이 · 회차별 어린이+보호자 합해 <strong>선착순 30명</strong></span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v"><strong>무료</strong> · 소정의 기념품 제공 예정</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v"><strong>12월 1일~12월 23일</strong> 어린이교통공원 누리집 · <strong>회차별 교육일 2주 전 마감</strong> (12월 30일 회차는 12월 16일까지, 1월 6일 회차는 12월 23일까지)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">미확인(보도에 문의처 없음 · 어린이교통공원 누리집에서 확인 필요)</span></div>
+</div>
+
+<p>평택시 어린이교통공원은 겨울방학을 맞아 12월 30일부터 1월 6일까지 가족 체험 프로그램을 한다. 어린이가 입체 퍼즐을 직접 조립해 교통수단을 만들고, 실내에서 교통안전 수칙을 배운다.</p>
+
+<p>보호자를 동반한 어린이는 무료로 참여할 수 있다. 아주경제 보도 1곳에서 날짜·비용·신청 기간이 확인된다.</p>
+
+<div class="cl-tip">
+<span class="cl-tip-t">확인 포인트 — 보도 1곳만 확인됐고 회차별 마감이 다르다</span>
+<p>보도자료 1곳만 확인돼서, 누리집에서 회차별 시간과 신청 현황을 다시 확인하는 게 안전하다. 12월 30일 회차는 12월 16일에 마감되고, 1월 6일 회차는 12월 23일에 마감된다. 같은 신청 기간이라도 회차마다 마감일이 다르다.</p>
+</div>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>무료라 부담은 없다. 2시간이라 6살에겐 조금 길 수 있지만, 입체 퍼즐을 직접 조립하니 손이 바쁘다. 12월 30일 회차는 12월 16일에 마감되니, 연말에 가려면 그 전에 신청해야 한다. 만든 퍼즐 교통수단은 집에 가져올 수 있다는 게 장점이다. 다만 겨울방학 프로그램이라 크리스마스 당일 행사는 아니다.</p>
+</div>
+
+<h2>우리 집 기준으로 고르면</h2>
+
+<p>6살, 주말에 갈 수 있는 부모, 만든 걸 들고 오는 게 기준이라면 순서는 이렇다.</p>
+
+<ol>
+<li><strong>파주놀이구름 겨울 가족 체험(12/12~13)</strong> — 토요일·일요일 회차가 3번씩이라 시간 고르기가 편하고, 화분을 만들어 집에 가져온다.</li>
+<li><strong>화성도서관 눈사람 마을(12/20)</strong> — 유아 6~7세라 나이가 딱 맞고 일요일 오후라 체력 부담도 적다. 다만 정원 찼고 대기자만 받는다.</li>
+<li><strong>고양어린이박물관 반짝반짝 크리스마스(12/22~27)</strong> — 크리스마스 주간에 체험·공연이 몰려 있지만 세부 시간표가 미확인이라 누리집 확인이 먼저다.</li>
+<li><strong>평택 어린이교통공원(12/30~1/6)</strong> — 무료지만 겨울방학 프로그램이라 크리스마스 행사는 아니고, 12월 30일 회차는 12월 16일에 마감된다.</li>
+<li><strong>시흥 따오기아동문화관(12/11)</strong> — 6~9세라 나이는 맞지만 12월 11일 평일 오후 4시 20분이라 하원·퇴근 시간과 겹치고 성인까지 30,000원이다.</li>
+<li><strong>경기도육아종합지원센터 명사특강(12/23)</strong> — 접수 마감이 12월 18일이라 급하지만, 아이 체험이 아니라 부모만 듣는 강의다.</li>
+</ol>
+
+<h2>신청 전에 체크할 것</h2>
+
+<ul class="cl-checklist">
+<li><strong>경기도 센터 명사특강:</strong> 접수 기간이 12월 8일~18일이다. 구글폼 신청 페이지에서 비용을 확인하고, 참여 방법은 12월 21일 개별 문자로 안내된다. 이수증은 발급되지 않는다.</li>
+<li><strong>시흥 따오기:</strong> 12월 11일 행사라 잔여석을 문화관(031-310-6994·6992)에 먼저 확인해야 한다. 시흥시민 우선 확정이고, 납부한 재료비는 환불되지 않는다.</li>
+<li><strong>파주놀이구름:</strong> 기사에 신청 경로가 없다. 파주놀이구름 누리집에서 신청 방법과 잔여 회차를 확인해야 한다. 한 가족 1회차만 신청할 수 있고 회차 변경이 안 된다. 6살은 토요일·일요일 회차로 가야 한다.</li>
+<li><strong>화성도서관 눈사람 마을:</strong> 정원 10명이 찼다. 대기자로 걸려면 12월 18일 00:00 전에 신청해야 한다. 비용은 페이지에 안 나와 있어서 누리집에서 확인해야 한다.</li>
+<li><strong>고양어린이박물관:</strong> 체험별 시간·예약·비용이 보도에 없다. 방문 전에 박물관 공식 누리집에서 세부 시간표를 확인해야 한다.</li>
+<li><strong>평택 교통공원:</strong> 12월 30일 회차는 12월 16일, 1월 6일 회차는 12월 23일에 마감된다. 회차마다 마감일이 다르니 누리집에서 확인해야 한다.</li>
+<li><strong>김포 소공연장:</strong> 매월 셋째 주 목요일(12월 17일) 운영은 확인됐지만 12월 공연명이 공지에서 확인되지 않았다. 김포시육아종합지원센터 홈페이지에서 직접 확인해야 한다.</li>
+</ul>
+
+<h2>자주 묻는 질문</h2>
+
+<div class="cl-faq">
+<p class="cl-faq-q"><span class="q">Q.</span>왜 육아종합지원센터 프로그램이 1건뿐인가요?</p>
+<p class="cl-faq-a">시·군 센터의 12월 특집 프로그램은 대부분 11월에 모집이 끝났고, 12월 일정은 보육교직원 교육이나 사업보고회 위주였다. 수원·성남·용인·안산·안양·고양·부천·평택·파주·김포·남양주·의정부 등 시·군 센터를 공개 검색으로 확인한 결과, 12월 10일인 지금 신청할 수 있는 영유아 특집은 경기도육아종합지원센터 명사특강 1건뿐이었다. 그래서 같은 경기도에서 지금 신청 가능한 도서관·박물관·문화센터 프로그램 5건을 센터와 구분해서 모았다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>파주 조리도서관·평생학습관·중원도서관은 왜 없나요?</p>
+<p class="cl-faq-a">4편에서 다룬 파주 조리도서관 오너먼트, 5편에서 다룬 경기도교육청평생학습관 슈크림트리 케이크와 성남 중원도서관 마그넷·화분은 이미 다뤄서 이번 글에서는 뺐다. 4편은 <a href="https://childlog.blogspot.com/2026/12/6-6-12.html">무료로만 가는 크리스마스·연말 영유아 체험 6선</a>, 5편은 <a href="https://childlog.blogspot.com/2026/12/6-6.html">6살이 좋아하는 만들기 체험만 모았다</a>에서 볼 수 있다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>화성도서관 눈사람 마을은 지금 신청할 수 있나요?</p>
+<p class="cl-faq-a">정원 10명이 찼고 대기자로만 신청할 수 있다. 공식 강의 상세 페이지 기준 현재 참여 10명·모집 10명이고 대기자 정원 10명에는 0명이다. 접수 기간은 12월 18일 00:00까지 열려 있다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>이 글은 직접 가본 건가요?</p>
+<p class="cl-faq-a">아니다. 공식 공지·보도자료·공식 안내에서 공통으로 나오는 얘기만 모았다. 아직 열리지 않은 행사라 다녀온 후기는 쓸 수 없었고, 후기가 생기면 그때 다시 정리하겠다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>전부 무료인가요?</p>
+<p class="cl-faq-a">아니다. 평택 교통공원은 무료가 확인됐다. 시흥 따오기는 아동 5,000원·성인 25,000원, 파주놀이구름은 입장 시 5,000원·체험만 20,000원이다. 경기도 센터 명사특강·화성도서관·고양어린이박물관은 공지에 금액이 없어서 미확인으로 적었다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>김포 소공연장 12월 공연은 왜 없나요?</p>
+<p class="cl-faq-a">매월 셋째 주 목요일(12월 17일)에 운영되는 건 확인됐지만 12월 공연명이 공지에서 확인되지 않아 이번 글에 넣지 않았다. 김포시육아종합지원센터 홈페이지에서 직접 확인해야 한다.</p>
+</div>
+
+<h2>이 글은 어떻게 만들었나</h2>
+
+<p>이 글은 직접 다녀온 후기가 아니다. 아직 열리지 않은 행사라 후기가 없다. 경기도 시·군 육아종합지원센터를 공개 검색으로 확인한 뒤, 같은 경기도에서 지금 신청 가능한 도서관·박물관·문화센터 프로그램까지 넓혀서 봤다. 같은 프로그램에 대해 공식 공지, 보도자료, 센터·도서관 공식 안내를 겹쳐서 봤다.</p>
+
+<p>여러 곳에서 반복되는 날짜·대상·신청 방법만 남기고, 한 곳에서만 나오는 얘기는 빼거나 ‘확인 필요’라고 적었다. 날짜·대상·비용·신청 방법은 공식 공지 기준이다. 기대평은 우리 집 6살 기준이다. 다른 집 아이랑은 다를 수 있다. 공지에 금액이 없는 곳은 ‘무료’라고 단정하지 않고 미확인으로 적었다. 육아종합지원센터가 아닌 프로그램은 본문에서 센터와 구분해서 적었다.</p>
+
+<h2>출처</h2>
+
+<p class="cl-src">경기도육아종합지원센터 [부모교육] 정은표·김하얀 부부와 함께하는 명사특강 공지 — <a href="https://gyeonggi.childcare.go.kr/ccef/community/notice/NoticeSl.jsp?flag=Sl&amp;BBSGB=47&amp;BID=220657" rel="noopener" target="_blank">https://gyeonggi.childcare.go.kr/ccef/community/notice/NoticeSl.jsp?flag=Sl&amp;BBSGB=47&amp;BID=220657</a></p>
+<p class="cl-src">경기도육아종합지원센터 명사특강 행사 안내 — <a href="https://gyeonggi.childcare.go.kr/ccef/edcevent/EdcEventSl.jsp?flag=CSl&amp;EDCEVENTSEQ=53476" rel="noopener" target="_blank">https://gyeonggi.childcare.go.kr/ccef/edcevent/EdcEventSl.jsp?flag=CSl&amp;EDCEVENTSEQ=53476</a></p>
+<p class="cl-src">시흥 따오기아동문화관 메리 그린 크리스마스 안내 — <a href="https://ggzine.com/16712" rel="noopener" target="_blank">https://ggzine.com/16712</a></p>
+<p class="cl-src">시흥시 따오기아동문화관 메리 그린 크리스마스 게시판 — <a href="https://www.ggc.go.kr/site/regional/board/siheung/19496?cp=" rel="noopener" target="_blank">https://www.ggc.go.kr/site/regional/board/siheung/19496?cp=</a></p>
+<p class="cl-src">파주놀이구름 겨울 가족 체험 안내 — <a href="https://ggzine.com/18053" rel="noopener" target="_blank">https://ggzine.com/18053</a></p>
+<p class="cl-src">경기도교육청화성도서관 눈사람 마을의 크리스마스 강의 상세 — <a href="https://lib.goe.go.kr/hs/module/teach/detail.do?homepage_id=h4&amp;group_idx=23&amp;teach_idx=4224&amp;menu_idx=0&amp;category_idx=0&amp;large_category_idx=0" rel="noopener" target="_blank">https://lib.goe.go.kr/hs/module/teach/detail.do?homepage_id=h4&amp;group_idx=23&amp;teach_idx=4224&amp;menu_idx=0&amp;category_idx=0&amp;large_category_idx=0</a></p>
+<p class="cl-src">고양어린이박물관 반짝반짝 크리스마스 보도 — <a href="https://www.kgnews.net/news/articleView.html?idxno=434006" rel="noopener" target="_blank">https://www.kgnews.net/news/articleView.html?idxno=434006</a></p>
+<p class="cl-src">고양어린이박물관 반짝반짝 크리스마스 보도 — <a href="https://withnews.co.kr/%ea%b3%a0%ec%96%91%ec%96%b4%eb%a6%b0%ec%9d%b4%eb%b0%95%eb%ac%bc%ea%b4%80-%ed%81%ac%eb%a6%ac%ec%8a%a4%eb%a7%88%ec%8a%a4-%ed%96%89%ec%82%ac-12%ec%9b%94-27%ec%9d%bc%ea%b9%8c%ec%a7%80%ec%82%b0/" rel="noopener" target="_blank">https://withnews.co.kr/고양어린이박물관-크리스마스-행사-12월-27일까지산/</a></p>
+<p class="cl-src">평택 어린이교통공원 겨울방학 가족 교통안전교실 보도 — <a href="https://www.ajunews.com/view/20261207165616495" rel="noopener" target="_blank">https://www.ajunews.com/view/20261207165616495</a></p>
+<p class="cl-src">부천시육아종합지원센터 사업보고회 보도 — <a href="https://www.pedien.com/html/view.php?idx=1268794" rel="noopener" target="_blank">https://www.pedien.com/html/view.php?idx=1268794</a></p>
+
+<div class="cl-note">
+<p><strong>면책:</strong> 이 글의 정보는 2026년 12월 10일 공개 검색 기준이며, 주최 측 사정에 따라 일정·대상·비용이 변경될 수 있습니다. 신청·방문 전 반드시 공식 페이지에서 최종 확인하세요.</p>
+<p>▶ 이어서 보기: <a href="https://childlog.blogspot.com/2026/12/2026-12-8-6.html">2026년 12월 전국 영유아 체험 8선</a> · <a href="https://childlog.blogspot.com/2026/12/12-7.html">12월 중순부터 연말까지 아직 신청 가능한 전국 영유아 크리스마스 체험 7선</a> · <a href="https://childlog.blogspot.com/2026/12/12-6-6.html">서울형 키즈카페 지점별 12월 프로그램 비교</a> · <a href="https://childlog.blogspot.com/2026/12/6-6-12.html">무료로만 가는 크리스마스·연말 영유아 체험 6선</a> · <a href="https://childlog.blogspot.com/2026/12/6-6.html">6살이 좋아하는 만들기 체험만 모았다</a></p>
+</div>
