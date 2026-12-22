@@ -1,0 +1,155 @@
+<div class="separator" style="clear: both;"><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEisfvK-qRsvA4XL6BYUvnhyLZnPp0jg8RPZ5UtJbJ-utmw1cx35eB9jJdXRIMbNr5YFNLoT6xuT4WQhjFReMu-NDDJA0wOxqGNhGzr3MD_fXg9Q4jFuYRPZEX6pj_-P3WO41BP1o-Bvz67MRvMptUnkR_85mFZoqpEDScSD_ygMRW1BIzEDQeiqeC6f91g/s1600/05-rag-vs-long-context.png" style="display: block; padding: 1em 0; text-align: center; "><img alt="사내 규정 30만 토큰·하루 200건 기준 월 API 비용 비교 막대. 롱컨텍스트 캐싱 없음 2,420달러, 1시간 캐싱 332달러, 암시적 캐싱 98달러, RAG 90달러로 26배 차이가 3.7배로 줄어드는 그래프" border="0" data-original-height="750" data-original-width="1519" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEisfvK-qRsvA4XL6BYUvnhyLZnPp0jg8RPZ5UtJbJ-utmw1cx35eB9jJdXRIMbNr5YFNLoT6xuT4WQhjFReMu-NDDJA0wOxqGNhGzr3MD_fXg9Q4jFuYRPZEX6pj_-P3WO41BP1o-Bvz67MRvMptUnkR_85mFZoqpEDScSD_ygMRW1BIzEDQeiqeC6f91g/s1600/05-rag-vs-long-context.png"/></a></div><p></p><div class="separator" style="clear: both; text-align: center;"><div class="BLOG_html_snippet"><div style="text-align: left;">
+<p>사내 규정집이나 매뉴얼을 검색하는 챗봇을 만든다고 하자. 요즘 가장 많이 듣는 조언은 두 가지다. "컨텍스트가 100만 토큰이니 RAG 만들 필요 없다"와 "그래도 RAG가 정답이다". 둘 다 반만 맞다. 실제로 갈리는 지점은 정확도도, 모델 성능도 아니다. <strong>질문 한 건에 토큰을 몇 개 태우는가</strong>와 <strong>그 토큰을 캐시로 재활용하는가</strong>다. 그리고 캐시를 켜는 순간 널리 퍼진 '26배 차이'는 3~4배로 줄어든다.</p>
+
+<p>공신력 있는 비교 데이터가 두 개 있다. 하나는 롱컨텍스트와 RAG의 정확도와 비용을 정면으로 잰 벤치마크, 다른 하나는 RAG가 왜 틀리는지를 파고든 평가 연구다. 두 자료를 우리 문서에 대입해 계산해 봤다.</p>
+<p>나는 IT·자동화 개발자로 일한다. 내가 사내 문서 챗봇을 짤 때는 모델 성능보다 검색 단계에서 맞는 문서를 찾는지부터 의심한다. 검색이 틀리면 컨텍스트를 아무리 늘려도 답이 틀리기 때문이다.</p>
+<h2>1. 벤치마크가 실제로 보여준 숫자</h2>
+
+<p>제조 안전 교육 문서를 대상으로 한 2026년 연구는 소형 모델 두 종(gpt-5.4-mini, gpt-5.4-nano)으로 같은 질문 324쌍을 세 방식에 물었다. 문서 전문을 컨텍스트에 넣는 롱컨텍스트, 의미 기반 검색으로 일부만 넣는 RAG, 키워드 검색 RAG다.</p>
+
+<table border="1" cellpadding="6" cellspacing="0" style="border-collapse: collapse; border-color: #d0d0d0; width: 100%;">
+<tbody>
+<tr style="background-color: whitesmoke;">
+<td><strong>방식</strong></td>
+<td><strong>정답률</strong></td>
+<td><strong>질문당 입력 토큰</strong></td>
+<td><strong>질문당 비용</strong></td>
+</tr>
+<tr>
+<td>롱컨텍스트(문서 전체)</td>
+<td>73.1%</td>
+<td>24만 7,754</td>
+<td>$0.1181</td>
+</tr>
+<tr>
+<td>의미 기반 RAG</td>
+<td>65.4%</td>
+<td>8,399</td>
+<td>$0.0045</td>
+</tr>
+<tr>
+<td>키워드 RAG</td>
+<td>—</td>
+<td>8,569</td>
+<td>$0.0046</td>
+</tr>
+</tbody>
+</table>
+<p>정확도는 롱컨텍스트가 7.7%포인트 높고, 비용은 26배다. 여기까지만 보면 "정확도가 필요한 곳엔 롱컨텍스트, 아니면 RAG"로 정리되고 끝난다. 그런데 질문당 평균 입력이 24만 7,754토큰이라는 건 매 질문마다 문서 전문을 다시 보냈다는 뜻이다. 앞부분을 캐시로 재사용하는 조건이 아니었다는 얘기다. 하루에 같은 문서로 수백 번 질문하는 시스템이라면 이 조건은 비현실적이다.</p>
+
+<h2>2. RAG가 틀리는 이유는 컨텍스트가 아니라 검색이다</h2>
+
+<p>반대편 연구는 더 아프다. 2026년 EMNLP에서 나온 평가는 검색 결과를 10개 넣든 200개 넣든 RAG의 정확도가 잘 안 올라간다는 걸 보였다. GPT-5, Sonnet-4.5, Gemini-3-Flash에 검색 결과 10개를 넣으면 정답률이 60%, 48%, 44%였는데, 정답 근거를 강제로 넣어주면 86%, 82%, 78%로 뛴다. 100개 넘는 검색 결과를 넣어도 마찬가지였다.</p>
+<p>해석은 하나다. RAG가 틀리는 이유는 모델이 읽는 양이 부족해서가 아니라, 애초에 맞는 문서를 못 찾아서다. 질문 하나가 여러 문서의 사실을 동시에 요구할 때(예: "휴가 규정과 출장비 규정이 충돌하는 경우 어느 쪽이 우선인가") 검색은 관련 조각을 일부만 가져오고, 모델은 그 일부로 그럴듯한 답을 만든다. 실무에서 "RAG 붙였는데 답이 이상하다"는 말의 정체가 이것이다.</p>
+
+<p>그래서 "검색 결과를 많이 넣으면 언젠가 맞겠지"는 전략이 데이터로 반박된다. 검색이 실패하면 컨텍스트를 늘려도 실패한다. 반대로 문서가 통째로 들어가면 검색 실패 자체가 사라지므로 정확도가 오른다. 위 표의 7.7%포인트 차이는 모델이 좋아져서가 아니라 검색 단계를 건너뛰어서 생긴 차이다.</p>
+<h2>3. 우리 문서로 계산하면 얼마인가</h2>
+
+<p>가정을 세우자. 사내 규정집 500페이지, 한국어 기준 약 30만 토큰. 질문은 하루 200건, 월 20영업일이면 4,000건. 답변은 500토큰으로 잡았다.</p>
+
+<table border="1" cellpadding="6" cellspacing="0" style="border-collapse: collapse; border-color: #d0d0d0; width: 100%;">
+<tbody>
+<tr style="background-color: whitesmoke;">
+<td><strong>구성</strong></td>
+<td><strong>월 입력 토큰</strong></td>
+<td><strong>입력 단가</strong></td>
+<td><strong>월 비용</strong></td>
+</tr>
+<tr>
+<td>롱컨텍스트, 캐싱 없음(Sonnet 5.5)</td>
+<td>12억</td>
+<td>$2.00</td>
+<td>약 $2,420</td>
+</tr>
+<tr>
+<td>롱컨텍스트, 1시간 캐싱(Sonnet 5.5)</td>
+<td>12억 읽기 + 4,800만 쓰기</td>
+<td>$0.10 / $4.00</td>
+<td>약 $332</td>
+</tr>
+<tr>
+<td>롱컨텍스트, 암시적 캐싱(Gemini 3.8 Flash)</td>
+<td>12억</td>
+<td>$0.075</td>
+<td>약 $98</td>
+</tr>
+<tr>
+<td>RAG, 검색 8,400토큰(Sonnet 5.5)</td>
+<td>3,360만</td>
+<td>$2.00</td>
+<td>약 $90</td>
+</tr>
+</tbody>
+</table>
+<p>숫자가 뒤집힌다. 캐싱을 켜면 롱컨텍스트는 RAG의 3.7배 수준으로 내려오고, 저가 모델에 암시적 캐싱을 쓰면 RAG와 거의 같아진다. 26배는 "캐시를 끄고 정가를 다 낸" 상태의 이야기였던 셈이다. 캐시 쓰기 요금(1시간 캐시는 입력가의 2배)까지 넣어 계산했으니 낙관적인 수치도 아니다.</p>
+
+<p>여기서 RAG 쪽 비용을 실제보다 싸게 본 것도 짚어야 한다. 위 $90에는 벡터 저장(GB당 월 $3), 재색인, 검색 서버, 그리고 무엇보다 사람이 파이프라인을 유지하는 시간이 안 들어 있다. 문서가 월 500페이지씩 늘어나는 조직이라면 재색인 비용과 검색 품질 튜닝이 계속 붙는다. 반대로 롱컨텍스트는 문서를 프롬프트에 넣는 코드 한 줄이 사실상 전부다.</p>
+
+<h2>4. 그래서 어느 쪽을 골라야 하나</h2>
+<table border="1" cellpadding="6" cellspacing="0" style="border-collapse: collapse; border-color: #d0d0d0; width: 100%;">
+<tbody>
+<tr style="background-color: whitesmoke;">
+<td><strong>조건</strong></td>
+<td><strong>유리한 쪽</strong></td>
+<td><strong>이유</strong></td>
+</tr>
+<tr>
+<td>문서 100만 토큰 이하, 부서 하나</td>
+<td>롱컨텍스트</td>
+<td>검색 실패 없이 정확도 우위, 구축 비용 거의 0</td>
+</tr>
+<tr>
+<td>부서별 문서 접근 권한이 다름</td>
+<td>RAG</td>
+<td>권한 필터는 검색 단계에서만 걸 수 있다</td>
+</tr>
+<tr>
+<td>문서가 매일 바뀜</td>
+<td>RAG</td>
+<td>캐시가 계속 깨져 무캐싱 요금이 나온다</td>
+</tr>
+<tr>
+<td>월 질문 1만 건 이상</td>
+<td>RAG 또는 하이브리드</td>
+<td>질문당 토큰이 곧 청구서</td>
+</tr>
+<tr>
+<td>여러 문서의 사실을 조합해야 함</td>
+<td>하이브리드</td>
+<td>검색으로 후보 50개를 좁힌 뒤 5만 토큰만 넣는다</td>
+</tr>
+</tbody>
+</table>
+<p>제 판단은 이렇다. 문서가 100만 토큰 안에 다 들어가고, 접근 권한이 한 덩어리이고, 하루 질문이 수백 건이라면 RAG를 만들 시간에 평가용 질문 50개를 먼저 만드는 게 낫다. 정확도가 더 높고, 실패 원인이 '검색'이 아니라 '모델'로 좁혀져 디버깅이 쉽다. 반대로 권한 분리가 필요한 순간 롱컨텍스트는 답이 없다. 문서를 통째로 넣는 구조에서는 넣으면 안 되는 문서를 걸러낼 지점이 없기 때문이다.</p>
+
+<h2>5. 비용이 새는 지점 여섯 곳</h2>
+
+<ul>
+<li><strong>272K 문턱.</strong> GPT-6.1 Sol은 입력이 272K 토큰을 넘으면 요청 전체 단가가 입력 $4, 출력 $15로 오른다. 위의 30만 토큰 규정집은 이 선을 넘어서 처음부터 두 배 요금이다.</li>
+<li><strong>12월 인상 예고.</strong> Gemini 4 Argon과 Carbon은 2026년 12월 1일부터 $2/$10에서 $4/$20로 두 배가 된다. 11월에 산정한 예산이 12월에 두 배로 청구된다.</li>
+<li><strong>캐시 유효기간.</strong> Anthropic은 5분 캐시를 입력가의 1.25배, 1시간을 2배 받고, OpenAI는 30분 1.25배, 12시간 2.5배다. 오래 붙잡아 둘수록 쓰기 요금이 비싸진다.</li>
+</ul>
+<ul>
+<li><strong>한국어 토큰.</strong> Claude 4.7 이후 토크나이저는 같은 텍스트에서 이전보다 약 30% 많은 토큰을 만든다. 30만 토큰이라 계산한 문서가 실제로는 39만이 될 수 있다.</li>
+<li><strong>싼 모델의 역전.</strong> Haiku 5.5는 입력 $0.10이지만 10만 토큰을 넘으면 $0.50, 출력은 $2.50이 된다. 롱컨텍스트에 싼 모델을 골랐다가 단가가 다섯 배가 되는 경우다.</li>
+<li><strong>벡터 저장.</strong> 임베딩은 100만 토큰당 $0.02로 사실상 공짜지만, 저장은 GB당 하루 $0.10이다. 10GB면 월 $30으로 임베딩 비용의 수천 배다.</li>
+</ul>
+
+<h2>6. 도입 전에 확인할 것</h2>
+
+<ul>
+<li>문서 전체 토큰 수를 실제 토크나이저로 셌는가. 페이지 수에 600을 곱해 끝내지 않았는가.</li>
+<li>하루 질문 수와, 그중 여러 문서를 조합해야 하는 질문의 비중은 얼마인가.</li>
+<li>문서 접근 권한이 사용자별로 갈리는가.</li>
+</ul>
+<ul>
+<li>문서가 얼마나 자주 바뀌는가. 주 1회 이상이면 캐시 전략을 다시 짜야 한다.</li>
+<li>질문 원문을 로그로 남길 수 있는가. 평가셋 없이는 어느 쪽을 골라도 개선이 안 된다.</li>
+<li>모델 단가 인상 일정을 달력에 넣었는가.</li>
+</ul>
+
+<p>결국 이 선택은 기술 취향 문제가 아니다. 문서가 한 덩어리이고 권한이 하나라면 검색을 만드는 대신 캐싱을 켜는 게 정확도와 비용 양쪽에서 이긴다. 반대로 조직이 커져 문서 권한이 갈리는 순간 RAG는 선택이 아니라 전제가 된다. 그때를 위해 지금 해둘 일은 하나다. 어떤 질문에 어떤 문서가 근거가 되어야 하는지 50개만 적어두는 것. 그 목록이 있으면 나중에 RAG로 옮겨도 같은 기준으로 성능을 비교할 수 있다.</p>
+<p>클라우드 API와 로컬 모델 사이에서 고민 중이라면 <a href="https://diggingspot.blogspot.com/2026/11/local-llm-vs-cloud-ai-api-comparison.html">로컬 LLM vs 클라우드 AI API 비교</a>에 판단 기준을 정리해 두었고, 이 비용을 업무 자동화 전체 예산에 얹는 방법은 <a href="https://diggingspot.blogspot.com/2026/11/ai-work-automation-api-cost-guide.html">AI 업무 자동화 설계와 API 비용 통제</a>에서 다뤘다.</p>
+
+<p>이 글은 자료 정리와 초안 작성에 AI 도구를 활용했습니다. 게시 전에 작성자가 요금과 한도 수치를 공식 문서와 다시 대조하고 문장을 고쳤습니다.</p><p>이 글의 비용은 공식 요금표와 가정한 사용량으로 계산한 값이며, 실제 청구 금액과 다를 수 있습니다.</p><p style="color: #555555; font-size: 90%; margin-top: 24px;">참고: Hamilton et al., "The Token Tax of Epistemic Accuracy: Comparing RAG and Long-Context Architectures for Document-Grounded Generative AI Applications", arXiv:2606.20898(2026.06), EMNLP 2026 Findings "The Bottleneck Is Retrieval, Not Reading"(2026), Anthropic·OpenAI·Google 공식 API 가격표(2026년 11월 확인), OpenAI 임베딩·벡터 저장 요금 안내. 모델 단가와 캐시 정책은 자주 바뀌므로 견적 전에 각 제공사 가격 페이지를 다시 확인해야 한다.</p>
+</div></div></div><br />&nbsp;<p></p>

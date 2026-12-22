@@ -1,0 +1,142 @@
+<div class="separator" style="clear: both;"><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEht48AQt-9trwQRLpcjPHsePbj2GS98W5laTKyVF0brk3WX1Luh6EO7pHQfEV5OL685B0D0D8w5WokK1ppNLImEDQGDfD-AE9C6yvGb13LOAt1lwvkZKTt0LtN38buRizCDe60dF7_IA72dvXqDr5_MdY8Td1qaanZCWr1cfEDlifx8Aqp3d52oKnfm97o/s1600/06-ai-coding-breakeven.png" style="display: block; padding: 1em 0; text-align: center; "><img alt="월 요청 수에 따른 AI 코딩 도구 월 비용 그래프. 요청당 0.066달러짜리 API 요금이 월 20달러 Claude Pro와 만나는 303회, 하루 15회가 손익분기점" border="0" data-original-height="778" data-original-width="1519" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEht48AQt-9trwQRLpcjPHsePbj2GS98W5laTKyVF0brk3WX1Luh6EO7pHQfEV5OL685B0D0D8w5WokK1ppNLImEDQGDfD-AE9C6yvGb13LOAt1lwvkZKTt0LtN38buRizCDe60dF7_IA72dvXqDr5_MdY8Td1qaanZCWr1cfEDlifx8Aqp3d52oKnfm97o/s1600/06-ai-coding-breakeven.png"/></a></div><p></p><div class="separator" style="clear: both; text-align: center;"><div class="BLOG_html_snippet"><div style="text-align: left;">
+<p>AI 코딩 도구 요금은 숫자만 보면 이해가 안 된다. 클로드는 Pro 20달러, 맥스 100달러, 울트라 200달러다. 커서는 8달러부터 200달러까지 다섯 단계고, 코파일럿은 10달러부터 시작한다. 같은 100달러를 내도 무엇을 얼마나 쓰는지가 다르고, 같은 20달러라도 어떤 도구는 모델을 제한한다. 나는 IT·자동화 개발자로 일하며 라쿠텐 구매대행 자동화 스크립트를 돌린다. 자동화에 쓸 도구 값을 고를 때는 월정액보다 내가 한 달에 몇 번 요청하는지를 먼저 세고, 요청 한 번의 토큰 단가로 바꿔 비교한다. 이 글은 세 도구의 2026년 11월 공식 요금표를 토큰 단가로 환산해, 내 사용량에서 어느 쪽이 실제로 싼지를 계산한 결과다.</p>
+
+<h2>1. 2026년 11월 요금표</h2>
+
+<table border="1" cellpadding="6" cellspacing="0" style="border-collapse: collapse; border-color: #d0d0d0; width: 100%;">
+<tbody>
+<tr style="background-color: whitesmoke;">
+<td><strong>도구</strong></td>
+<td><strong>요금제</strong></td>
+<td><strong>월 요금</strong></td>
+<td><strong>사용량 기준</strong></td>
+</tr>
+<tr>
+<td rowspan="3">Claude(Claude Code 포함)</td>
+<td>Pro</td>
+<td>20달러(연간 결제 시 월 17달러)</td>
+<td>5시간 한도 1배, 주간 한도 1배</td>
+</tr>
+<tr>
+<td>Max</td>
+<td>100달러</td>
+<td>Pro의 5배 + 월 100달러 API 크레딧</td>
+</tr>
+<tr>
+<td>Ultra</td>
+<td>200달러</td>
+<td>주간 10배, 인증 계정은 5시간 한도 없음</td>
+</tr>
+<tr>
+<td rowspan="4">Cursor(X 구독에 통합)</td>
+<td>Plus</td>
+<td>8달러</td>
+<td>Grok 모델만, 서드파티 모델 불가</td>
+</tr>
+<tr>
+<td>Premium</td>
+<td>30달러</td>
+<td>Plus의 4배, 서드파티 모델은 API 정가 별도</td>
+</tr>
+<tr>
+<td>Super</td>
+<td>100달러</td>
+<td>Plus의 15배</td>
+</tr>
+<tr>
+<td>Ultra</td>
+<td>200달러</td>
+<td>Plus의 50배</td>
+</tr>
+<tr>
+<td rowspan="3">GitHub Copilot</td>
+<td>Pro</td>
+<td>10달러</td>
+<td>AI 크레딧 1,500(기본 1,000 + 탄력 500)</td>
+</tr>
+<tr>
+<td>Pro+</td>
+<td>39달러</td>
+<td>AI 크레딧 7,000</td>
+</tr>
+<tr>
+<td>Max</td>
+<td>100달러</td>
+<td>AI 크레딧 20,000</td>
+</tr>
+</tbody>
+</table>
+
+<p>표에서 먼저 눈에 들어오는 것은 사용량을 세는 단위가 제각각이라는 점이다. 클로드는 5시간·주간 한도, 커서는 Plus 대비 배수, 코파일럿은 AI 크레딧(1크레딧 = 0.01달러)이다. 이 단위들을 같은 저울에 올리려면 결국 토큰 단가로 바꿔야 한다.</p>
+<h2>2. 구독료를 API 단가로 환산하면 얼마인가</h2>
+
+<p>Anthropic의 API 가격은 백만 토큰당 입력 4달러, 출력 20달러(Opus 5.5 기준), 캐시 읽기 0.20달러, 캐시 쓰기 5달러다. 소넷 5.5는 입력 2달러·출력 10달러로 절반 수준이다. Claude Code는 대화를 계속 재전송하기 때문에 실제 청구의 대부분이 캐시 읽기에서 나온다.</p>
+
+<p>한 측정 서비스가 2026년 11월 16~23일 실제 구독 계정의 트래픽을 API 단가로 환산한 값이 있다. Pro 월 20달러 계정이 쓴 양이 약 707달러, Max 월 100달러 계정이 약 3,657달러어치였다. 이 숫자를 그대로 믿을 수는 없지만 방향은 분명하다. 구독을 꽉 채워 쓰는 사람에게는 정가 대비 30배가 넘는 가치가 있고, 그만큼 쓰지 않는 사람에게는 20달러가 그냥 버려지는 돈이다.</p>
+
+<h2>3. 내 요청 한 번은 얼마인가</h2>
+
+<p>가정을 하나 세우고 계산해 보자. 코드 작업 한 번에 시스템 프롬프트와 저장소 맥락을 포함해 입력 6만 토큰을 보낸다고 하자. 이 중 5만 5,000토큰은 캐시 읽기, 5,000토큰은 캐시 쓰기, 출력은 1,500토큰이다.</p>
+
+<ul>
+<li>캐시 읽기 5만 5,000토큰 × 0.20달러 = 0.011달러</li>
+<li>캐시 쓰기 5,000토큰 × 5달러 = 0.025달러</li>
+<li>출력 1,500토큰 × 20달러 = 0.030달러</li>
+<li>합계 요청 1회 약 0.066달러</li>
+</ul>
+
+<p>20영업일 기준으로 환산하면 손익분기점이 보인다. Pro 20달러를 API로 쓰면 303회, 하루 15회가량이다. 하루 15회 미만으로 물어본다면 구독이 아니라 API가 싸고, 그 이상이면 구독이 남는 장사다. 같은 계산을 소넷 5.5로 하면 요청당 약 0.033달러, 하루 30회가 손익분기점이 된다.</p>
+<table border="1" cellpadding="6" cellspacing="0" style="border-collapse: collapse; border-color: #d0d0d0; width: 100%;">
+<tbody>
+<tr style="background-color: whitesmoke;">
+<td><strong>사용 패턴</strong></td>
+<td><strong>월 요청 수</strong></td>
+<td><strong>API 환산 비용</strong></td>
+<td><strong>합리적 선택</strong></td>
+</tr>
+<tr>
+<td>라이트(하루 10회)</td>
+<td>약 200회</td>
+<td>약 13달러</td>
+<td>API 종량제</td>
+</tr>
+<tr>
+<td>미디엄(하루 40회)</td>
+<td>약 800회</td>
+<td>약 53달러</td>
+<td>Pro 20달러</td>
+</tr>
+<tr>
+<td>헤비(하루 150회)</td>
+<td>약 3,000회</td>
+<td>약 198달러</td>
+<td>Max 100달러</td>
+</tr>
+</tbody>
+</table>
+
+<p>여기서 흔한 실수가 나온다. 헤비 사용자가 Pro로 버티면 한도에 부딪혀 작업이 끊기고, 라이트 사용자가 Max를 사면 매달 80달러를 버린다. 요금제 이름이 아니라 내 요청 수로 골라야 하는 이유다.</p>
+<h2>4. 실제로 돈이 새는 지점 네 곳</h2>
+
+<ul>
+<li><strong>환경변수 하나가 구독을 무시한다.</strong> Claude Code는 ANTHROPIC_API_KEY가 설정되어 있으면 구독 대신 API로 인증해 토큰당 요금을 매긴다. 구독을 쓰고 있다고 생각했는데 카드 청구서에 API 사용료가 찍히는 대표적인 경우다. 터미널 프로필에 남아 있는지 확인할 값이다.</li>
+<li><strong>크레딧은 이월되지 않는다.</strong> 코파일럿의 AI 크레딧은 매달 1일(UTC) 초기화되고 남은 양은 사라진다. 탄력분(flex allotment)은 모델 가격 변화에 맞춰 조정되는 값이라 고정된 약속이 아니다.</li>
+<li><strong>가장 싼 요금제가 가장 비싼 선택일 수 있다.</strong> 커서 8달러 Plus는 Grok 계열 모델만 쓸 수 있고, 클로드나 GPT 계열은 아예 선택할 수 없다. 30달러 Premium부터 서드파티 모델을 API 정가로 별도 결제할 수 있다. 클로드 모델을 쓰고 싶어 8달러 요금제를 고르면 도구를 절반만 쓰는 셈이다.</li>
+<li><strong>같은 사용량이 여러 곳에서 빠진다.</strong> 클로드는 웹·데스크톱·모바일·Claude Code가 하나의 사용량 풀을 공유한다. 채팅으로 긴 문서를 읽히는 습관이 코딩 한도를 갉아먹는다.</li>
+</ul>
+
+<h2>5. 인라인 자동완성만 쓴다면 계산이 달라진다</h2>
+
+<p>여기까지는 에이전트에게 작업을 맡기는 사용자를 전제로 한 계산이다. 코드를 치는 동안 다음 줄을 제안받는 용도라면 이야기가 완전히 달라진다. 코파일럿은 코드 완성과 다음 편집 제안에 AI 크레딧을 과금하지 않고, 유료 요금제에서 무제한으로 둔다. 채팅과 에이전트, CLI만 크레딧을 쓴다. 자동완성이 주 용도라면 월 10달러 Pro로 충분하고, 클로드 Max나 커서 Super를 고를 이유가 거의 없다.</p>
+<p>반대로 저장소 전체를 읽히고 여러 파일을 고치는 작업을 매일 시킨다면, 요청당 단가가 낮은 모델을 골라 쓰는 것보다 한도가 큰 요금제로 올라가는 편이 낫다. 에이전트 작업은 요청 한 번에 수십 번의 도구 호출이 붙어 실제 토큰 소비가 위 계산의 몇 배가 되기 때문이다. 하루 15회라는 손익분기점도 순수 채팅 기준이고, 에이전트를 돌리면 그 선이 훨씬 낮아진다.</p>
+
+<h2>6. 세 도구를 동시에 구독하는 것이 가장 비싸다</h2>
+
+<p>실무에서 자주 보는 조합이 클로드 Pro, 커서 Premium, 코파일럿 Pro를 함께 쓰는 것이다. 월 60달러를 내면서 실제로는 한 도구만 쓰는 경우가 많다. 세 도구의 강점이 다르니 하나씩은 써 보고 싶은 마음이 들지만, 한 달 써 보고 실제 요청 수를 세어 보면 대개 한 곳으로 정리된다.</p>
+
+<p>제 판단은 이렇다. 새 프로젝트를 띄우고 여러 파일을 고치는 일이 잦으면 클로드 Max, 편집기 안에서 흐름을 끊지 않고 쓰는 것이 중요하면 커서, 회사 저장소에서 코드 리뷰와 자동완성이 중심이면 코파일럿이 맞다. 어느 쪽도 하루 사용량을 모르면 고를 수 없다. 요금제를 바꾸기 전에 한 달치 요청 수를 세는 것이 유일하게 확실한 절약법이다.</p>
+
+<p>업무 자동화에 API를 붙일 때 비용을 통제하는 방법은 <a href="https://diggingspot.blogspot.com/2026/11/ai-work-automation-api-cost-guide.html">개인·소상공인 AI 업무 자동화 설계</a>에, 클라우드 API와 로컬 모델 중 무엇을 고를지는 <a href="https://diggingspot.blogspot.com/2026/11/local-llm-vs-cloud-ai-api-comparison.html">로컬 LLM vs 클라우드 AI API 비교</a>에 정리해 두었다. 세 글의 숫자를 함께 놓으면 코딩 도구부터 자동화 서버까지 한 달 AI 예산이 어디서 새는지 보인다.</p>
+
+<p>이 글은 자료 정리와 초안 작성에 AI 도구를 활용했습니다. 게시 전에 작성자가 요금과 한도 수치를 공식 문서와 다시 대조하고 문장을 고쳤습니다.</p><p>이 글의 비용은 공식 요금표와 가정한 사용량으로 계산한 값이며, 실제 청구 금액과 다를 수 있습니다.</p><p style="color: #555555; font-size: 90%; margin-top: 24px;">참고: claude.com/pricing 및 Claude Code 요금 안내(2026년 11월), Anthropic API 가격표(Opus 5.5 입력 4달러·출력 20달러, 소넷 5.5 입력 2달러·출력 10달러, 캐시 읽기 0.20달러·쓰기 5달러, 백만 토큰당), cursor.com/pricing, docs.github.com Copilot 요금제·AI 크레딧 안내. 요금과 한도는 수시로 바뀌므로 결제 전 공식 페이지에서 다시 확인해야 한다.</p>
+</div></div></div><br />&nbsp;<p></p>
