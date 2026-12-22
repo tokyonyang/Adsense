@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>childlog copy helper</title></head>
+<body>
+<h1>childlog copy helper</h1>
+<button id="b">복사</button>
+<pre id="s">loading</pre>
+<script>
+const q=new URLSearchParams(location.search).get('n')||'01';
+const url='https://raw.githubusercontent.com/tokyonyang/Adsense/8390d37e2080746bb1c7e50f1aa6809712f84255/tmp-childlog-p0/'+q+'.html';
+let text='';
+const s=document.getElementById('s');
+fetch(url).then(r=>r.text()).then(t=>{text=t; s.textContent='loaded '+t.length;});
+document.getElementById('b').onclick=async()=>{ try{ await navigator.clipboard.writeText(text); s.textContent='copied '+text.length; }catch(e){ s.textContent='ERR '+e.message; } };
+</script>
+</body></html>
