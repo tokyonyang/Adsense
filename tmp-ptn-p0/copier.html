@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>ptn p0 copy helper</title></head>
+<body>
+<h1>ptn p0 copy helper</h1>
+<button id="b">복사</button>
+<pre id="s">loading</pre>
+<script>
+const q=new URLSearchParams(location.search).get('n')||'p01';
+const SHA='3a52f90e6db9bc155c8eec84919030ff56256a53';
+const url='https://cdn.jsdelivr.net/gh/tokyonyang/Adsense@'+SHA+'/tmp-ptn-p0/'+q+'.html';
+let text='';
+const s=document.getElementById('s');
+fetch(url).then(r=>r.text()).then(t=>{text=t; s.textContent='loaded '+t.length;});
+document.getElementById('b').onclick=async()=>{ try{ await navigator.clipboard.writeText(text); s.textContent='copied '+text.length; }catch(e){ s.textContent='ERR '+e.message; } };
+</script>
+</body></html>
