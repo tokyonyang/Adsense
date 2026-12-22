@@ -1,0 +1,482 @@
+<style>
+body, .post-body, .post-body p, .post-body li, .post-body td, .post-body th,
+.post-body h2, .post-body h3, .post-body div, .post-body span,
+.sidebar-container, .widget, .blog-name {
+font-family: 'Pretendard', 'Pretendard Variable', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+.post-body, .post-body p, .post-body li, .post-body td, .post-body th,
+.post-body h2, .post-body h3, .post-body div {
+word-break: keep-all;
+overflow-wrap: break-word;
+}
+body.item-view .page_body .centered { max-width: 1060px; }
+body.item-view .blog-posts .post-outer-container {
+box-sizing: border-box;
+max-width: 966px;
+margin-left: auto;
+margin-right: auto;
+padding: 38px 48px 44px;
+}
+.post-body { font-size: 16.5px; line-height: 1.85; color: #25303c; }
+.post-body p { margin: 0 0 1.3em; }
+.post-body h2 {
+display: block;
+font-size: 1.3em;
+font-weight: 800;
+line-height: 1.45;
+color: #0f172a;
+letter-spacing: -0.01em;
+margin: 2.5em 0 0.85em;
+padding: 2px 0 2px 14px;
+border-left: 5px solid #2563eb;
+}
+.post-body h2:first-child { margin-top: 0; }
+.post-body h3 {
+font-size: 1.07em;
+font-weight: 700;
+color: #1e293b;
+margin: 1.9em 0 0.6em;
+padding-bottom: 6px;
+border-bottom: 1px solid #e8eef5;
+}
+.post-body strong { color: #111827; font-weight: 700; }
+.post-body a { color: #1d4ed8; text-decoration: none; border-bottom: 1px solid #cddcfa; }.post-body a:hover { border-bottom-color: #1d4ed8; }
+.cl-lead {
+background: #f8fafc;
+border: 1px solid #e6edf5;
+border-radius: 14px;
+padding: 18px 22px;
+margin: 0 0 1.7em;
+}
+.cl-lead p { margin: 0 0 0.75em; }
+.cl-lead p:last-child { margin: 0; }
+.cl-summary {
+background: #fffbeb;
+border: 1px solid #fde68a;
+border-left: 4px solid #d97706;
+border-radius: 12px;
+padding: 16px 20px 14px;
+margin: 0 0 2.2em;
+}
+.cl-summary .cl-summary-t {
+display: block;
+font-weight: 800;
+color: #b45309;
+font-size: 0.92em;
+letter-spacing: 0.02em;
+margin-bottom: 8px;
+}
+.cl-summary ul { margin: 0; padding-left: 1.15em; }
+.cl-summary li { margin: 3px 0; }
+.cl-info {
+background: #f8fafc;
+border: 1px solid #e2e8f0;
+border-radius: 14px;
+padding: 4px 18px;
+margin: 14px 0 24px;
+}
+.cl-info-row {
+display: flex;
+align-items: flex-start;
+gap: 12px;
+padding: 9px 0;
+border-top: 1px dashed #e2e8f0;
+line-height: 1.7;
+}
+.cl-info-row:first-child { border-top: 0; }
+.cl-info-k {
+flex: 0 0 72px;
+color: #64748b;
+font-weight: 700;
+font-size: 0.9em;
+padding-top: 1px;
+}
+.cl-info-v { flex: 1 1 auto; min-width: 0; }
+.cl-tip {
+background: #fff7ed;
+border: 1px solid #fed7aa;
+border-left: 4px solid #d97706;
+border-radius: 12px;
+padding: 14px 18px;
+margin: 18px 0 24px;
+}
+.cl-tip .cl-tip-t {
+display: block;
+font-weight: 800;
+color: #b45309;
+font-size: 0.92em;
+margin-bottom: 6px;
+}
+.cl-tip p { margin: 0 0 0.5em; }.cl-tip p:last-child { margin: 0; }
+.cl-review {
+background: #f2f7ff;
+border: 1px solid #d8e6ff;
+border-left: 4px solid #2563eb;
+border-radius: 12px;
+padding: 14px 18px;
+margin: 18px 0 34px;
+}
+.cl-review .cl-review-t {
+display: block;
+font-weight: 800;
+color: #1d4ed8;
+font-size: 0.92em;
+margin-bottom: 4px;
+}
+.cl-review p { margin: 0; }
+.cl-table-wrap {
+overflow-x: auto;
+-webkit-overflow-scrolling: touch;
+margin: 6px 0 28px;
+border: 1px solid #e2e8f0;
+border-radius: 14px;
+background: #ffffff;
+}
+.post-body .cl-table-wrap table {
+width: 100%;
+min-width: 780px;
+border-collapse: collapse;
+margin: 0;
+font-size: 14.5px;
+line-height: 1.62;
+}
+.post-body table th {
+background: #f8fafc;
+color: #334155;
+font-weight: 700;
+text-align: left;
+padding: 11px 12px;
+border-bottom: 2px solid #e2e8f0;
+border-right: 1px solid #eef2f7;
+vertical-align: middle;
+white-space: nowrap;
+}
+.post-body table td {
+padding: 11px 12px;
+border-top: 1px solid #eef2f7;
+border-right: 1px solid #eef2f7;
+vertical-align: top;
+}
+.post-body table th:last-child,
+.post-body table td:last-child { border-right: 0; }
+.post-body table tbody tr:nth-child(even) { background: #fcfdff; }
+.cl-checklist { list-style: none; margin: 0 0 28px; padding: 0; }
+.cl-checklist li {
+position: relative;
+margin: 0;
+padding: 11px 0 11px 30px;
+border-bottom: 1px dashed #e8edf3;
+list-style: none;
+}
+.cl-checklist li:last-child { border-bottom: 0; }.cl-checklist li:before {
+content: "\2714";
+position: absolute;
+left: 2px;
+top: 12px;
+color: #2563eb;
+font-weight: 800;
+font-size: 0.92em;
+}
+.cl-faq { margin: 0 0 26px; }
+.cl-faq-q { font-weight: 800; color: #1e293b; margin: 20px 0 6px; }
+.cl-faq-q:first-child { margin-top: 0; }
+.cl-faq-q .q { color: #2563eb; margin-right: 6px; }
+.cl-faq-a { color: #475569; margin: 0; padding-left: 1.2em; }
+.cl-source-title { font-size: 1.02em; }
+.cl-src {
+font-size: 0.92em;
+color: #475569;
+line-height: 1.75;
+margin: 0 0 7px;
+padding-left: 1.1em;
+text-indent: -1.1em;
+}
+.cl-src a { word-break: break-all; }
+.cl-note {
+background: #f8fafc;
+border-radius: 12px;
+padding: 14px 18px;
+font-size: 0.9em;
+color: #64748b;
+line-height: 1.72;
+margin: 20px 0 0;
+}
+.cl-figure { margin: 0 0 30px; }
+.cl-figure img {
+display: block;
+width: 100%;
+height: auto;
+border-radius: 16px;
+box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+}
+.cl-figure figcaption {
+font-size: 0.86em;
+color: #94a3b8;
+line-height: 1.6;
+margin-top: 9px;
+text-align: center;
+}
+@media screen and (max-width: 800px) {
+body.item-view .page_body .centered { max-width: none; }
+body.item-view .blog-posts .post-outer-container { padding: 22px 18px 30px; max-width: none; }
+.post-body { font-size: 16px; line-height: 1.8; }
+.post-body h2 { font-size: 1.18em; margin: 2.2em 0 0.7em; padding-left: 11px; border-left-width: 4px; }.cl-info-row { display: block; padding: 10px 0; }
+.cl-info-k { display: block; flex: none; margin-bottom: 2px; }
+.cl-table-wrap { margin-left: -4px; margin-right: -4px; }
+.post-body .cl-table-wrap table { min-width: 660px; font-size: 13.5px; }
+.cl-figure img { border-radius: 12px; }
+}
+.cl-checklist li:before { content: '&#10003;'; }
+</style>
+<style>.cl-table-wrap th,.cl-table-wrap td{word-break:keep-all;}.cl-checklist li:before{content:"" !important;width:10px;height:5px;border-left:2.5px solid #2563eb;border-bottom:2.5px solid #2563eb;transform:rotate(-45deg);font-size:0;top:15px;left:2px;margin-top:1px;}.sidebar-container .widget.Profile,.sidebar_top .widget.Profile{display:none !important;}</style><figure class="cl-figure"><img alt="눈 내리는 창가 식탁에서 엄마와 6살 딸이 체크리스트와 달력 노트를 보며 겨울 실내 체험을 고르는 수채화 일러스트" src="https://cdn.jsdelivr.net/gh/tokyonyang/Adsense@ab1c9f2525e5cf03917b3c31a73a247d0e90dbc0/blog-assets/childlog/childlog-20-hero.jpg" /><figcaption>추운 날 실내 영유아 체험 5곳을, 12월 22일 오전 기준으로 아직 신청하거나 갈 수 있는 것만 골랐습니다. (이미지는 이해를 돕기 위한 일러스트입니다)</figcaption></figure>
+
+<div class="cl-lead">
+<p>추운 날 실내라고 다 같은 실내는 아니다. 동탄에서 6살을 키우다 보면 주말에 갈 곳은 결국 박물관·체험관·상설 전시로 좁혀지는데, 문제는 예약 경쟁이다. 이번 글은 세 가지로 나눴다. 첫째, 예약 경쟁이 있는지 현장에서 되는지. 둘째, 6살이 40분에서 80분을 버틸 만한 길이인지. 셋째, 만들고 들고 오는 게 남는지, 그냥 놀고 나오는지다. 2026년 12월 22일 오전 공식 안내와 보도자료 기준으로 확인했다. 크리스마스 주간 행사와 1월 겨울방학 강좌가 섞여 있어, 행사 날짜보다 신청 날짜가 먼저인 곳부터 적었다.</p>
+<p>이번 글에서 뺀 것도 있다. 고양어린이박물관 반짝반짝 크리스마스와 평택 어린이교통공원 겨울방학 교실은 <a href="https://childlog.blogspot.com/2026/12/12-6.html">6편 경기도 프로그램</a>에서 이미 다뤘다. 울산 중구 붕어빵 핫팩은 <a href="https://childlog.blogspot.com/2026/12/12-6-6-12-2427.html">8편 연말 체험</a>에 있어 반복하지 않았다. 어제 <a href="https://childlog.blogspot.com/2026/12/6-6-12-21.html">18편 요리 체험</a>의 케이크 수업도 여기에는 넣지 않았다. 12월 21일 저녁에 함께 올라온 <a href="https://childlog.blogspot.com/2026/12/6-year-old-first-experience-checklist.html">6살 첫 체험, 신청 전에 챙길 것</a>처럼 신청 절차와 준비물을 다룬 상시 가이드도 있으니 같이 보면 좋다.</p>
+<p>오늘 오전 10시 5분 기준으로 목록에서 뺀 곳도 하나다. 부천활박물관 '박물관 속 크리스마스 공방'(12월 24·25일 14:00~15:00, 6세 이상, 회차당 10명, 무료)은 공식 안내 페이지가 아직 '접수중'이지만, 안내에 걸린 구글폼이 '(예약마감) 박물관 속 크리스마스 공방'으로 바뀌어 '현재 모든 체험일의 예약이 마감되었습니다'라고 적혀 있었다. 현장 접수도 잔여석이 있을 때만 되는 구조라, 사전 예약이 전 회차 마감된 상태에서는 목록에 남기지 않았다. 이유는 아래 자주 묻는 질문에 적었다.</p>
+<p>안내가 갈리는 항목은 본문에서 확인 포인트로 따로 적거나 미확인으로 남겼다. 나이와 시간, 정원, 결과물, 이동과 돈은 우리 집 6살 기준으로 판단해 한줄평에 붙였다. 기관 공지와 보도자료, 예약 페이지를 세 곳 이상 겹쳐 보고 쓴 것이다.</p>
+</div>
+
+<div class="cl-summary">
+<span class="cl-summary-t">3줄 요약</span>
+<ul>
+<li><strong>신청이 제일 급한 곳은 인천어린이과학관입니다.</strong> 겨울방학 강좌 접수가 오늘 12월 22일 10시에 열려 1월 9~31일 4회 60,000원으로 운영합니다. 10시 5분 기준 주말 유아반(호기심탐험 만 5·6세, 주말 게임제작 만 6세)은 접수마감·대기접수이고, 평일(1월 26~29일) 게임제작교실 만 6세와 코딩탐험교실 만 5~6세 두 강좌만 정시접수중입니다.</li>
+<li><strong>크리스마스에 만들고 들고 오는 곳은 경기도어린이박물관 트리 만들기입니다.</strong> 12월 25일 11:30·12:30·14:30·15:30, 만 3세 이상 어린이와 보호자, 회차별 6팀입니다. 행사는 무료이고 입장료는 1인 4,000원인데 경기도민은 50%입니다. 사전 접수는 12월 18일부터 받고 있습니다.</li>
+<li><strong>예약 없이 현장으로 되는 곳은 경기북부어린이박물관 '산타의 작은 작업실'입니다.</strong> 12월 26일 11:00~16:00, 무료, 입장료 1인 4,000원입니다. 다만 12월 22일 기준 박물관 예약시스템 장애로 입장권 온라인 예매가 멈춰 있어 전화로 먼저 확인해야 합니다. 무료 상설 전시는 국립중앙박물관 어린이박물관(80분 5회), 상시 개관은 서울상상나라(4,000원)가 있습니다.</li>
+</ul>
+</div>
+
+<h2>한눈에 보기 — 12월 22일 기준, 신청 급한 순서로 본 것</h2>
+
+<div class="cl-table-wrap">
+<table>
+<thead><tr><th>어디</th><th>뭐 하는 데</th><th>언제</th><th>누구</th><th>돈</th><th>예약</th></tr></thead>
+<tbody>
+<tr><td>인천어린이과학관</td><td>겨울방학 교육프로그램 7개 과정 21개 강좌(호기심탐험·게임제작·코딩탐험 등)</td><td>2027/1/9~1/31, 강좌별 4회</td><td>만 5세(2022년생)·만 6세(2021년생)부터 초등 6학년, 강좌별 8~15명(유아반 8~12명)</td><td>60,000원(4회)</td><td>12/22 10:00~2027/1/1 17:00 누리집 선착순 · 10:05 기준 평일 유아반 2개 강좌만 접수중</td></tr>
+<tr><td>경기도어린이박물관(용인)</td><td>'안녕, 크리스마스' 크리스마스트리 만들기 · 소원 적기·포토존</td><td>트리 12/25 11:30·12:30·14:30·15:30(40분), 소원·포토존 12/25~27</td><td>만 3세 이상 어린이와 보호자(최대 4명), 회차별 6팀</td><td>행사 무료, 입장료 1인 4,000원(경기도민 50%, 12개월 미만 무료)</td><td>12/18~12/25 누리집 사전 접수 · 전시 관람 예약 별도 · 잔여 팀 미확인</td></tr>
+<tr><td>경기북부어린이박물관(동두천)</td><td>'크리스마스가 자라는 숲' 산타의 작은 작업실 3종 · 숲속 크리스마스 우체국</td><td>작업실 12/26 11:00~16:00, 우체국 12/26~27</td><td>어린이와 가족, 작업실 정원 미확인</td><td>만들기 무료, 입장료 1인 4,000원(경기도민·통합회원 50%, 12개월 미만 무료), 카드 1,000원</td><td>작업실 현장 접수, 입장권 온라인 사전 예매만 · 12/22 예약시스템 장애로 예약 불가</td></tr>
+<tr><td>국립중앙박물관 어린이박물관(서울 용산)</td><td>상설 체험 전시</td><td>하루 5회, 회차 80분, 09:30~17:20</td><td>주로 5~9세 어린이와 보호자, 회차 정원 320명</td><td>무료</td><td>관람일 14일 전 0시부터 온라인 예약, 1회 최대 5매, 현장 발권 없음 · 20분 내 미입장 자동 취소</td></tr>
+<tr><td>서울상상나라(광진)</td><td>상설 체험 전시 '매일의 다정함' 등</td><td>10:00~18:00(입장 마감 17:00), 월요일·1/1 휴관</td><td>36개월 이상 어린이·성인, 10세 이하 보호자 동반</td><td>1인 4,000원, 36개월 미만 무료</td><td>관람일 2주 전 0시~입장 30분 전 예약, 현장 구매 가능(정원 차면 마감)</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>먼저 알아둘 것 — '무료 행사'와 '무료 입장'은 다르다</h2>
+<p>이번 5곳은 돈 내는 방식이 갈린다. 국립중앙박물관 어린이박물관은 입장도 체험도 무료다. 경기도어린이박물관과 경기북부어린이박물관은 행사가 무료여도 입장료 1인 4,000원을 따로 낸다. 다만 두 곳 모두 경기도민은 신분증과 가족관계 증빙(주민등록등본 등)을 내면 50%, 즉 2,000원이고 12개월 미만은 무료다. 동탄에 살면 받을 수 있는 할인이라, 예매 화면에서 할인 선택을 먼저 찾아보는 게 좋다. 서울상상나라는 어른도 아이도 4,000원이고 서울시 다둥이행복카드 소지자(서울시 거주)만 무료여서 경기도민 할인은 없다. 인천어린이과학관은 4회 강좌 60,000원이라 한 번 가는 체험이 아니라 겨울방학 한 달 일정이다.</p>
+<p>예약 방식도 다르다. 인천과 국립중앙은 정해진 시각에 온라인으로 잡아야 한다. 경기도어린이박물관은 프로그램 예약과 전시 관람 예약을 따로 잡아야 한다. 경기북부 작업실은 현장 접수지만 입장권은 온라인 사전 예매가 먼저다. 서울상상나라는 예약과 현장 구매가 둘 다 안내돼 있다.</p>
+<p>오늘 오전 10시~10시 10분에 공식 예약 페이지를 직접 열어 확인한 상태도 적어 둔다. 인천어린이과학관은 10시에 접수가 열리자마자 주말 유아반이 찼다. 10시 5분 기준 호기심탐험교실 만 5세·만 6세(토요일)와 주말 게임제작교실 만 6세는 '접수마감' 또는 '대기접수'였고, 평일(1월 26~29일) 게임제작교실 만 6세와 코딩탐험교실 만 5~6세 두 강좌만 '정시접수중'이었다. 경기북부어린이박물관은 누리집에 '관람 예약시스템 오류로 현재 예약이 불가능합니다'라는 긴급 알림이 걸려 있었다. 상태는 몇 분 사이에도 바뀌니 신청 직전에 다시 열어 봐야 한다.</p>
+
+<h2>1. 인천어린이과학관 겨울방학 강좌 — 접수는 오늘 10시에 열렸고, 지금 남은 건 평일반</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v">2027년 1월 9일(토)~31일(일), 강좌별 총 4회 · 토요일반 1/9~30, 일요일반 1/10~31, 평일반 1/26~29 · 유아반 시간은 09:50~10:50, 11:00~12:00, 12:10~13:10</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">인천어린이과학관(인천 계양구 방축로 21) · 2층 육감칠감워크숍·학습체험장1·학습체험장2, 3층 그린실험실</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v"><strong>만 5세(2022년생)·만 6세(2021년생)부터 초등 6학년</strong> · 강좌별 8~15명(유아반은 8~12명) · 해당 연령이 아니면 신청 불가</span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v"><strong>수강료 60,000원</strong>(4회) · 재료비 별도 표기 없음</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v"><a href="https://reserve.insiseol.or.kr/program/programInfoList.do?prgmdiv=child" rel="noopener" target="_blank">인천시설공단 통합예약 '교육신청'</a> <strong>2026년 12월 22일 10:00~2027년 1월 1일 17:00</strong> 선착순 · 10시 5분 기준 평일 유아반 2개 강좌만 정시접수중</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">032-456-2517</span></div>
+<div class="cl-info-row"><span class="cl-info-k">참고</span><span class="cl-info-v">과학관 전시관 관람은 별도 사전 예약 · 수강신청 후 양도 불가 · 알레르기 물질 사전 고지 · 적정 인원 미만 시 합반·폐강 가능</span></div>
+</div>
+
+<p>호기심탐험, 게임제작(주말·평일), 인공지능, 현미경탐구, 로봇코딩, 코딩탐험까지 7개 과정 21개 강좌다. 과정 이름으로 세면 게임제작이 주말·평일로 나뉘어 6개다. 유아가 신청할 수 있는 강좌는 시간표 기준으로 네 갈래다. 호기심탐험교실(토요일, 만 5세 09:50·만 6세 11:00·만 6세 12:10, 12명), 주말 게임제작교실(토요일, 만 6세 12:10, 8명), 평일 게임제작교실(1월 26~29일 화~금, 만 6세 12:10, 8명), 코딩탐험교실(1월 26~29일 화~금, 만 5~6세 12:10, 8명)이다. 현미경탐구·인공지능·로봇코딩은 초등 학년 대상이라 6살은 신청할 수 없다.</p>
+
+<p>6살이 넣을 수 있는 강좌끼리도 내용은 갈린다. 호기심탐험교실은 회오리 저금통, 만화경, 자석 자동차, 별자리 조명을 만드는 손으로 하는 과학이다. 게임제작교실은 스크래치 주니어로 블록 코딩을 하고, 코딩탐험교실은 오조봇을 굴려 미로 탈출·윷놀이를 한다. 만든 물건이 집에 남는 쪽은 호기심탐험이다.</p>
+
+<p>접수는 통합예약 누리집의 '교육신청'에서 과정·연령·시간대를 골라 넣는 선착순이다. 네 번을 같은 요일에 가야 하는 구조라, 1월 주말 일정이 이미 잡힌 집은 평일반이 더 편할 수 있다. 반대로 평일 낮 12시 10분은 유치원·어린이집 일정과 겹친다. 환불은 개강일 전 100%, 총 수업시간의 1/3 이전 2/3, 1/2 이전 1/2, 1/2 이후는 환급되지 않는다.</p>
+
+<div class="cl-tip">
+<span class="cl-tip-t">확인 포인트 — 10시 5분 기준, 주말 유아반은 마감·대기</span>
+<p>12월 22일 10시 5분 통합예약 목록을 열어 보니 호기심탐험교실 만 5세 09:50과 만 6세 12:10, 주말 게임제작교실 만 6세 12:10은 '접수마감'이었고, 호기심탐험교실 만 6세 11:00은 '대기접수'로 바뀌어 있었다. '정시접수중'으로 남은 유아 강좌는 평일 게임제작교실 만 6세 12:10과 코딩탐험교실 만 5~6세 12:10 둘뿐이다. 대기 접수는 정원이 찬 강좌에 자리가 나면 순서대로 연락을 받는 방식이라, 오늘 결정하려면 평일반으로 바로 넣는 편이 빠르다. 목록 상태는 몇 분 사이에도 '대기접수'와 '접수마감'을 오갔다.</p>
+<p>속도가 빠른 이유는 정원이다. 유아반은 8~12명뿐이고, 접수 시작 5분 만에 주말 유아반 네 개가 모두 찼다. 다음에 열리는 다른 방학 강좌를 노린다면 회원가입과 아이 생년월일을 미리 넣어 두는 편이 낫다.</p>
+</div>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>오늘 10시에 열리자마자 주말 유아반 네 개가 접수마감·대기접수로 바뀌었고, 지금 남은 건 평일 12시 10분 두 강좌뿐이다. 60분 수업 네 번에 60,000원이라 한 번 체험보다 길지만, 호기심탐험은 회오리 저금통·만화경처럼 만든 물건이 집에 남고 코딩탐험은 오조봇을 직접 굴린다. 평일 낮 일정이 가능한 집만 오늘 넣으면 되고, 주말을 원하면 대기 접수로 돌려야 한다.</p>
+</div>
+
+<h2>2. 경기도어린이박물관 트리 만들기 — 25일 하루, 회차별 6팀</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v">2026년 12월 25일(금) <strong>11:30·12:30·14:30·15:30</strong>, 각 40분 · 소원 적기·포토존은 12월 25~27일 10:30~13:00, 14:30~17:00</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">경기도어린이박물관(경기 용인시 기흥구 상갈로 6) · 트리 만들기는 2층 교육실, 소원·포토존은 1층 로비</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v"><strong>만 3세 이상 어린이와 동반 보호자, 회차별 6팀</strong> · 팀 기준: 어린이 동반 보호자 최대 4명</span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v">행사 무료 · 박물관 입장료 <strong>1인 4,000원</strong>(12개월 미만 무료) · 경기도민 50%, 다자녀 가정 50%, 지지씨멤버스 사전예약자 본인+동반 5명 50%</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v"><a href="https://gcm.ggcf.kr/events/147" rel="noopener" target="_blank">행사 안내</a> · <strong>12월 18일~12월 25일</strong> 누리집 사전 접수 · 프로그램 예약과 전시 관람 예약을 따로 해야 함(둘 다 관람일 7일 전부터) · 취소분에 한해 현장 접수</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">031-270-8621(학예연구팀)</span></div>
+</div>
+
+<p>'안녕, 크리스마스' 성탄절 특별행사의 프로그램이다. 화분에 흙을 담고 살아 있는 나무를 심은 뒤 장식하는 40분 수업으로, 크리스마스가 지나도 집에서 계속 기를 수 있는 게 가장 큰 차이다. 소원 적기는 예약 없이 12월 25~27일 1층 로비에서 현장 자율 참여로 열린다. 소원을 적은 포스트잇을 트리 포토존에 붙이면 산타가 포춘쿠키를 나눠 준다.</p>
+
+<p>관람은 하루 두 회차로 나뉜다. 1회차 10:00~13:30, 2회차 14:00~17:30이고 재입장은 안 된다. 각 회차 종료 1시간 전에 입장을 마감하니, 트리 만들기 11:30·12:30 회차를 잡으면 1회차 관람 예약을, 14:30·15:30 회차를 잡으면 2회차 관람 예약을 같이 넣어야 시간이 맞는다. 관람권은 20% 현장 발권, 80% 온라인 사전 예약으로 운영된다.</p>
+
+<p>입장료는 성인·청소년·초등·유아 모두 1인 4,000원이다. 동탄에서 가는 경기도민은 신분증과 주민등록등본 같은 가족관계 증빙을 매표소에 내면 50%인 2,000원이 된다. 휴관일은 월요일(월요일이 공휴일이면 개관하고 다음 평일 휴관), 1월 1일, 설·추석 당일이다. 12월 25일은 금요일이라 정상 개관한다. 주차장 진입 대기가 있을 수 있어 여유 있게 도착하는 편이 낫다.</p>
+
+<div class="cl-tip">
+<span class="cl-tip-t">확인 포인트 — 잔여 팀은 로그인해야 보인다</span>
+<p>접수 링크는 지지씨멤버스(members.ggcf.kr/events/3649)이고 로그인 후에 예약 화면이 열려, 12월 22일 오전에는 회차별 남은 팀을 확인하지 못했다. 접수 기간은 12월 18일부터 25일까지다. 회차당 6팀으로 작아 취소분이 현장으로 풀리기도 하니, 원하는 회차가 없으면 031-270-8621로 문의하거나 누리집의 취소분 안내를 보는 편이 맞다. 행사 안내에는 대상 연령을 지켜 달라는 문구가 있고, 6살은 만 3세 이상 기준에 들어간다.</p>
+</div>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>40분이라 6살이 끝까지 앉아 있기 어렵지 않고, 살아 있는 나무라 결과물이 크리스마스 뒤에도 남는다. 다만 회차별 6팀에 프로그램 예약과 전시 관람 예약을 따로 잡아야 해서 손이 두 번 간다. 경기도민 할인을 적용하면 셋이 가도 입장료는 6,000원이라, 12월 25일에 만들 거리를 원하면 여기가 첫 순서다.</p>
+</div>
+
+<h2>3. 경기북부어린이박물관 산타의 작은 작업실 — 26일 현장 접수, 다만 예약시스템 장애</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v">2026년 12월 26일(토) <strong>11:00~16:00</strong> · 숲속 크리스마스 우체국은 12월 26~27일 · 관람 회차는 1회 10:00~12:00, 2회 13:00~15:00, 3회 15:30~17:30</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">경기북부어린이박물관(경기 동두천시 평화로 2910번길 46) 1층 로비</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">어린이와 가족 · 작업실 정원 미확인 · 13세 이하 어린이는 보호자 동반</span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v">만들기 체험 무료 · 입장료 <strong>1인 4,000원</strong>(12개월 미만 무료, 경기도민·경기문화재단 통합회원 50%) · 성탄 카드 장당 1,000원(2종 각 100매)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v"><a href="https://ngcm.ggcf.kr/events/142" rel="noopener" target="_blank">행사 안내</a> · 작업실은 <strong>현장 접수</strong> · 입장권은 100% 온라인 사전 예매(관람일 7일 전~당일, 1인 1회 9매, 현장 매표 없음) · 12월 22일 예약시스템 장애로 예약 불가</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">031-868-9610</span></div>
+</div>
+
+<p>'크리스마스가 자라는 숲' 재개관 기념 행사의 마지막 주말 프로그램이다. 산타의 작은 작업실에서는 액막이 키링 꾸미기, 수지점토 워리스톤 만들기, 전통문양 자개팽이 만들기 세 가지를 1층 로비에서 현장 접수로 무료 진행한다. 12월 19일과 26일 두 번만 하는 행사라 26일이 마지막이다. 정원이 공지에 없어 재료가 언제 떨어지는지는 알 수 없다.</p>
+
+<p>로비의 3m 트리는 1월 31일까지 전시된다. 트리 옆 '숲속 크리스마스 우체국'은 12월 26·27일에도 열린다. 안내데스크에서 성탄 카드를 장당 1,000원에 사서 쓰면 박물관이 우편으로 보내 주는데, 26·27일에 쓴 카드는 28일에 발송된다. 카드는 두 종류이고 각각 100매씩 준비돼 상한이 있다.</p>
+
+<p>부모를 위한 '산타의 비법 교실'도 12월 26일 13:00~14:30, 15:00~16:30 두 회차로 열린다. 영유아 자녀를 둔 부모가 대상이고 회차당 20명, 1인 10,000원이며 지지씨멤버스에서 따로 예약한다. 한 사람이 교실에 들어가는 동안 다른 보호자가 아이를 봐야 하니, 부부가 같이 가려면 일정을 나눠 잡는 편이 낫다.</p>
+
+<div class="cl-tip">
+<span class="cl-tip-t">확인 포인트 — 12월 22일, 관람 예약시스템 장애로 온라인 예매 중단</span>
+<p>12월 22일 오전 박물관 '관람예매' 페이지에는 긴급 알림이 걸려 있었다. '관람 예약시스템 오류로 현재 예약이 불가능합니다. 관람 예약시스템 장애로 인해 12월 22일(화)은 사전예약 없이 현장 무료입장으로 운영합니다.' 기존 12월 22일 예약·결제자는 안내데스크에서 환불 처리받는다고 적혀 있다. 안내는 12월 22일 하루를 명시하고, 26일(토) 예매 재개·운영 여부는 적혀 있지 않다. 작업실은 현장 접수라도 입장권이 100% 온라인 사전 예매제(현장 매표 없음)라서, 031-868-9610으로 26일 입장권을 어떻게 잡을지 먼저 물어보는 게 순서다. 공지는 12월 21일 17시 13분에 올라온 만큼 26일 전에 바뀔 수 있다.</p>
+<p>공지에 정원이 없는 것도 확인 포인트다. 오전 회차 관람권(10:00~12:00)을 잡고 11시에 맞춰 들어가면 재료 소진을 피하기 쉽다.</p>
+</div>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>11시부터 16시까지 아무 때나 들어가니 낮잠 시간을 피할 수 있고, 팽이처럼 집에서 굴리는 결과물이 남는다. 다만 입장권을 온라인으로 먼저 사야 하는데 오늘은 시스템 장애로 예매가 멈춰 있어, 전화 확인 없이 동두천까지 갈 수는 없다. 경기도민 할인을 받으면 어른은 2,000원, 12개월 미만은 무료다.</p>
+</div>
+
+<figure class="cl-figure"><img alt="아빠와 6살 아들이 실내 박물관 작업실에서 화분에 살아 있는 작은 크리스마스트리를 심고 리본을 묶는 수채화 일러스트" src="https://cdn.jsdelivr.net/gh/tokyonyang/Adsense@ab1c9f2525e5cf03917b3c31a73a247d0e90dbc0/blog-assets/childlog/childlog-20-mid.jpg" /><figcaption>화분에 흙을 담고 살아 있는 나무를 심는 자리는 아이 손이 먼저 갑니다. (일러스트)</figcaption></figure>
+
+<h2>4. 국립중앙박물관 어린이박물관 — 무료지만 80분 회차 예약</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v">하루 5회, 09:30~10:50, 11:00~12:20, 13:00~14:20, 14:30~15:50, 16:00~17:20, 회차마다 80분 · 이용시간 09:30~17:20</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">국립중앙박물관 어린이박물관(서울 용산구 서빙고로 137)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">주로 5~9세 어린이와 보호자 · 회차 정원 320명 · 36개월 미만도 예약해야 입장</span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v"><strong>무료</strong></span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v"><a href="https://www.museum.go.kr/MUSEUM/contents/M0104010000.do" rel="noopener" target="_blank">어린이박물관 관람 예약</a> · 관람일 <strong>14일 전 0시</strong>부터 온라인 예약 · 1회 최대 5매, 1인당 1일 1회 · 회차 시작 50분 후 예약 마감 · 현장 발권 없음 · 회차 시작 후 20분 내 미입장 시 자동 취소</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">02-2077-9647</span></div>
+</div>
+
+<p>만들기 수업이 아니라 어린이박물관 전시실을 만지고 노는 상설 체험이다. 회차마다 80분이고 하루 5회다. 결과물은 없지만 옛 물건과 전시물을 몸으로 만지는 시간이 길어, 6살이 한 바퀴 돌고도 시간이 남는다. 36개월 이하 영유아는 '데굴데굴놀이터'를 따로 쓴다.</p>
+
+<p>12월 15일 관람분부터 미입장 자동 취소가 회차 시작 후 30분에서 20분으로 줄었다. 늦으면 자리가 사라지는 데다, 예약 후 취소 없이 20분까지 입장하지 않으면 60일간 어린이박물관 관람이 제한되고 그 기간의 예약도 모두 취소된다. 당일에 다시 예약해 입장하면 제한은 붙지 않는다. 자동 취소된 표는 같은 회차의 온라인 예약 인원으로 다시 풀린다.</p>
+
+<p>예약은 관람일 14일 전 0시에 열리고 회차 시작 50분 후에 마감된다. 12월 25~27일 관람분은 각각 12월 11·12·13일 0시에 열렸다. 어린이를 동반하지 않은 성인이나 보호자 없이 오는 어린이는 입장이 제한되고, 유아와 무료 대상자도 방문 인원수만큼 모두 예약해야 한다. 현장 발권은 안 된다. 휴관일은 1월 1일, 설·추석 당일이다.</p>
+
+<div class="cl-tip">
+<span class="cl-tip-t">확인 포인트 — 남은 자리는 로그인해야 보인다</span>
+<p>누리집 예약 화면에서는 '예약 가능 인원' 표가 로그인 후에 열려, 12월 22일 오전에는 크리스마스 주간 잔여 인원을 직접 보지 못했다. 자동 취소된 표가 회차 시작 직후 다시 풀리니, 원하는 회차가 마감이면 회차 시작 20분 뒤에 다시 들어가 보는 방법이 있다. 예약 취소는 회차 시작 전까지 가능하다.</p>
+</div>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>80분이면 6살이 한 바퀴 돌고도 시간이 남고, 무료라 부담이 없다. 대신 회차마다 320명이 들어가는 규모라 한적하게 보려면 첫 회차(09:30)나 마지막 회차가 낫다. 20분 늦으면 예약이 취소되고 60일 제한까지 붙으니, 집에서 출발 시각을 정해 두고 움직여야 한다.</p>
+</div>
+
+<h2>5. 서울상상나라 — 예약 못 해도 현장 구매가 안내된 곳</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v">연중 <strong>10:00~18:00</strong>(입장 마감 17:00) · 휴관일 매주 월요일, 1월 1일, 설·추석 연휴, 보수 기간</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">서울상상나라(서울 광진구 능동로 216, 어린이대공원 내)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">36개월 이상 어린이와 성인 · 10세 이하 보호자 동반 · 어린이를 동반하지 않은 성인·청소년 관람 제한 · 36개월 미만은 영유아 2명당 보호자 1인 동반</span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v"><strong>1인 4,000원</strong>(어린이·성인 동일) · 36개월 미만 무료 · 서울시 다둥이행복카드(서울시 거주) 소지자 무료</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v"><a href="https://seoulchildrensmuseum.org/reservation/viewAdmission.do" rel="noopener" target="_blank">입장안내·예약</a> · 관람일 <strong>2주 전 0시~입장 30분 전</strong> 누리집 온라인 예약(로그인) · 1회 7명씩 2회, 최대 14명 · 현장 구매 가능(사전 예약자 우선, 정원 차면 마감) · 전화 예약 없음</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">02-6450-9500</span></div>
+</div>
+
+<p>11월 7일 새로 연 1층 상설전시 '매일의 다정함'이 이번 겨울의 중심이다. 8년 만에 1층 상설전시실을 통째로 바꾼 전시로, 친절·양보·인사 같은 다정한 말과 행동을 몸으로 겪어 보는 9종 체험이다. 같은 층의 '통-하다', 지하 1층 기획전 '그림책 작업실: 사소하고 특별한'과 돔 스크린 '상상 우주여행', 2층 '뿜뿜! 펀 에너지'와 서울형 키즈카페(36개월 미만), 3층 '쏴아 물놀이'와 문화놀이 '우리, 캠핑 가요!'가 층마다 나뉜다.</p>
+
+<p>물놀이 공간이 있어 여벌 옷이 필요하다는 안내가 반복된다. 서울상상나라는 방수 가운을 제공하지 않으니 여벌 옷이나 개인 방수 가운을 챙겨야 한다. 개인 관람은 체류 시간 제한이 없고 당일 17시 전에는 재입장도 된다. 오전 10시부터 오후 6시까지 열고 입장은 17시에 마감한다.</p>
+
+<p>12월 25일은 금요일이다. 공식 휴관일은 매주 월요일, 1월 1일, 설·추석 연휴, 보수 기간이라 성탄절은 정상 개관한다. 다만 당일 단축·변경 공지는 12월 22일 오전까지 확인되지 않았으니, 전날 누리집 새소식을 한 번 보는 게 좋다. 예약은 관람일 2주 전 0시에 열려 입장 30분 전까지 넣을 수 있고, 현장에서도 입장권을 살 수 있다. 현장 구매는 사전 예약자 뒤로 밀리고 당일 정원이 차면 팔지 않으니, 크리스마스처럼 사람이 몰리는 날은 미리 잡는 편이 안전하다.</p>
+
+<div class="cl-tip">
+<span class="cl-tip-t">확인 포인트 — 현장 구매와 예약의 차이</span>
+<p>개인 입장객은 전화 예약을 받지 않는다. 홈페이지 회원으로 로그인해 예약해야 하고, 한 번에 7명씩 두 번까지 최대 14명이다. 36개월 미만도 인원에 넣어 예약한 뒤 매표소에서 증빙을 내면 무료입장권으로 바꿔 준다. 무료 대상자도 예약은 해야 한다. 어린이를 동반하지 않은 성인·청소년은 입장이 제한된다.</p>
+</div>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>10시부터 18시까지라 원하는 시간에 들어가 오래 놀 수 있고, 어른도 4,000원이라 가족 셋이면 12,000원이다. 12월 25일도 정상 개관이라 크리스마스 당일 코스로 잡기 좋다. 물놀이에서 옷이 젖을 수 있어 여벌 옷이 결과물보다 먼저다.</p>
+</div>
+
+<h2>우리 집 기준으로 고르면</h2>
+
+<p>동탄에서 6살과 크리스마스 주간에 하루만 낼 수 있는 집이라면 순서는 이렇다.</p>
+
+<ol>
+<li><strong>경기도어린이박물관 트리 만들기 12/25</strong> — 40분, 만 3세 이상, 회차별 6팀, 행사 무료에 경기도민 입장료 50%. 살아 있는 트리가 남고 크리스마스 당일이라 일정이 맞는다. 잔여 팀 확인이 먼저다.</li>
+<li><strong>인천어린이과학관 평일반 1/26~29</strong> — 오늘 10시 5분 기준 남은 건 평일 게임제작(만 6세)·코딩탐험(만 5~6세) 12:10 두 강좌다. 주말을 원하면 대기 접수밖에 없다.</li>
+<li><strong>서울상상나라 12/25</strong> — 4,000원, 예약과 현장 구매 둘 다 되고 10~18시 자유 관람. 결과물보다 하루 종일 노는 쪽이면 여기다.</li>
+<li><strong>국립중앙박물관 어린이박물관</strong> — 무료·80분. 크리스마스 주간 잔여 자리를 예약 화면에서 확인해야 한다.</li>
+<li><strong>경기북부어린이박물관 작업실 12/26</strong> — 현장 접수로 일정이 유연하지만 예약시스템 장애가 풀려야 입장권을 잡을 수 있어, 전화 확인 후 마지막 순서에 둔다.</li>
+</ol>
+
+<p>이번에 뺀 부천활박물관 크리스마스 공방은 12월 22일 10시 5분 기준 구글폼이 '(예약마감)'으로 바뀌어 사전 예약이 전 회차 닫혔다. 반면 <a href="https://childlog.blogspot.com/2026/12/6-567-12-20.html">17편 연령별 체험</a>과 <a href="https://childlog.blogspot.com/2026/12/6-6-12-21.html">18편 요리 체험 3곳</a>에서 다룬 행사는 이 글에서 되풀이하지 않았다. 지역별 일정은 <a href="https://childlog.blogspot.com/2026/12/6-12-1926-6.html">16편 제주 모음</a>, <a href="https://childlog.blogspot.com/2026/12/6-12-1927-6_01310252770.html">15편 강원 모음</a>에 따로 정리했다.</p>
+
+<h2>신청 전에 체크할 것</h2>
+
+<ul class="cl-checklist">
+<li>인천어린이과학관: 10시 5분 기준 평일 게임제작교실 만 6세 12:10, 코딩탐험교실 만 5~6세 12:10 두 강좌만 정시접수중.</li>
+<li>인천 출생연도: 만 5세 2022년생, 만 6세 2021년생. 해당 연령이 아니면 신청 불가.</li>
+<li>인천 1월 네 번 일정(토 1/9~30, 일 1/10~31, 평일 1/26~29)이 가능한지 확인. 전시관 관람은 별도 예약.</li>
+<li>경기도어린이박물관: 12/25 11:30·12:30은 1회차(10:00~13:30), 14:30·15:30은 2회차(14:00~17:30) 관람 예약을 같이 잡기.</li>
+<li>경기도어린이박물관 입장료: 1인 4,000원, 경기도민 50% — 신분증과 가족관계 증빙 지참.</li>
+<li>경기북부어린이박물관: 031-868-9610으로 26일 입장권 예매 가능 여부부터 확인. 현장 매표 없음.</li>
+<li>국립중앙박물관: 회차 시작 후 20분 내 입장, 어린이 포함 인원수만큼 예약, 36개월 미만도 예약.</li>
+<li>서울상상나라: 월요일 휴관·12/25 정상 개관, 물놀이 여벌 옷·방수 가운, 현장 구매는 정원 차면 마감.</li>
+<li>경기도어린이박물관·경기북부어린이박물관: 행사가 무료여도 입장료 4,000원이 별도. 12개월 미만 무료.</li>
+<li>오늘 뺀 곳: 부천활박물관 크리스마스 공방 — 구글폼 예약마감(전 회차).</li>
+</ul>
+
+<h2>자주 묻는 질문</h2>
+
+<div class="cl-faq">
+<p class="cl-faq-q"><span class="q">Q.</span>부천활박물관 크리스마스 공방은 왜 없나요?</p>
+<p class="cl-faq-a">12월 22일 10시 5분 기준 공식 안내에 걸린 구글폼 제목이 '(예약마감) 박물관 속 크리스마스 공방'으로 바뀌고, '현재 모든 체험일의 예약이 마감되었습니다'라고 적혀 있었습니다. 공식 소개 페이지는 '접수중'이고 현장 접수(잔여석만 가능)도 안내돼 있지만, 12월 24·25일 회차를 포함해 모든 체험일의 사전 예약이 닫힌 상태라 목록에서 뺐습니다. 체험은 12월 24·25일 14:00~15:00, 6세 이상~성인, 회차당 10명, 커뮤니티실, 무료, 문의 032-320-6432였습니다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>인천어린이과학관, 지금 신청 가능한 강좌는 무엇인가요?</p>
+<p class="cl-faq-a">10시 5분 기준 '정시접수중'인 유아 강좌는 평일(1월 26~29일) 게임제작교실 만 6세 12:10과 코딩탐험교실 만 5~6세 12:10 두 개입니다. 호기심탐험교실 만 5세·만 6세(토요일)와 주말 게임제작교실 만 6세는 접수마감 또는 대기접수로 바뀌었습니다. 대기 접수는 자리가 나면 연락을 받는 방식입니다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>인천 겨울방학 강좌에서 6살은 어떤 걸 들을 수 있나요?</p>
+<p class="cl-faq-a">시간표 기준으로 호기심탐험교실(토요일 만 5세·만 6세), 주말 게임제작교실(만 6세), 평일 게임제작교실(만 6세), 코딩탐험교실(평일 만 5~6세)입니다. 현미경탐구·인공지능·로봇코딩은 초등 학년 대상이라 6살은 신청할 수 없습니다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>무료 행사라는데 왜 입장료를 내나요?</p>
+<p class="cl-faq-a">경기도어린이박물관과 경기북부어린이박물관은 행사가 무료이고 박물관 입장료 1인 4,000원이 따로입니다. 두 곳 모두 경기도민은 신분증과 가족관계 증빙을 내면 50%(2,000원)이고 12개월 미만은 무료입니다. 국립중앙박물관 어린이박물관은 입장도 체험도 무료이고, 서울상상나라는 36개월 이상 어린이·성인 모두 4,000원입니다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>예약 없이 그냥 가도 되는 곳은 어디인가요?</p>
+<p class="cl-faq-a">경기북부 작업실은 현장 접수지만 입장권은 온라인 사전 예매가 먼저이고, 12월 22일 현재 예약시스템 장애로 예매가 멈춰 있습니다. 서울상상나라는 현장 구매가 안내돼 있으나 사전 예약자 우선이고 정원이 차면 마감됩니다. 경기도어린이박물관은 취소분에 한해 현장 접수가 됩니다. 국립중앙박물관은 현장 발권이 없고, 인천은 온라인 선착순입니다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>경기북부어린이박물관은 12월 26일 예약할 수 있나요?</p>
+<p class="cl-faq-a">12월 22일 오전 누리집 '관람예매'에 '관람 예약시스템 오류로 현재 예약이 불가능합니다. 12월 22일(화)은 사전예약 없이 현장 무료입장으로 운영합니다'라는 긴급 알림이 걸려 있었습니다. 26일 예매·운영 여부는 안내에 없어 031-868-9610으로 확인해야 합니다. 공지는 12월 21일 17시 13분에 올라왔습니다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>12월 25일 크리스마스에 문 여는 곳은 어디인가요?</p>
+<p class="cl-faq-a">경기도어린이박물관(트리 만들기 4회, 정상 개관), 서울상상나라(금요일, 공식 휴관일 아님), 국립중앙박물관 어린이박물관(1월 1일·설·추석 휴관, 12월 25일 개관)입니다. 인천어린이과학관 강좌는 1월 9일부터, 경기북부 작업실은 12월 26일입니다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>예약 화면에서 남은 자리·팀을 볼 수 있나요?</p>
+<p class="cl-faq-a">경기도어린이박물관(지지씨멤버스), 국립중앙박물관, 서울상상나라는 로그인 후에 예약 화면이 열려 12월 22일 오전에는 잔여 인원을 직접 확인하지 못했습니다. 인천어린이과학관과 경기북부어린이박물관 목록은 로그인 없이 상태를 볼 수 있었고, 인천은 '정시접수중·대기접수·접수마감'으로 표시됐습니다.</p>
+</div>
+
+<h2>이 글은 어떻게 만들었나</h2>
+
+<p>2026년 12월 22일 오전 9시 50분에 글이 올라간 뒤, 같은 날 10시~10시 10분 사이에 기관 누리집·예약 페이지·첨부 PDF를 직접 열어 다시 확인했다. 인천어린이과학관은 공지에 붙은 시간표·커리큘럼 PDF와 통합예약 목록(회차별 정원·접수 상태)을 대조했고, 경기도어린이박물관은 행사 안내와 관람시간·관람료 안내를 함께 봤다. 경기북부어린이박물관은 행사 안내, 관람예약 페이지의 긴급 알림, 운영시간·입장료 안내를 확인하고 지역 보도로 행사 내용을 겹쳐 봤다. 국립중앙박물관과 서울상상나라는 각각 어린이박물관 이용안내·예약 안내, 서울상상나라 입장안내·개별 예약 안내를 봤다.</p>
+
+<p>접수 상태는 12월 22일 오전 10시~10시 10분에 열어 확인했다. 인천은 열리자마자 주말 유아반이 마감·대기로 바뀌었고, 부천활박물관은 구글폼 제목과 본문이 '(예약마감)'으로 바뀌어 목록에서 뺐다. 경기북부는 예약시스템 장애 긴급 알림이 걸려 있었다. 이렇게 한 곳을 빼고, 12월 22일 기준 신청하거나 갈 수 있는 5곳만 추렸다.</p>
+
+<p>자료가 갈린 항목은 본문에 그대로 적었다. 인천 안내문의 '7개 과정 21개 강좌'는 과정 이름으로는 6개(게임제작이 주말·평일로 나뉨)이고, 6살이 들을 수 있는 유아 강좌는 4개다. 경기도어린이박물관·경기북부어린이박물관의 입장료 할인은 각 누리집의 관람료 안내를 따랐다. 한줄평과 순위는 6살을 키우는 집 기준으로 시간·정원·체력·결과물·이동과 비용을 재어 본 판단이다.</p>
+
+<p>동탄에서 6살과 겨울 실내 체험을 찾다 보면, 같은 4,000원이라도 경기도민 할인이 붙는지와 예약을 두 번 잡아야 하는지가 실제 부담을 가른다. 이 글의 순서도 그 기준으로 매겼다.</p>
+
+<h2>출처</h2>
+
+<p class="cl-src">인천어린이과학관 겨울방학 교육프로그램 — <a href="https://www.insiseol.or.kr/bbs/bbsMsgDetail.do?bcd=notice&amp;msg_seq=37172" rel="noopener" target="_blank">인천시설공단 공지 '[교육] 2027년 겨울방학 교육프로그램 안내'(시간표·커리큘럼·환불 안내 PDF, 만 5세 2022년생·만 6세 2021년생)</a> · <a href="https://www.insiseol.or.kr/publicity/bbs/bbsMsgDetail.do?bcd=pub_report&amp;msg_seq=990" rel="noopener" target="_blank">보도자료(12/21, 7개 과정 21개 강좌, 12/22 10시 선착순)</a> · <a href="https://reserve.insiseol.or.kr/program/programInfoList.do?prgmdiv=child" rel="noopener" target="_blank">통합예약 수강신청 목록(12/22 10:05 정시접수중·대기접수·접수마감)</a> · <a href="https://www.dailyincheon.com/news/47379" rel="noopener" target="_blank">데일리인천 보도(12/21)</a></p>
+<p class="cl-src">경기도어린이박물관 '안녕, 크리스마스' — <a href="https://gcm.ggcf.kr/events/147" rel="noopener" target="_blank">행사 안내(12/25 트리 만들기 4회·40분, 회차별 6팀, 소원 적기 12/25~27, 12/18 접수, 031-270-8621)</a> · <a href="https://gcm.ggcf.kr/boards/visit/articles/610" rel="noopener" target="_blank">관람시간 및 관람료(1인 4,000원, 12개월 미만 무료, 경기도민 50%, 관람 회차)</a> · <a href="https://gcm.ggcf.kr/pages/ticketing" rel="noopener" target="_blank">관람예매 안내(7일 전 예약, 20% 현장 발권)</a> · <a href="https://members.ggcf.kr/events/3649" rel="noopener" target="_blank">지지씨멤버스 접수 페이지(로그인 필요)</a> · <a href="https://www.yna.co.kr/view/AKR20261221141800061" rel="noopener" target="_blank">연합뉴스 보도(12/21)</a></p>
+<p class="cl-src">경기북부어린이박물관 '크리스마스가 자라는 숲' — <a href="https://ngcm.ggcf.kr/events/142" rel="noopener" target="_blank">행사 안내(12/19~27)</a> · <a href="https://ngcm.ggcf.kr/pages/ticketing" rel="noopener" target="_blank">관람예매 긴급 알림(예약시스템 오류, 12/22 현장 무료입장)</a> · <a href="https://ngcm.ggcf.kr/boards/informations/articles/4" rel="noopener" target="_blank">운영 시간 및 입장료(1인 4,000원, 100% 사전 예매, 관람 회차)</a> · <a href="https://lifetalknews.co.kr/news/local/20261221-002/" rel="noopener" target="_blank">라이프톡 보도(12/20, 작업실 3종·우체국·산타의 비법 교실)</a> · <a href="http://www.morningtoday.co.kr/137421" rel="noopener" target="_blank">모닝투데이 보도(12/17)</a></p>
+<p class="cl-src">국립중앙박물관 어린이박물관 — <a href="https://www.museum.go.kr/MUSEUM/contents/M0104010000.do" rel="noopener" target="_blank">어린이박물관 관람 예약(14일 전 0시, 1회 최대 5매, 50분 후 마감, 20분 내 미입장 자동 취소, 60일 제한)</a> · <a href="https://www.museum.go.kr/CHILD/contents/C0102000000.do" rel="noopener" target="_blank">이용안내(하루 5회·80분·회차 320명, 무료, 5~9세 주 대상)</a></p>
+<p class="cl-src">서울상상나라 — <a href="https://seoulchildrensmuseum.org/reservation/viewAdmission.do" rel="noopener" target="_blank">입장안내(10:00~18:00, 입장 마감 17:00, 1인 4,000원, 무료 대상)</a> · <a href="https://seoulchildrensmuseum.org/reservation/individualregistration.do" rel="noopener" target="_blank">개인예약(2주 전 0시~입장 30분 전, 1회 7명·최대 14명, 현장 구매 안내)</a> · <a href="https://www.seoulchildrensmuseum.org/reservation/faq.do" rel="noopener" target="_blank">자주하는 질문(현장 구매·재입장)</a> · <a href="https://seoulchildrensmuseum.org/display/displayExhibition29.do" rel="noopener" target="_blank">상설전시 '매일의 다정함'</a> · <a href="https://mediahub.seoul.go.kr/archives/2019960" rel="noopener" target="_blank">내 손안에 서울(11/6, 11/7 개막·9종 체험)</a></p>
+<p class="cl-src">목록에서 뺀 곳 확인 — <a href="https://www.bcmuseum.or.kr/ko/education/1788/view" rel="noopener" target="_blank">부천시박물관 교육·체험 '박물관 속 크리스마스 공방'(접수중 표기, 12/24·25 14:00~15:00, 6세 이상, 회차당 10명, 무료)</a> · <a href="https://forms.gle/KhFuPWHQC85sFNef9" rel="noopener" target="_blank">신청 구글폼('(예약마감) 박물관 속 크리스마스 공방', 모든 체험일 예약 마감 안내)</a> · <a href="https://www.bcmuseum.or.kr/ko/pages/tour_guidance" rel="noopener" target="_blank">부천시박물관 관람 안내(09:30~18:00, 관람료 무료)</a> · <a href="https://ggzine.com/17764" rel="noopener" target="_blank">경기진 소개(12/1)</a></p>
+<p class="cl-src">그 밖의 확인 — <a href="https://scienceine.com/news/nb18fa8eb97" rel="noopener" target="_blank">과학이네 인천어린이과학관 정리(4회 60,000원, 12/22~1/1 접수)</a> · <a href="https://gemoim.com/kids-places/festival/e-35ef24e6ff183608" rel="noopener" target="_blank">게모임 경기도어린이박물관 행사 정리</a> · <a href="https://www.servicenews.co.kr/bbs/board.php?bo_table=culture&amp;wr_id=85" rel="noopener" target="_blank">서비스뉴스 국립중앙박물관 어린이박물관 20분 규정(12/18)</a></p>
+
+<div class="cl-note">
+<p><strong>면책:</strong> 이 글의 정보는 2026년 12월 22일 오전 10시 공개 검색 및 기관 공식 안내 기준이며, 주최 측 사정에 따라 일정·대상·비용이 변경될 수 있습니다. 신청·방문 전 반드시 공식 페이지나 전화로 최종 확인하세요.</p>
+<p>▶ 이어서 보기: <a href="https://childlog.blogspot.com/2026/12/2026-12-8-6.html">2026년 12월 전국 영유아 체험 8선</a> · <a href="https://childlog.blogspot.com/2026/12/12-7.html">12월 중순부터 연말까지 아직 신청 가능한 전국 영유아 크리스마스 체험 7선</a> · <a href="https://childlog.blogspot.com/2026/12/12-6-6.html">서울형 키즈카페 지점별 12월 프로그램 비교</a> · <a href="https://childlog.blogspot.com/2026/12/6-6-12.html">무료로만 가는 크리스마스·연말 영유아 체험 6선</a> · <a href="https://childlog.blogspot.com/2026/12/6-6.html">6살이 좋아하는 만들기 체험만 모았다</a> · <a href="https://childlog.blogspot.com/2026/12/12-6.html">경기도 육아종합지원센터 12월 프로그램</a> · <a href="https://childlog.blogspot.com/2026/12/6-12-6.html">전국 도서관 크리스마스 프로그램 모음</a> · <a href="https://childlog.blogspot.com/2026/12/12-6-6-12-2427.html">12월 마지막 주 연말 영유아 체험 6곳</a> · <a href="https://childlog.blogspot.com/2026/12/6-6-12-1323.html">예약 없이 당일 현장으로 가는 체험 6곳</a> · <a href="https://childlog.blogspot.com/2026/12/2027-1-6-6.html">2027년 1월 겨울방학 영유아 체험 미리보기</a> · <a href="https://childlog.blogspot.com/2026/12/6-12-1927-6.html">부산·경남 영유아 체험 모음</a> · <a href="https://childlog.blogspot.com/2026/12/6-12-1927-6_0108850212.html">충청·대전 영유아 체험 모음</a> · <a href="https://childlog.blogspot.com/2026/12/6-12-1827-6.html">호남·광주·전북 영유아 체험 모음</a> · <a href="https://childlog.blogspot.com/2026/12/6-12-1927-6_01183134102.html">대구·경북 영유아 체험 모음</a> · <a href="https://childlog.blogspot.com/2026/12/6-12-1927-6_01310252770.html">강원 영유아 체험 모음</a> · <a href="https://childlog.blogspot.com/2026/12/6-12-1926-6.html">제주 겨울 영유아 체험 모음</a> · <a href="https://childlog.blogspot.com/2026/12/6-567-12-20.html">연령별로 나눠 본 영유아 체험 6곳</a> · <a href="https://childlog.blogspot.com/2026/12/6-6-12-21.html">엄마아빠와 함께 만드는 요리 체험 3곳</a> (이 글은 19편입니다)</p>
+</div>
