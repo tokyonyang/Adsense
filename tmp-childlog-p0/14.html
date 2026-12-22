@@ -1,0 +1,522 @@
+<style>
+body, .post-body, .post-body p, .post-body li, .post-body td, .post-body th,
+.post-body h2, .post-body h3, .post-body div, .post-body span,
+.sidebar-container, .widget, .blog-name {
+font-family: 'Pretendard', 'Pretendard Variable', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+.post-body, .post-body p, .post-body li, .post-body td, .post-body th,
+.post-body h2, .post-body h3, .post-body div {
+word-break: keep-all;
+overflow-wrap: break-word;
+}
+body.item-view .page_body .centered { max-width: 1060px; }
+body.item-view .blog-posts .post-outer-container {
+box-sizing: border-box;
+max-width: 966px;
+margin-left: auto;
+margin-right: auto;
+padding: 38px 48px 44px;
+}
+.post-body { font-size: 16.5px; line-height: 1.85; color: #25303c; }
+.post-body p { margin: 0 0 1.3em; }
+.post-body h2 {
+display: block;
+font-size: 1.3em;
+font-weight: 800;
+line-height: 1.45;
+color: #0f172a;
+letter-spacing: -0.01em;
+margin: 2.5em 0 0.85em;
+padding: 2px 0 2px 14px;
+border-left: 5px solid #2563eb;
+}
+.post-body h2:first-child { margin-top: 0; }
+.post-body h3 {
+font-size: 1.07em;
+font-weight: 700;
+color: #1e293b;
+margin: 1.9em 0 0.6em;
+padding-bottom: 6px;
+border-bottom: 1px solid #e8eef5;
+}
+.post-body strong { color: #111827; font-weight: 700; }
+.post-body a { color: #1d4ed8; text-decoration: none; border-bottom: 1px solid #cddcfa; }.post-body a:hover { border-bottom-color: #1d4ed8; }
+.cl-lead {
+background: #f8fafc;
+border: 1px solid #e6edf5;
+border-radius: 14px;
+padding: 18px 22px;
+margin: 0 0 1.7em;
+}
+.cl-lead p { margin: 0 0 0.75em; }
+.cl-lead p:last-child { margin: 0; }
+.cl-summary {
+background: #fffbeb;
+border: 1px solid #fde68a;
+border-left: 4px solid #d97706;
+border-radius: 12px;
+padding: 16px 20px 14px;
+margin: 0 0 2.2em;
+}
+.cl-summary .cl-summary-t {
+display: block;
+font-weight: 800;
+color: #b45309;
+font-size: 0.92em;
+letter-spacing: 0.02em;
+margin-bottom: 8px;
+}
+.cl-summary ul { margin: 0; padding-left: 1.15em; }
+.cl-summary li { margin: 3px 0; }
+.cl-info {
+background: #f8fafc;
+border: 1px solid #e2e8f0;
+border-radius: 14px;
+padding: 4px 18px;
+margin: 14px 0 24px;
+}
+.cl-info-row {
+display: flex;
+align-items: flex-start;
+gap: 12px;
+padding: 9px 0;
+border-top: 1px dashed #e2e8f0;
+line-height: 1.7;
+}
+.cl-info-row:first-child { border-top: 0; }
+.cl-info-k {
+flex: 0 0 72px;
+color: #64748b;
+font-weight: 700;
+font-size: 0.9em;
+padding-top: 1px;
+}
+.cl-info-v { flex: 1 1 auto; min-width: 0; }
+.cl-tip {
+background: #fff7ed;
+border: 1px solid #fed7aa;
+border-left: 4px solid #d97706;
+border-radius: 12px;
+padding: 14px 18px;
+margin: 18px 0 24px;
+}
+.cl-tip .cl-tip-t {
+display: block;
+font-weight: 800;
+color: #b45309;
+font-size: 0.92em;
+margin-bottom: 6px;
+}
+.cl-tip p { margin: 0 0 0.5em; }.cl-tip p:last-child { margin: 0; }
+.cl-review {
+background: #f2f7ff;
+border: 1px solid #d8e6ff;
+border-left: 4px solid #2563eb;
+border-radius: 12px;
+padding: 14px 18px;
+margin: 18px 0 34px;
+}
+.cl-review .cl-review-t {
+display: block;
+font-weight: 800;
+color: #1d4ed8;
+font-size: 0.92em;
+margin-bottom: 4px;
+}
+.cl-review p { margin: 0; }
+.cl-table-wrap {
+overflow-x: auto;
+-webkit-overflow-scrolling: touch;
+margin: 6px 0 28px;
+border: 1px solid #e2e8f0;
+border-radius: 14px;
+background: #ffffff;
+}
+.post-body .cl-table-wrap table {
+width: 100%;
+min-width: 780px;
+border-collapse: collapse;
+margin: 0;
+font-size: 14.5px;
+line-height: 1.62;
+}
+.post-body table th {
+background: #f8fafc;
+color: #334155;
+font-weight: 700;
+text-align: left;
+padding: 11px 12px;
+border-bottom: 2px solid #e2e8f0;
+border-right: 1px solid #eef2f7;
+vertical-align: middle;
+white-space: nowrap;
+}
+.post-body table td {
+padding: 11px 12px;
+border-top: 1px solid #eef2f7;
+border-right: 1px solid #eef2f7;
+vertical-align: top;
+}
+.post-body table th:last-child,
+.post-body table td:last-child { border-right: 0; }
+.post-body table tbody tr:nth-child(even) { background: #fcfdff; }
+.cl-checklist { list-style: none; margin: 0 0 28px; padding: 0; }
+.cl-checklist li {
+position: relative;
+margin: 0;
+padding: 11px 0 11px 30px;
+border-bottom: 1px dashed #e8edf3;
+list-style: none;
+}
+.cl-checklist li:last-child { border-bottom: 0; }.cl-checklist li:before {
+content: "\2714";
+position: absolute;
+left: 2px;
+top: 12px;
+color: #2563eb;
+font-weight: 800;
+font-size: 0.92em;
+}
+.cl-faq { margin: 0 0 26px; }
+.cl-faq-q { font-weight: 800; color: #1e293b; margin: 20px 0 6px; }
+.cl-faq-q:first-child { margin-top: 0; }
+.cl-faq-q .q { color: #2563eb; margin-right: 6px; }
+.cl-faq-a { color: #475569; margin: 0; padding-left: 1.2em; }
+.cl-source-title { font-size: 1.02em; }
+.cl-src {
+font-size: 0.92em;
+color: #475569;
+line-height: 1.75;
+margin: 0 0 7px;
+padding-left: 1.1em;
+text-indent: -1.1em;
+}
+.cl-src a { word-break: break-all; }
+.cl-note {
+background: #f8fafc;
+border-radius: 12px;
+padding: 14px 18px;
+font-size: 0.9em;
+color: #64748b;
+line-height: 1.72;
+margin: 20px 0 0;
+}
+.cl-figure { margin: 0 0 30px; }
+.cl-figure img {
+display: block;
+width: 100%;
+height: auto;
+border-radius: 16px;
+box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+}
+.cl-figure figcaption {
+font-size: 0.86em;
+color: #94a3b8;
+line-height: 1.6;
+margin-top: 9px;
+text-align: center;
+}
+@media screen and (max-width: 800px) {
+body.item-view .page_body .centered { max-width: none; }
+body.item-view .blog-posts .post-outer-container { padding: 22px 18px 30px; max-width: none; }
+.post-body { font-size: 16px; line-height: 1.8; }
+.post-body h2 { font-size: 1.18em; margin: 2.2em 0 0.7em; padding-left: 11px; border-left-width: 4px; }.cl-info-row { display: block; padding: 10px 0; }
+.cl-info-k { display: block; flex: none; margin-bottom: 2px; }
+.cl-table-wrap { margin-left: -4px; margin-right: -4px; }
+.post-body .cl-table-wrap table { min-width: 660px; font-size: 13.5px; }
+.cl-figure img { border-radius: 12px; }
+}
+.cl-checklist li:before { content: '&#10003;'; }
+</style>
+<style>.cl-table-wrap th,.cl-table-wrap td{word-break:keep-all;}.cl-checklist li:before{content:"" !important;width:10px;height:5px;border-left:2.5px solid #2563eb;border-bottom:2.5px solid #2563eb;transform:rotate(-45deg);font-size:0;top:15px;left:2px;margin-top:1px;}.sidebar-container .widget.Profile,.sidebar_top .widget.Profile{display:none !important;}</style>
+<figure class="cl-figure"><img alt="눈 내리는 겨울 저녁 공원 광장에서 분홍빛으로 빛나는 큰 크리스마스트리와 목재 마켓 부스, 작은 야외 무대의 가족 뮤지컬 공연, 산타 옷을 입은 사람들이 지나가는 길을 그린 수채화 일러스트. 앞쪽에는 엄마와 6살쯤 된 아이가 손을 잡고 서서 트리를 가리키고 있다" src="https://cdn.jsdelivr.net/gh/tokyonyang/Adsense@main/blog-assets/childlog/childlog-14-hero.jpg" /><figcaption>대구·경북에서 12월 19~27일에 열리는 체험 6곳을 6살 기준으로 정리했습니다. 12월 17일 오전 기준입니다. (이미지는 이해를 돕기 위한 일러스트입니다)</figcaption></figure>
+
+<div class="cl-lead">
+<p>대구·경북에서 12월 19일 이후에 열리는 것만 모았다. 기준은 셋이다. 첫째, 6살이 보호자와 같이 참여할 수 있을 것. 둘째, 신청이 이미 끝났으면 예약 없이 현장으로 갈 수 있는 곳일 것. 셋째, 날짜와 시간이 공지에 분명할 것. 2026년 12월 17일 공식 안내 기준으로 확인했다. 대구 세 곳, 경북 세 곳인데 성격이 갈린다. 대구는 축제와 도서관 수업, 경북은 산타마을과 과학관·도서관이다.</p>
+<p>이번 글에서 뺀 것도 있다. 포항 꿈트리스마스(12월 19일)는 초등 1~6학년 대상이고 신청이 12월 11일 18시에 끝나서 뺐다. 구미코 윈터스토리(12월 12~13일)는 날짜가 지났다. 12월 초에 끝난 행사와 초등 학년만 받는 프로그램은 목록에서 빼고, 그 이유는 아래 FAQ에 적었다.</p>
+<p>이번 편에서 공식 안내로 새로 확인된 것이 몇 가지 있다. 수성빛예술제 드론아트쇼 시작 시각(24일 19시 30분, 25일 19시), 분천산타마을 산타 사진 촬영료(1회 10,000원)와 촬영 운영 시간, 구미과학관 케이크 만들기 접수 기간(12월 23일 09시~24일 23시), 인동도서관 페이퍼 트리 시작 시각(오전 10시)이다. 반대로 공식 안내만으로는 확정하지 못한 항목은 본문에서 <strong>미확인</strong>이나 <strong>확인 포인트</strong>로 남겼다.</p>
+<p>공식 예약·안내 페이지를 직접 대조해 공식 공지와 보도자료, 주최 기관 누리집을 겹쳐 봤고 여러 곳에서 반복되는 날짜·대상·신청 방법만 확정 정보로 적었다. 나이와 시간, 정원, 결과물, 이동과 돈은 6살 아이를 키우는 집 기준으로 판단해 한줄평에 붙였다.</p>
+
+<p>나는 동탄에서 6살을 키우며 대구·경북은 2시간 이상 걸려 주말 여유를 보고 골랐다. 토요일 하루를 비울 수 있는지, 일요일에 쉴 수 있는지까지 따졌다.</p></div>
+
+<div class="cl-summary">
+<span class="cl-summary-t">3줄 요약</span>
+<ul>
+<li><strong>이번 주말에 바로 갈 수 있는 곳은 대구 앞산 크리스마스 축제와 봉화 분천산타마을이다.</strong> 앞산은 12월 19~20일 이틀, 두 날 모두 14시부터 21시까지다. 분천은 19일부터 27일까지 아흐레 열리고 테마파크는 10시부터 17시까지, 12~13시는 점심시간이다.</li>
+<li><strong>지금 신청이 필요한 곳은 구미 인동도서관 페이퍼 트리다.</strong> 12월 20일 오전 10시, 5~7세 가족 12팀이다. 신청이 12월 2일에 열렸으니 잔여석이 남았는지가 먼저고, 접수는 구미시립도서관 누리집에서 한다.</li>
+<li><strong>크리스마스 당일 낮과 저녁을 나눠 쓰려면 구미과학관과 수성못이다.</strong> 구미과학관은 25일 케이크 만들기 접수가 12월 23일 09시에 열리고, 수성못 드론아트쇼는 24일 19시 30분·25일 19시로 시각이 확정됐다.</li>
+</ul>
+</div>
+
+<h2>한눈에 보기 — 12월 17일 기준, 대구·경북에서 아직 남은 것</h2>
+
+<div class="cl-table-wrap">
+<table>
+<thead><tr><th>어디</th><th>뭐 하는 데</th><th>언제</th><th>누구</th><th>돈</th><th>예약</th></tr></thead>
+<tbody>
+<tr><td>대구 앞산빨래터공원</td><td>앞산 크리스마스 축제 — 산타 퍼레이드·가족 뮤지컬·스노우쇼·체험부스</td><td>12/19~20, 14:00~21:00</td><td>가족 누구나</td><td>관람료·입장권 안내 없음, 마켓·체험부스 별도</td><td>자유 관람, 산타 선물 배송은 현장 날짜별 10팀</td></tr>
+<tr><td>봉화 분천산타마을</td><td>크리스마스 특별행사 — 산타 사진·실내놀이터·썰매장·미니기차</td><td>12/19~27, 테마파크 10:00~17:00(12~13시 점심)</td><td>가족 누구나, 실내놀이터 8세 이하·썰매장 120cm 이상</td><td>실내놀이터 3,000원(6세 미만 무료)·썰매장 5,000원·미니기차 3,000원, 산타 촬영 10,000원</td><td>예약 안내 없음, 현장 이용</td></tr>
+<tr><td>구미 인동도서관</td><td>가족 그림책 놀이 + 페이퍼 트리 만들기</td><td>12/20 10:00(오후 14:00은 초등 1~3학년)</td><td>5~7세 자녀 가족 12팀</td><td>재료비 별도, 지역 보도에 3,000~10,000원 안내</td><td>12/2 10:00부터 구미시립도서관 누리집 선착순, 잔여 미확인</td></tr>
+<tr><td>대구 신암2동 작은도서관</td><td>크리스마스 트리 펠트 가습기 만들기</td><td>12/23 17:00~17:40</td><td>6세~초등학생 15명(다른 안내엔 초1~6)</td><td>미확인(안내에 금액 없음)</td><td>대구동구도서관 누리집, 신청 시작·마감 안내 갈림</td></tr>
+<tr><td>대구 수성못</td><td>수성빛예술제 — 빛 작품, 드론아트쇼는 24·25일</td><td>12/24~2027/1/3 17:00~22:00 점등, 드론 24일 19:30·25일 19:00</td><td>가족 누구나</td><td>무료</td><td>자유 관람</td></tr>
+<tr><td>구미과학관</td><td>산타가 된 과학관 — 키링·랜덤 과학키트·25일 케이크</td><td>12/1~31 10:00~18:00(월 휴관), 키링 주말·25일 14:00~17:00, 케이크 25일 13:00·16:00</td><td>어린이 포함 가족, 케이크는 회차당 6팀</td><td>체험 무료, 입장료 어른 3,000·청소년 2,000·초등 1,000원</td><td>키링 현장, 케이크는 12/23 09:00~12/24 23:00 통합예약 선착순</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>먼저 알아둘 것 — 신청형 셋은 정원이 작고, 현장형 셋은 시간대가 갈린다</h2>
+
+<p>이번 6곳은 신청 방식이 둘로 갈린다. 인동도서관, 신암2동 작은도서관, 구미과학관 케이크는 신청이 먼저고, 앞산·분천·수성못은 예약 없이 현장으로 가는 쪽이다. 신청형 셋의 정원은 12팀, 15명, 회차당 6팀이다. 자리가 넉넉하지 않으니 이 글에서 확정할 수 있는 건 ‘언제 접수가 열리는지’까지고, 남았는지는 접수 화면에서 봐야 한다.</p>
+
+<p>접수 시점은 셋이 다 다르다. 인동도서관은 12월 2일에 열려 이미 보름이 지났다. 신암2동은 신청 시작일이 공지에 없고, 정리 사이트 한 곳은 12월 22일 18시 마감으로 적었다. 구미과학관 케이크는 반대로 아직 열리지 않았다. 12월 23일 09시에 열려 다음 날 23시에 닫는다. 셋 중 유일하게 ‘준비해서 기다릴 수 있는’ 접수다.</p>
+
+<p>현장형 셋은 시간대가 곧 동선이다. 앞산은 14시에 시작해 21시에 끝나니 낮에서 저녁으로 넘어가는 일정이고, 수성못은 17시 점등이라 저녁 동선이다. 분천은 10시부터 17시까지인데 12시부터 13시까지 점심시간이라, 이 한 시간을 피해서 도착 시간을 잡아야 한다. 25일 하루에 낮과 저녁을 둘 다 넣는다면 구미과학관(10~18시) 뒤에 수성못(17시 점등)으로 넘어가는 순서가 현실적이다.</p>
+
+<p>돈은 ‘무료’와 ‘미확인’을 나눠 읽어야 한다. 수성못은 축제 안내에 관람 무료가 적혀 있고, 앞산은 입장권이나 관람료를 안내한 자료가 없다. 분천은 시설마다 값을 매긴다. 실내놀이터 3,000원, 썰매장 5,000원, 미니기차 3,000원, 산타 촬영 10,000원이다. 구미과학관은 체험은 무료지만 입장료가 따로 붙는다. 신암2동은 안내에 금액이 없어 미확인으로 뒀다. 안내를 못 찾은 것을 무료로 바꿔 적지는 않았다.</p>
+
+<p>휴관일도 미리 보자. 구미과학관은 매주 월요일이 휴관이라 12월 21일과 28일은 문을 닫고, 크리스마스인 25일은 금요일이라 정상 운영한다. 신암2동 작은도서관은 평일 9시부터 18시까지 열고 토·일요일에 닫는다. 12월 23일은 수요일이라 문제가 없지만, 주말에 전화로 확인하려면 안 된다는 뜻이다.</p>
+
+<h2>1. 대구 앞산 크리스마스 축제 — 이틀만, 하이라이트는 14시 가족 뮤지컬</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v">2026년 12월 19일(토)~20일(일) · 두 날 모두 <strong>14:00~21:00</strong> · 산타 선물 배송 대작전 <strong>15:00~16:30</strong></span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">앞산빨래터공원 일원 · 대구 남구 앞산순환로 365 · 같은 공원에 ‘2026 앞산 겨울정원’이 함께 운영 중</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">가족 누구나 · 산타 선물 배송 대작전은 사전 접수 <strong>날짜별 20팀</strong>(12월 6일 마감), 현장 <strong>날짜별 10팀</strong> 추가</span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v">입장권·관람료 <strong>안내 없음</strong>(축제 정보를 정리한 곳은 무료 관람으로 표기) · 마켓·푸드존·체험부스는 현장 결제</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v">자유 관람 · 산타 선물 배송 대작전만 사전 접수 마감, 당일 현장 접수만 남음</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">대구 남구 문화관광과 <strong>053-664-3262</strong></span></div>
+</div>
+
+<p>축제는 이틀이다. 14시에 개막 퍼레이드와 축하공연으로 시작해 21시까지 이어진다. 무대에 오르는 건 두 편이다. 지역 청년 예술인 지원사업에 선정된 ‘브리즈의 산타빌리지 — 소원상자가 사라졌다’가 가족 뮤지컬 갈라로, ‘소옥&amp;엘발레단의 윈터판타지’가 국악과 발레를 합친 공연으로 올라간다. 공원에는 스노우쇼와 크리스마스 마켓, 체험부스, 푸드존이 같이 선다.</p>
+
+<p>6살 기준으로 이 축제의 값은 무대에 있다. 입장권을 따로 사는 축제가 아니고 예약도 필요 없어서, 아이가 버티는 만큼만 보고 나오면 된다. 문제는 시간표다. 공식 누리집에는 프로그램 목록만 있고 공연 시각표가 아직 없다. 축제 안내를 정리한 민간 페이지에는 뮤지컬이 14시와 18시 30분 두 번, 윈터 판타지가 20시로 적혀 있는데, 이건 남구가 올린 표가 아니라 확인이 필요한 숫자다.</p>
+
+<p>산타 선물 배송 대작전은 별개로 봐야 한다. 참가자가 산타가 되어 선물을 포장하고 배달하는 체험으로, 사전 접수는 12월 6일에 이미 끝났다. 남은 건 축제 당일 현장 접수 하루 10팀뿐이고, 참가자에게는 선물이 나간다. 이걸 노린다면 15시보다 넉넉히 일찍 가서 접수 위치를 먼저 찾아야 한다.</p>
+
+<p>축제가 끝나도 공원은 남는다. 12월 1일부터 열린 앞산 겨울정원이 2027년 2월 9일까지 이어지고, ‘LOVE APSAN’ 분홍 트리와 대형 산타·루돌프 조형물이 그대로 서 있다. 19~20일을 놓쳐도 겨울정원은 볼 수 있다는 뜻이다. 대신 조명은 저녁에 켜지므로, 낮에 갔다가 어두워지기를 기다리는 동선이 된다.</p>
+
+<div class="cl-tip">
+<span class="cl-tip-t">확인 포인트 — 공연 시각표가 공식 페이지에 아직 없다</span>
+<p>남구 문화관광 누리집은 축제 소개와 프로그램 이름까지만 올렸고, 공연별 시작 시각은 적지 않았다. 축제 정보를 정리한 페이지(12월 13일 갱신)에는 가족 뮤지컬 14:00·18:30, 윈터 판타지 20:00으로 나온다. 6살과 간다면 14시 회차가 유일하게 현실적인 선택이라, 출발 전에 남구 누리집이나 053-664-3262로 14시 시작 여부를 확인하는 편이 안전하다.</p>
+<p>스노우쇼 시각은 더 조심해야 한다. 지역 블로그 두 곳이 “대형 트리에서는 매시 정각, 폭포 옆 중형 트리에서는 매시 30분에 3분씩”이라고 적었는데, 공식 공지에서 같은 문장을 확인하지는 못했다. 눈을 보여주려고 간다면 이 시각을 기대하지 말고, 도착해서 안내판을 보는 쪽이 낫다.</p>
+</div>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>14시에 시작해 21시에 끝나니 낮잠 뒤에 출발해 저녁밥 전에 나오는 일정이 되고, 관람료를 따로 받는다는 안내가 없어 마켓에서 쓰는 돈만 계획하면 된다. 다만 하이라이트인 뮤지컬이 18시 30분 회차까지 있으면 우리 집은 14시 회차 아니면 포기다. 산타 선물 배송을 노린다면 하루 10팀이라 14시 30분 도착을 기준으로 잡는다.</p>
+</div>
+
+<h2>2. 봉화 분천산타마을 — 산타 사진은 1만 원, 썰매장은 키를 먼저 잰다</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v">2026년 12월 19일(토)~27일(일) 아흐레 · 테마파크 <strong>10:00~17:00</strong>, 12:00~13:00은 점심시간 · 산타클로스 스튜디오는 19~20일·24~27일 10:00~12:00, 13:00~17:00</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">분천산타마을 · 경북 봉화군 소천면 분천길 49(분천역 일원)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">가족 누구나 · 실내놀이터 <strong>8세 이하</strong>, 사계절 썰매장 <strong>신장 120cm 이상</strong></span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v">실내놀이터 50분 3,000원(6세 미만 무료) · 썰매장 50분 5,000원 · 미니기차 1회 3,000원 · 전망대·실외놀이터 무료 · 산타 기념사진 1회 <strong>10,000원</strong>(원본 파일·액자·인화)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v">예약 안내 없음, 현장 이용 · 럭키 스탬프투어(24~25일)는 참가비 10,000원, 현장 참여</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">봉화축제관광재단 <strong>054-674-3053</strong></span></div>
+</div>
+
+<p>올해 분천의 변화는 테마파크다. 19일 정식 개장하면서 사계절 썰매장, 순환 미니기차, 전망대, 실내놀이터가 새로 들어섰다. 실내놀이터에는 플레이짐과 볼풀장 등 놀이시설 10여 종이 있고, 보온 쉼터인 ‘분천북극마을’에서는 미니 이벤트와 산타 삐에로 공연을 무료로 한다. 눈이 없어도 놀 것이 생긴 셈이라, 6살 기준으로는 이번 겨울 봉화의 값이 올라갔다.</p>
+
+<p>핀란드 공인 산타는 4년 연속 분천에 온다. 산타클로스 스튜디오는 19~20일과 24~27일에만 열리고, 촬영은 오전 10시부터 12시까지, 오후 1시부터 5시까지다. 값은 1회 10,000원이고 원본 파일과 액자, 인화 사진을 받는다. 21일에는 봉화와 인근 어린이집 아이들을 초청하는 ‘산타의 비밀 크리스마스 파티’가 따로 열려, 일반 방문객의 날과는 다르다.</p>
+
+<p>공연은 날짜별로 갈린다. 19일 개장일에는 분천역에서 마칭밴드 퍼레이드와 합창단 공연, 개장식, 초청 가수 무대가 이어진다. 24일은 핑크퐁, 25일은 로보카폴리 싱어롱, 26일은 송하예·순순희·백예슬 등 초청 공연이다. 공연 시작 시각은 보도자료에 없어서, 공연을 목표로 삼는다면 재단에 먼저 물어야 한다.</p>
+
+<p>24~25일에는 마을을 돌며 미션을 수행하는 ‘산타마을 럭키 스탬프투어 챌린지’가 열린다. 참가비 10,000원을 내면 마을 가맹점에서 쓸 수 있는 12,000원 상당 기프티콘이 나오고, 미션을 마치면 경품 추첨에도 들어간다. 아이폰과 에어팟이 걸려 있다지만, 6살과 도는 일정에서는 경품보다 걷는 거리와 시간이 먼저다.</p>
+
+<p>특별행사가 끝난 뒤에도 마을은 이어진다. 산타마켓, 산타썰매, 느린 우체통 ‘산타의 행복 우체국’은 내년 2월까지 운영한다. 다만 운영 기간과 휴무일에 대해서는 정리 사이트가 “12월 28일부터 매주 화·수 휴무, 2월 14일까지”라고 적어 공식 공지와 다르다. 1월에 갈 계획이라면 이 부분은 재단에 확인해야 한다.</p>
+
+<div class="cl-tip">
+<span class="cl-tip-t">확인 포인트 — 촬영료와 점심시간은 공지에 있고, 공연 시각은 없다</span>
+<p>산타 촬영료 10,000원과 스튜디오 운영 시간, 테마파크 점심시간(12~13시)은 보도자료에 명시돼 있어 확정으로 적었다. 반면 핑크퐁·로보카폴리 공연의 시작 시각은 어느 자료에도 숫자가 없다. 공연을 보고 싶다면 054-674-3053으로 날짜별 시각과 장소를 물어보고, 대기 방식(사전 입장 정리 여부)도 함께 확인하는 편이 낫다.</p>
+<p>이동은 따로 계산해야 한다. 대구에서 봉화 분천까지는 거리가 있어 당일 왕복보다 1박 동선이 편하다. 24~25일에 묵을 계획이라면 숙소는 날짜를 먼저 정해 두고 구하고, 눈이 오는 날에는 도착 시간을 여유 있게 잡는다.</p>
+</div>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>실내놀이터가 8세 이하 50분 3,000원이고 6세 미만은 무료라, 추운 날 아이 체력과 부모 대기 시간을 동시에 해결하는 시설이 생겼다. 썰매장은 120cm 이상이라 6살 키를 먼저 재야 하고, 산타 사진은 1회 10,000원이라 찍을지 말지를 입구에서 정하게 된다. 테마파크가 12~13시에 닫히니 도착은 오전이나 13시 이후로 잡는다.</p>
+</div>
+
+<h2>3. 구미 인동도서관 — 5~7세 딱 12팀, 오전 10시 페이퍼 트리</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v">2026년 12월 20일(일) <strong>10:00</strong> · 같은 날 14:00에는 초등 1~3학년 15명 ‘영어그림책 놀이 + 양말 눈사람 만들기’</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">구미시립인동도서관 2층 강의실1</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">5~7세 자녀 동반 가족 <strong>12팀</strong></span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v">재료비 별도 · 지역 보도에 프로그램별 3,000~10,000원으로 표기, 공식 공지에는 금액 없음</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v">2026년 12월 2일(수) 10:00부터 구미시립도서관 누리집(문화프로그램 → 수강신청 → 인동) 선착순 · 잔여석 미확인</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">인동도서관 <strong>054-480-4703</strong></span></div>
+</div>
+
+<p>인동도서관은 12월 12일부터 20일까지 ‘2026 인동도서관에 찾아온 크리스마스’로 6개 프로그램을 돌렸고, 이 수업이 마지막 날 오전에 남아 있다. 내용은 그림책을 읽고 가족이 함께 종이 트리를 만드는 것이다. 오전 10시에 시작하고, 같은 날 오후 2시에는 초등 1~3학년 15명이 영어그림책 놀이와 양말 눈사람 만들기를 한다.</p>
+
+<p>이 수업이 이번 글에서 6살에게 가장 정확한 이유는 대상 연령이다. 5~7세 가족 12팀이라 6살이 한가운데 들어간다. 대신 정원이 12팀이고 신청이 12월 2일에 열렸다. 지금 시점에서 확정할 수 있는 건 ‘만들기와 그림책 놀이가 오전 10시에 열린다’는 사실까지고, 자리가 남았는지는 접수 화면에서 봐야 한다.</p>
+
+<p>도서관이 리모델링 후 재개관하면서 만든 행사라 시설은 새것이다. 19일에는 캐럴 앙상블과 그림책 콘서트도 있었는데, 그건 이미 지난 일정이라 본문 목록에서는 뺐다. 재료비는 공지에 금액이 없고, 지역 신문 한 곳만 3,000~10,000원으로 적었다. 금액을 단정하지 않고 접수 화면과 전화로 확인하는 항목으로 남긴다.</p>
+
+<div class="cl-tip">
+<span class="cl-tip-t">확인 포인트 — 시작 시각과 장소는 지역 보도에서, 금액은 아직</span>
+<p>구미시 보도자료에는 ‘오전’으로만 적혀 있었는데, 지역 신문이 10시 시작과 2층 강의실1을 함께 적었다. 두 자료가 어긋나는 건 아니고, 공식 쪽이 시각을 덜 적은 경우다. 신청 화면에는 보통 시작 시각이 표시되니 접수 전에 화면에서 한 번 더 확인하면 된다.</p>
+<p>재료비는 공식 공지에 금액이 없다. 3,000~10,000원은 프로그램별 재료비를 정리한 지역 보도의 표현이라, 이 수업 하나의 정확한 금액으로 읽으면 안 된다. 전화할 때 “페이퍼 트리 재료비가 얼마인지, 보호자도 함께 앉는지”를 물으면 한 번에 정리된다.</p>
+</div>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>오전 10시 한 타임이라 점심 전에 끝나고, 5~7세 가족 12팀이라 6살이 어린 편도 많지 않다. 결과물이 종이 트리 하나라 집에 두면 크리스마스까지 세워 둘 수 있지만, 신청이 보름 전에 열려 잔여 확인이 사실상 신청의 첫 단계다. 재료비가 10,000원까지 갈 수 있어 형제가 있으면 금액을 먼저 묻는다.</p>
+</div>
+
+<figure class="cl-figure"><img alt="겨울 저녁 작은 도서관 강의실에서 여러 가족이 색종이로 크리스마스 트리를 만드는 수채화 일러스트. 큰 창밖으로 눈이 내리고, 책장과 작은 트리가 배경에 있으며, 6살쯤 된 여자아이가 아빠와 함께 종이 트리를 세우고 있다" src="https://cdn.jsdelivr.net/gh/tokyonyang/Adsense@main/blog-assets/childlog/childlog-14-mid.jpg" /><figcaption>인동도서관 페이퍼 트리는 5~7세 가족 12팀, 12월 20일 오전 10시에 열린다. 재료비는 접수 화면과 전화로 확인한다. (일러스트)</figcaption></figure>
+
+<h2>4. 대구 신암2동 작은도서관 — 23일 17시, 40분짜리 가습기 만들기</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v">2026년 12월 23일(수) <strong>17:00~17:40</strong></span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">신암2동 작은도서관 · 대구 동구 · 평일 09:00~18:00, 토·일요일 휴관</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">6세부터 초등학생까지 <strong>15명</strong> 선착순(정리 사이트 한 곳은 초1~6으로 표기)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v"><strong>미확인</strong>(안내에 금액 없음)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v">대구동구도서관 누리집 신청 · 신청 시작일 미확인, 정리 사이트 한 곳은 12월 22일 18시 마감으로 표기</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">신암2동 작은도서관 <strong>053-980-2634</strong></span></div>
+</div>
+
+<p>만드는 건 크리스마스 트리 모양 펠트 가습기다. 40분짜리 수업이라 6살이 앉아 있는 시간으로는 무리하지 않고, 결과물은 겨울 내내 쓰는 물건이라 다른 만들기보다 집에 남는 기간이 길다. 같은 기간 도서를 대출하면 크리스마스 랜덤 선물 이벤트에도 참여할 수 있다고 안내돼 있다.</p>
+
+<p>이 프로그램은 자료가 얇다. 행사 내용과 시간, 정원, 문의처는 지역 정리 매체 한 곳에서 확인됐고, 구청이나 도서관 공고문 원문은 아직 찾지 못했다. 그래서 이 글에서도 확정 정보로 단정하지 않고, 접수 화면과 전화로 확인하라는 조건을 붙여 남겼다.</p>
+
+<div class="cl-tip">
+<span class="cl-tip-t">확인 포인트 — 대상 연령과 마감일이 자료마다 다르다</span>
+<p>지역 매체는 대상을 “6세부터 초등학생까지”, 모집을 15명 선착순으로 적었다. 아이 프로그램을 모아 보여주는 사이트는 같은 프로그램을 “동구립도서관 · 초1~6 · 12월 22일 18시 접수 마감”으로 표기한다. 6살이 신청 가능한지가 갈리는 지점이라, 접수 화면에서 대상 연령을 먼저 보고 안 되면 053-980-2634로 물어야 한다.</p>
+<p>장소도 확인이 필요하다. 행사 이름은 ‘신암2동 작은도서관’인데, 정리 사이트는 운영 주체를 ‘동구립도서관’으로 적었다. 대구동구도서관 누리집의 강좌·행사 참여신청 메뉴에서 ‘신암2동’ 또는 ‘가습기’로 검색해 신청글이 있는지 보는 게 가장 빠르다.</p>
+</div>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>17시 시작이라 하원 뒤 바로 차로 이동해야 하고, 40분이면 6살이 버티는 길이다. 15명 선착순에 재료비 안내가 없어 총비용은 현장에서 정해지고, 결과물은 겨울 내내 쓰는 가습기라 40분 값은 한다. 주말에 전화가 안 되니 평일 낮에 확인해야 한다.</p>
+</div>
+
+<h2>5. 대구 수성빛예술제 — 드론 400대, 24일 19시 30분·25일 19시</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v">2026년 12월 24일(목)~2027년 1월 3일(일) 11일간 · 점등 <strong>17:00~22:00</strong> · 드론아트쇼 <strong>12월 24일 19:30, 12월 25일 19:00</strong></span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">수성못 일원(상화동산, 동편 산책로 등) · 드론아트쇼는 수상무대 · 도시철도 3호선 수성못역에서 도보 5분 안팎</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">가족 누구나</span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v">무료(관람료 없음, 정해진 입구도 없음)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v">자유 관람 · 예약 안내 없음</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">수성문화재단 <strong>053-668-1500</strong></span></div>
+</div>
+
+<p>올해로 8회인 수성빛예술제의 주제는 ‘모두의 빛정원’이다. 시민이 만든 한지 빛조형, 청년·신진작가의 미디어아트, 전문 예술가의 빛 작품이 호숫가 산책로와 상화동산을 전시장으로 바꾼다. 점등은 매일 17시부터 22시까지, 관람료는 없고 입구도 따로 없다. 호수를 돌며 작품을 만나는 방식이라 어디서 시작해도 된다.</p>
+
+<p>드론아트쇼는 이 축제에서 유일하게 날짜가 정해진 프로그램이다. 드론 400대가 2022년부터 지난해까지 선보인 ‘생명의 순환’ 네 편을 한 작품으로 엮어 수성못 하늘에 그린다. 재단이 올린 안내에 24일은 19시 30분, 25일은 19시로 시각이 적혀 있다. 앞서 “시각은 아직 발표되지 않았다”고 적은 자료들이 있었는데, 재단 페이지 기준으로 확정된 값이다.</p>
+
+<p>6살과 간다면 두 날의 성격이 다르다는 걸 먼저 봐야 한다. 24일과 25일은 드론을 보려는 사람이 몰리는 날이고, 26일 이후는 빛 작품과 산책로만 남는다. 아이가 드론을 기다리는 30분을 버틸 수 있는지가 관건이라, 우리 집 기준으로는 사람이 적은 평일 저녁에 짧게 도는 쪽을 먼저 생각한다.</p>
+
+<p>부대 프로그램도 있다. 눈빛정원 스노우와 DJ쇼, 연말 소원지 쓰기, 도슨트 프로그램이 함께 운영된다. 다만 회차와 시간은 축제 기간 중 공지가 바뀔 수 있어, 이 글에서는 날짜와 장소만 확정으로 적는다. 야외 행사라 바람이 불면 체감 온도가 더 떨어지니, 6살 기준으로는 17~18시에 짧게 보는 편이 낫다.</p>
+
+<div class="cl-tip">
+<span class="cl-tip-t">확인 포인트 — 드론 시각은 확정, 부대 프로그램은 당일 확인</span>
+<p>드론아트쇼는 재단 페이지에 24일 19:30, 25일 19:00, 장소 수상무대로 적혀 있다. 반면 앞서 나온 보도 중에는 “시작 시각이 아직 공지되지 않았다”고 쓴 기사도 있어, 오래된 기사를 그대로 옮긴 글을 보면 헷갈릴 수 있다. 취소·연기 여부는 날씨에 달려 있으니, 두 날 당일 오후에 축제 누리집 공지를 확인한다.</p>
+<p>관람 위치도 미리 정해 두는 편이 좋다. 수상무대 기준으로 보는 자리가 따로 있는지, 상화동산에서도 보이는지는 안내가 없다. 6살과 가면 사람 틈에 서서 고개를 드는 것보다, 호수 건너편에서 여유 있게 보는 쪽이 나을 수 있다.</p>
+</div>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>17시 점등이라 저녁밥 전에 짧게 보고 나올 수 있고, 관람이 무료라 비용 부담이 없다. 대신 남는 결과물이 사진뿐이고 야외 산책이라 방한이 전부다. 드론을 보려면 19시 30분까지 기다려야 해서 6살 취침과 부딪히고, 평일 저녁이나 26일 이후에 짧게 도는 쪽이 우리 집 순서다.</p>
+</div>
+
+<h2>6. 구미과학관 ‘산타가 된 과학관’ — 케이크 접수는 12월 23일 09시에 열린다</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v">2026년 12월 1일(화)~31일(목) 10:00~18:00 · 픽셀아트 키링은 매주 토·일과 12월 25일 <strong>14:00~17:00</strong> · 크리스마스 케이크 만들기는 12월 25일 <strong>13:00~15:00, 16:00~18:00</strong></span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">구미과학관 · 경북 구미시 3공단1로 219-1 · 매표는 17:00까지, <strong>매주 월요일 휴관</strong>(12월 21·28일)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">어린이 포함 가족 · 케이크 만들기는 회차당 6팀(부모 1명+미성년 자녀 1명) 총 12명, 성인 대표자 1명만 신청</span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v">체험 무료, 입장료 별도 · 어른 3,000원, 청소년·군인 2,000원, 초등 1,000원, <strong>5세 이하·65세 이상 무료</strong> · 구미시민 다자녀(2명 이상)는 50% 감면</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v">키링·랜덤 과학키트는 현장 참여(재료 소진 시 조기 마감) · 케이크는 구미시 통합예약시스템 선착순, <strong>접수 12월 23일 09:00~12월 24일 23:00</strong>, 1인 1강좌만 신청 가능</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">구미과학관 <strong>054-476-6508</strong></span></div>
+</div>
+
+<p>12월 한 달 동안 과학관 곳곳이 산타 테마로 바뀐다. 전시관 속 ‘산타 세미’ 찾기와 과학퀴즈 미션투어가 상시로 돌고, 포토 리뷰 SNS 이벤트도 같이 한다. 주말과 크리스마스 당일에는 픽셀아트 크리스마스 키링 만들기가 14시부터 17시까지 현장에서 열린다. 25일에는 크리스마스 랜덤 과학키트 탐구까지 같은 시간에 붙는다.</p>
+
+<p>‘달달한 과학관’은 날짜별 먹거리 만들기다. 12월 12일 과일 모찌, 13일 도넛 다발은 이미 끝났고, 남은 건 25일 크리스마스 케이크다. 13시와 16시 두 회차로 나뉘고, 회차마다 6팀(부모 1명+자녀 1명)씩 총 12명이다. 체험은 무료지만 입장료는 내야 하고, 신청은 성인 대표자 한 명만 할 수 있다.</p>
+
+<p>이 프로그램의 핵심은 접수 시점이다. 통합예약시스템 안내에 접수 기간이 12월 23일 09시부터 24일 23시까지로 적혀 있다. 오늘(17일) 기준으로는 아직 열리지 않았고, 이틀 사이에 6팀이 차면 끝난다. 크리스마스 당일 두 시간짜리 수업이라 6살에게는 길지만, 결과물이 케이크 하나 남는다는 점에서 값은 확실하다.</p>
+
+<p>예약이 안 되면 키링으로 동선을 짠다. 키링은 예약 없이 14시부터 17시까지 현장에서 하고, 재료가 떨어지면 예정보다 일찍 닫는다. 체험 자체는 무료라 입장료만 계산하면 된다. 입장료는 어른 3,000원, 초등 1,000원, 5세 이하 무료이고, 구미시민이면서 자녀가 둘 이상이면 50% 감면이 된다.</p>
+
+<div class="cl-tip">
+<span class="cl-tip-t">확인 포인트 — 접수 기간과 정원은 공식, 대상 연령은 없다</span>
+<p>접수 기간(12월 23일 09시~24일 23시), 회차당 6팀, 1인 1강좌 제한, 문의처는 통합예약 상세에 그대로 적혀 있다. 반면 케이크 만들기의 대상 연령과 정확한 장소는 공지에 없다. 6살이 참여 가능한지는 접수 전에 054-476-6508로 확인하는 게 안전하다.</p>
+<p>입장료는 안내마다 표현이 조금씩 다르다. 어른 3,000원·청소년 2,000원·초등 1,000원, 5세 이하와 65세 이상 무료까지는 공식 관람 안내와 전국과학관 안내가 일치한다. 다만 6세 미취학 아동의 적용 기준은 자료마다 적혀 있지 않아, 매표소에서 한 번 더 확인하는 편이 낫다.</p>
+</div>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>키링은 14시부터 17시까지 예약 없이 현장에서 하고 체험료가 무료라, 입장료 3,000원에 결과물 하나를 들고 나오는 셈이다. 케이크는 회차당 6팀에 두 시간이라 6살 체력으로는 길고, 16시 회차보다 13시 회차가 낫다. 접수가 12월 23일 09시에 열리니 그날 아침 알람이 이 일정의 절반이다.</p>
+</div>
+
+<h2>우리 집 기준으로 고르면</h2>
+
+<p>6살, 주말에 움직일 수 있는 부모, 신청 잔여석 확인을 먼저 하는 집이라면 순서는 이렇다.</p>
+
+<ol>
+<li><strong>대구 앞산 크리스마스 축제 12/19~20</strong> — 이틀뿐이라 놓치면 끝이고, 입장권을 따로 사는 축제가 아니다. 뮤지컬 14시 회차와 산타 선물 배송 현장 10팀이 이 축제의 실제 목표다.</li>
+<li><strong>구미과학관 12/25</strong> — 접수가 12월 23일 09시에 열리는 유일한 건이라 준비할 시간이 있다. 케이크가 안 되면 키링으로 바꾸면 되고, 월요일 휴관만 피하면 된다.</li>
+<li><strong>구미 인동도서관 12/20</strong> — 5~7세 12팀이라 연령이 가장 정확하지만, 신청이 이미 열려 있어 잔여석에 달렸다. 접수 화면에서 마감이면 2순위로 내린다.</li>
+<li><strong>봉화 분천산타마을 12/19~27</strong> — 아흐레라 날짜 선택이 자유롭고 실내 시설이 생겼지만, 이동이 길어 1박이 필요하다. 1박이 가능한 집이면 순위가 올라간다.</li>
+<li><strong>대구 수성빛예술제 12/24~1/3</strong> — 1월 3일까지라 급하지 않다. 드론을 포기하면 평일 저녁에 짧게 도는 일정으로 바꿀 수 있다.</li>
+<li><strong>대구 신암2동 작은도서관 12/23</strong> — 하원 뒤 40분이라 부담이 적지만, 대상 연령과 마감일이 자료마다 달라 확인 비용이 가장 크다.</li>
+</ol>
+
+<p>지역별로는 이렇게 갈린다. 대구 집은 앞산 이틀과 신암2동 신청 확인부터, 경북 집은 인동 잔여석과 구미과학관 25일 접수부터가 현실적인 순서다. 다른 지역 일정은 <a href="https://childlog.blogspot.com/2026/12/6-12-1827-6.html">13편 호남·광주·전북 모음</a>, <a href="https://childlog.blogspot.com/2026/12/6-12-1927-6_0108850212.html">12편 충청·대전 모음</a>, <a href="https://childlog.blogspot.com/2026/12/6-12-1927-6.html">11편 부산·경남 모음</a>에 따로 정리했다.</p>
+
+<h2>신청 전에 체크할 것</h2>
+
+<ul class="cl-checklist">
+<li>구미 인동도서관은 12월 20일 오전 10시, 2층 강의실1이다. 구미시립도서관 누리집에서 ‘인동’으로 들어가 잔여석과 재료비를 같이 확인한다.</li>
+<li>인동도서관 재료비는 공식 공지에 금액이 없다. 054-480-4703으로 이 수업의 금액만 따로 묻는다.</li>
+<li>앞산 축제는 14시 시작이다. 공연 시각표가 남구 누리집에 없으니 053-664-3262로 가족 뮤지컬 14시 회차를 확인한다.</li>
+<li>앞산 산타 선물 배송은 사전 접수가 12월 6일에 끝났다. 현장 10팀뿐이라 15시보다 일찍 도착해 접수 위치를 찾는다.</li>
+<li>분천산타마을은 테마파크가 12~13시에 닫는다. 도착 시간을 오전이나 13시 이후로 잡는다.</li>
+<li>분천 썰매장은 신장 120cm 이상이다. 6살 키를 재 보고, 안 되면 실내놀이터와 미니기차로 바꾼다.</li>
+<li>분천 산타 사진은 1회 10,000원이고 19~20일·24~27일만 찍는다. 21일은 어린이집 초청 행사라 일반 방문객과 다르다.</li>
+<li>신암2동 가습기 만들기는 대상 연령이 자료마다 다르다. 접수 화면에서 6세 가능 여부를 보고, 안 되면 053-980-2634로 묻는다. 주말은 휴관이다.</li>
+<li>수성못 드론아트쇼는 24일 19:30, 25일 19:00 두 번뿐이다. 날씨로 취소될 수 있으니 당일 오후에 공지를 확인한다.</li>
+<li>구미과학관 케이크는 12월 23일 09시에 접수가 열린다. 1인 1강좌 제한이 있고, 입장료는 별도로 매표소에서 낸다.</li>
+</ul>
+
+<h2>자주 묻는 질문</h2>
+
+<div class="cl-faq">
+<p class="cl-faq-q"><span class="q">Q.</span>포항 꿈트리스마스는 왜 없나요?</p>
+<p class="cl-faq-a">12월 19일 행사지만 초등 1~6학년 대상이고, 신청이 12월 11일 18시에 끝났습니다. 6살이 지금 신청할 수 있는 목록이 아니라서 뺐습니다. 연말 일정 전체는 <a href="https://childlog.blogspot.com/2026/12/12-6-6-12-2427.html">8편 연말 모음</a>에도 정리해 뒀습니다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>예약 없이 갈 수 있는 곳은 어디인가요?</p>
+<p class="cl-faq-a">앞산 크리스마스 축제, 분천산타마을, 수성빛예술제는 예약 안내 없이 현장 참여입니다. 인동도서관과 신암2동 작은도서관, 구미과학관 케이크 만들기는 신청이 필요하고, 구미과학관 키링은 예약 없이 현장에서 합니다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>크리스마스 당일(12월 25일)에는 어디로 가면 되나요?</p>
+<p class="cl-faq-a">낮에는 구미과학관(10:00~18:00, 키링 14:00~17:00, 케이크 13:00·16:00 회차)이 좋고, 저녁에는 수성빛예술제(17:00 점등, 드론 19:00)가 이어집니다. 경북 쪽에 있으면 분천산타마을도 25일 정상 운영하고 로보카폴리 공연이 예정돼 있습니다. 대구에서 봉화를 당일로 다녀오면 저녁 일정을 못 넣으니, 하루에 둘을 넣지 않는 편이 낫습니다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>3인 가족 기준으로 돈은 얼마나 드나요?</p>
+<p class="cl-faq-a">수성빛예술제는 관람이 무료라 교통비만 들고, 앞산 축제는 입장권 안내가 없어 마켓에서 쓰는 돈만 듭니다. 인동도서관은 재료비만 냅니다. 구미과학관은 케이크 체험이 무료지만 입장료가 붙어 어른 3,000원·초등 1,000원이고, 5세 이하와 65세 이상은 무료입니다. 분천은 시설마다 값을 매겨 실내놀이터 3,000원, 미니기차 3,000원, 썰매장 5,000원, 산타 사진 10,000원입니다. 신암2동 가습기는 안내에 금액이 없어 미확인으로 뒀습니다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>어떤 기준으로 골랐나요?</p>
+<p class="cl-faq-a">동탄에서 대구·경북은 2시간 이상 걸려 주말 여유를 보고 골랐습니다. 6살이 보호자와 함께 참여할 수 있는지, 신청이 끝났으면 예약 없이 현장으로 갈 수 있는 곳인지, 날짜와 시간이 공지에 분명한지를 기준으로 했습니다. 대구 남구·봉화군·구미시 보도자료와 주최 기관 누리집을 3개 이상 대조했습니다.</p>
+</div>
+
+<h2>이 글은 어떻게 만들었나</h2>
+
+<p>기관 공지 하나만 보고 쓰지 않았다. 앞산은 남구 문화관광 누리집, 남구 언론브리핑, 지역 신문 두 곳, 축제 정보 정리 페이지를 겹쳐 봤다. 분천은 봉화축제관광재단 축제소개와 봉화군 보도자료를 받아 쓴 통신사·경제지 다섯 곳을 대조했고, 구미과학관은 구미시 공지와 통합예약 상세, 전국과학관 안내를 함께 봤다. 여러 곳에서 반복되는 날짜·대상·신청 방법만 확정으로 남겼다.</p>
+
+<p>자료가 갈린 항목은 본문에 차이를 그대로 적었다. 앞산 공연 시각은 공식 누리집에 없고 정리 페이지에만 숫자가 있어 확인 포인트로 뺐다. 신암2동 가습기는 지역 매체와 정리 사이트의 대상 연령·마감일이 서로 달라 둘 다 적었다. 수성못 드론 시각은 “미발표”라고 쓴 기사도 있었지만, 재단 페이지에 24일 19시 30분·25일 19시로 적혀 있어 그쪽을 기준으로 삼았다. 분천의 1월 휴무일도 공식 공지와 정리 사이트가 달라 확인 항목으로 남겼다.</p>
+
+<p>비용은 무료와 미확인을 나눠 적었다. 공지에 금액이 없으면 무료로 바꾸지 않았고, 기관 안내에 무료라고 적힌 곳만 무료로 썼다. 한줄평과 순위는 우리 집 6살 기준으로 시간·정원·체력·결과물·이동과 비용을 따져 매긴 판단이다.</p>
+
+<h2>출처</h2>
+
+<p class="cl-src">2026 앞산 크리스마스 축제 — <a href="https://nam.daegu.kr/tour/index.do?menu_id=00205041" rel="noopener" target="_blank">대구 남구 문화관광 ‘앞산 크리스마스 축제’</a> · <a href="https://nam.daegu.kr/index.do?bbsAttrbCode=BBSA01&amp;bbsId=BBSMSTR_000000000216&amp;bbsTyCode=BBST03&amp;menu_id=00000854&amp;nttId=193627" rel="noopener" target="_blank">남구 언론브리핑 ‘2026 앞산 겨울정원 개장’(겨울정원 기간·점등식)</a> · <a href="https://www.culturegb.com/news/view.php?idx=2735" rel="noopener" target="_blank">컬처GB신문(운영 시간·산타 선물 배송 인원)</a> · <a href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=04877366645679176" rel="noopener" target="_blank">이데일리</a> · <a href="https://www.kukinews.com/article/view/kuk202612160165" rel="noopener" target="_blank">쿠키뉴스</a> · <a href="https://modufest.com/festivals/f994/program" rel="noopener" target="_blank">모두의 축제 프로그램(공연 회차 시각 — 확인 필요)</a></p>
+<p class="cl-src">2026~2027 분천산타마을 크리스마스 특별행사 — <a href="https://bhftf.or.kr/bbs/content.php?co_id=bhf3_m1" rel="noopener" target="_blank">봉화축제관광재단 축제소개</a> · <a href="https://www.news1.kr/local/daegu-gyeongbuk/6386962" rel="noopener" target="_blank">뉴스1(시설 요금·산타 운영일)</a> · <a href="https://www.newsis.com/view/NISX20261215_0003908888" rel="noopener" target="_blank">뉴시스(스탬프투어·공연)</a> · <a href="https://www.edaily.co.kr/News/Read?newsId=02984806645678848" rel="noopener" target="_blank">이데일리</a> · <a href="https://sports.donga.com/region/article/all/20261215/135201464/1" rel="noopener" target="_blank">스포츠동아(스튜디오 시간·촬영료·점심시간)</a> · <a href="https://www.mt.co.kr/policy/2026/12/15/2026121516374023620" rel="noopener" target="_blank">머니투데이</a></p>
+<p class="cl-src">2026 인동도서관에 찾아온 크리스마스 — <a href="https://www.gumi.go.kr/portal/board/post/view.do?bcIdx=211&amp;idx=845108&amp;mid=0504020000" rel="noopener" target="_blank">구미시 보도자료</a> · <a href="https://www.gumi.go.kr/well/bbs/view.do?bbsSn=2155&amp;key=2505131356982" rel="noopener" target="_blank">구미 복지로 행사 안내</a> · <a href="http://www.ynenews.kr/news/articleView.html?idxno=86170" rel="noopener" target="_blank">영남경제(오전 10시·2층 강의실1·재료비 범위)</a> · <a href="https://www.kyongbuk.co.kr/news/articleView.html?idxno=4092637" rel="noopener" target="_blank">경북일보</a></p>
+<p class="cl-src">신암2동 작은도서관 크리스마스 가습기 만들기 — <a href="https://daeguzine.com/6676" rel="noopener" target="_blank">대구진 ‘신암2동 성탄 가습기 교실’</a> · <a href="https://library.daegu.go.kr/donggu/html.do?menu_idx=51" rel="noopener" target="_blank">대구동구도서관 작은도서관 이용시간·휴관일</a> · <a href="https://ibol.kr/w/%EB%8C%80%EA%B5%AC-%EB%8F%99%EA%B5%AC" rel="noopener" target="_blank">아이볼 대구 동구(대상·접수 마감 표기 — 자료 갈림)</a></p>
+<p class="cl-src">제8회 수성빛예술제 — <a href="https://sslaf.kr/page/program01.html" rel="noopener" target="_blank">수성빛예술제 드론아트쇼(24일 19:30·25일 19:00·수상무대)</a> · <a href="https://www.suseong.kr/tour/index.do?menu_id=00041710" rel="noopener" target="_blank">수성구 문화관광 행사개요</a> · <a href="https://korean.visitkorea.or.kr/kfes/detail/fstvlDetail.do?fstvlCntntsId=10dc8d4b-e6ce-46c8-8778-bf6f579ac953" rel="noopener" target="_blank">한국관광공사 축제 안내(무료·문의)</a> · <a href="https://www.eanews.kr/news/1080721" rel="noopener" target="_blank">얼리어답터뉴스(점등 17~22시·드론 400대)</a></p>
+<p class="cl-src">구미과학관 ‘산타가 된 과학관’ — <a href="https://www.gumi.go.kr/well/bbs/view.do?bbsSn=2201&amp;key=2505131356765" rel="noopener" target="_blank">구미시 공지(기간·프로그램)</a> · <a href="http://www.gumi.go.kr/reservation/www/edu/program/detail.do?idx=123398&amp;key=208&amp;siteCode=GS" rel="noopener" target="_blank">구미시 통합예약 케이크 만들기 상세(접수 기간·정원·입장료)</a> · <a href="https://smart.science.go.kr/scienceMuseum/area/view.action?museum_id=MU0000000012" rel="noopener" target="_blank">전국과학관길라잡이(관람료·휴관일)</a> · <a href="https://gyeongbukzine.com/9481" rel="noopener" target="_blank">경북진 ‘과학관에 산타가 왔다’</a></p>
+
+<div class="cl-note">
+<p><strong>면책:</strong> 이 글의 정보는 2026년 12월 17일 공개 검색 및 기관 공식 안내 기준이며, 주최 측 사정에 따라 일정·대상·비용이 변경될 수 있습니다. 신청·방문 전 반드시 공식 페이지나 전화로 최종 확인하세요.</p>
+<p>▶ 이어서 보기: <a href="https://childlog.blogspot.com/2026/12/2026-12-8-6.html">2026년 12월 전국 영유아 체험 8선</a> · <a href="https://childlog.blogspot.com/2026/12/12-7.html">12월 중순부터 연말까지 아직 신청 가능한 전국 영유아 크리스마스 체험 7선</a> · <a href="https://childlog.blogspot.com/2026/12/12-6-6.html">서울형 키즈카페 지점별 12월 프로그램 비교</a> · <a href="https://childlog.blogspot.com/2026/12/6-6-12.html">무료로만 가는 크리스마스·연말 영유아 체험 6선</a> · <a href="https://childlog.blogspot.com/2026/12/6-6.html">6살이 좋아하는 만들기 체험만 모았다</a> · <a href="https://childlog.blogspot.com/2026/12/12-6.html">경기도 육아종합지원센터 12월 프로그램</a> · <a href="https://childlog.blogspot.com/2026/12/6-12-6.html">전국 도서관 크리스마스 프로그램 모음</a> · <a href="https://childlog.blogspot.com/2026/12/12-6-6-12-2427.html">12월 마지막 주 연말 영유아 체험 6곳</a> · <a href="https://childlog.blogspot.com/2026/12/6-6-12-1323.html">예약 없이 당일 현장으로 가는 체험 6곳</a> · <a href="https://childlog.blogspot.com/2026/12/2027-1-6-6.html">2027년 1월 겨울방학 영유아 체험 미리보기</a> · <a href="https://childlog.blogspot.com/2026/12/6-12-1927-6.html">부산·경남 영유아 체험 모음</a> · <a href="https://childlog.blogspot.com/2026/12/6-12-1927-6_0108850212.html">충청·대전 영유아 체험 모음</a> · <a href="https://childlog.blogspot.com/2026/12/6-12-1827-6.html">호남·광주·전북 영유아 체험 모음</a> (이 글은 14편입니다)</p>
+</div>

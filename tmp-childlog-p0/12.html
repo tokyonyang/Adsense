@@ -1,0 +1,515 @@
+<style>
+body, .post-body, .post-body p, .post-body li, .post-body td, .post-body th,
+.post-body h2, .post-body h3, .post-body div, .post-body span,
+.sidebar-container, .widget, .blog-name {
+font-family: 'Pretendard', 'Pretendard Variable', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+.post-body, .post-body p, .post-body li, .post-body td, .post-body th,
+.post-body h2, .post-body h3, .post-body div {
+word-break: keep-all;
+overflow-wrap: break-word;
+}
+body.item-view .page_body .centered { max-width: 1060px; }
+body.item-view .blog-posts .post-outer-container {
+box-sizing: border-box;
+max-width: 966px;
+margin-left: auto;
+margin-right: auto;
+padding: 38px 48px 44px;
+}
+.post-body { font-size: 16.5px; line-height: 1.85; color: #25303c; }
+.post-body p { margin: 0 0 1.3em; }
+.post-body h2 {
+display: block;
+font-size: 1.3em;
+font-weight: 800;
+line-height: 1.45;
+color: #0f172a;
+letter-spacing: -0.01em;
+margin: 2.5em 0 0.85em;
+padding: 2px 0 2px 14px;
+border-left: 5px solid #2563eb;
+}
+.post-body h2:first-child { margin-top: 0; }
+.post-body h3 {
+font-size: 1.07em;
+font-weight: 700;
+color: #1e293b;
+margin: 1.9em 0 0.6em;
+padding-bottom: 6px;
+border-bottom: 1px solid #e8eef5;
+}
+.post-body strong { color: #111827; font-weight: 700; }
+.post-body a { color: #1d4ed8; text-decoration: none; border-bottom: 1px solid #cddcfa; }.post-body a:hover { border-bottom-color: #1d4ed8; }
+.cl-lead {
+background: #f8fafc;
+border: 1px solid #e6edf5;
+border-radius: 14px;
+padding: 18px 22px;
+margin: 0 0 1.7em;
+}
+.cl-lead p { margin: 0 0 0.75em; }
+.cl-lead p:last-child { margin: 0; }
+.cl-summary {
+background: #fffbeb;
+border: 1px solid #fde68a;
+border-left: 4px solid #d97706;
+border-radius: 12px;
+padding: 16px 20px 14px;
+margin: 0 0 2.2em;
+}
+.cl-summary .cl-summary-t {
+display: block;
+font-weight: 800;
+color: #b45309;
+font-size: 0.92em;
+letter-spacing: 0.02em;
+margin-bottom: 8px;
+}
+.cl-summary ul { margin: 0; padding-left: 1.15em; }
+.cl-summary li { margin: 3px 0; }
+.cl-info {
+background: #f8fafc;
+border: 1px solid #e2e8f0;
+border-radius: 14px;
+padding: 4px 18px;
+margin: 14px 0 24px;
+}
+.cl-info-row {
+display: flex;
+align-items: flex-start;
+gap: 12px;
+padding: 9px 0;
+border-top: 1px dashed #e2e8f0;
+line-height: 1.7;
+}
+.cl-info-row:first-child { border-top: 0; }
+.cl-info-k {
+flex: 0 0 72px;
+color: #64748b;
+font-weight: 700;
+font-size: 0.9em;
+padding-top: 1px;
+}
+.cl-info-v { flex: 1 1 auto; min-width: 0; }
+.cl-tip {
+background: #fff7ed;
+border: 1px solid #fed7aa;
+border-left: 4px solid #d97706;
+border-radius: 12px;
+padding: 14px 18px;
+margin: 18px 0 24px;
+}
+.cl-tip .cl-tip-t {
+display: block;
+font-weight: 800;
+color: #b45309;
+font-size: 0.92em;
+margin-bottom: 6px;
+}
+.cl-tip p { margin: 0 0 0.5em; }.cl-tip p:last-child { margin: 0; }
+.cl-review {
+background: #f2f7ff;
+border: 1px solid #d8e6ff;
+border-left: 4px solid #2563eb;
+border-radius: 12px;
+padding: 14px 18px;
+margin: 18px 0 34px;
+}
+.cl-review .cl-review-t {
+display: block;
+font-weight: 800;
+color: #1d4ed8;
+font-size: 0.92em;
+margin-bottom: 4px;
+}
+.cl-review p { margin: 0; }
+.cl-table-wrap {
+overflow-x: auto;
+-webkit-overflow-scrolling: touch;
+margin: 6px 0 28px;
+border: 1px solid #e2e8f0;
+border-radius: 14px;
+background: #ffffff;
+}
+.post-body .cl-table-wrap table {
+width: 100%;
+min-width: 780px;
+border-collapse: collapse;
+margin: 0;
+font-size: 14.5px;
+line-height: 1.62;
+}
+.post-body table th {
+background: #f8fafc;
+color: #334155;
+font-weight: 700;
+text-align: left;
+padding: 11px 12px;
+border-bottom: 2px solid #e2e8f0;
+border-right: 1px solid #eef2f7;
+vertical-align: middle;
+white-space: nowrap;
+}
+.post-body table td {
+padding: 11px 12px;
+border-top: 1px solid #eef2f7;
+border-right: 1px solid #eef2f7;
+vertical-align: top;
+}
+.post-body table th:last-child,
+.post-body table td:last-child { border-right: 0; }
+.post-body table tbody tr:nth-child(even) { background: #fcfdff; }
+.cl-checklist { list-style: none; margin: 0 0 28px; padding: 0; }
+.cl-checklist li {
+position: relative;
+margin: 0;
+padding: 11px 0 11px 30px;
+border-bottom: 1px dashed #e8edf3;
+list-style: none;
+}
+.cl-checklist li:last-child { border-bottom: 0; }.cl-checklist li:before {
+content: "\2714";
+position: absolute;
+left: 2px;
+top: 12px;
+color: #2563eb;
+font-weight: 800;
+font-size: 0.92em;
+}
+.cl-faq { margin: 0 0 26px; }
+.cl-faq-q { font-weight: 800; color: #1e293b; margin: 20px 0 6px; }
+.cl-faq-q:first-child { margin-top: 0; }
+.cl-faq-q .q { color: #2563eb; margin-right: 6px; }
+.cl-faq-a { color: #475569; margin: 0; padding-left: 1.2em; }
+.cl-source-title { font-size: 1.02em; }
+.cl-src {
+font-size: 0.92em;
+color: #475569;
+line-height: 1.75;
+margin: 0 0 7px;
+padding-left: 1.1em;
+text-indent: -1.1em;
+}
+.cl-src a { word-break: break-all; }
+.cl-note {
+background: #f8fafc;
+border-radius: 12px;
+padding: 14px 18px;
+font-size: 0.9em;
+color: #64748b;
+line-height: 1.72;
+margin: 20px 0 0;
+}
+.cl-figure { margin: 0 0 30px; }
+.cl-figure img {
+display: block;
+width: 100%;
+height: auto;
+border-radius: 16px;
+box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+}
+.cl-figure figcaption {
+font-size: 0.86em;
+color: #94a3b8;
+line-height: 1.6;
+margin-top: 9px;
+text-align: center;
+}
+@media screen and (max-width: 800px) {
+body.item-view .page_body .centered { max-width: none; }
+body.item-view .blog-posts .post-outer-container { padding: 22px 18px 30px; max-width: none; }
+.post-body { font-size: 16px; line-height: 1.8; }
+.post-body h2 { font-size: 1.18em; margin: 2.2em 0 0.7em; padding-left: 11px; border-left-width: 4px; }.cl-info-row { display: block; padding: 10px 0; }
+.cl-info-k { display: block; flex: none; margin-bottom: 2px; }
+.cl-table-wrap { margin-left: -4px; margin-right: -4px; }
+.post-body .cl-table-wrap table { min-width: 660px; font-size: 13.5px; }
+.cl-figure img { border-radius: 12px; }
+}
+.cl-checklist li:before { content: '&#10003;'; }
+</style>
+<style>.cl-table-wrap th,.cl-table-wrap td{word-break:keep-all;}.cl-checklist li:before{content:"" !important;width:10px;height:5px;border-left:2.5px solid #2563eb;border-bottom:2.5px solid #2563eb;transform:rotate(-45deg);font-size:0;top:15px;left:2px;margin-top:1px;}.sidebar-container .widget.Profile,.sidebar_top .widget.Profile{display:none !important;}</style>
+<figure class="cl-figure"><img alt="눈 내리는 유럽풍 마을 광장에서 마술사가 무대에 서 있고, 산타 카트가 골목을 지나며, 크리스마스트리 앞에서 6살 아이와 부모가 함께 공연을 바라보는 모습을 그린 수채화 일러스트" src="https://cdn.jsdelivr.net/gh/tokyonyang/Adsense@main/blog-assets/childlog/childlog-12-hero.jpg" /><figcaption>충청에서 12월 19~27일에 열리는 체험 6곳을 6살 기준으로 정리했습니다. 12월 15일 오전 기준입니다. (이미지는 이해를 돕기 위한 일러스트입니다)</figcaption></figure>
+
+<div class="cl-lead">
+<p>충청에서 12월 19일 이후에 열리는 것만 모았다. 기준은 셋이다. 첫째, 12월 15일인 지금 날짜가 지나지 않았을 것. 둘째, 6살이 보호자와 함께 참여할 수 있을 것. 셋째, 예약이 필요한지 아닌지가 공지에 분명할 것. 크리스마스 주간은 신청이 끝난 곳이 많아서, 이번 글은 예약 없이 현장으로 가는 곳이 절반을 넘는다.</p>
+<p>이번 글에서 뺀 것도 있다. 천안어린이꿈누리터 크리스마스 기획행사(12월 25~27일)는 <a href="https://childlog.blogspot.com/2026/12/12-6-6-12-2427.html">8편</a>에서, 대전 가오도서관 책놀이·마음트리는 <a href="https://childlog.blogspot.com/2026/12/6-12-6.html">7편</a>에서 이미 다뤘다. 그래서 제목에 대전이 들어가 있어도 본문 6곳은 청주·아산·천안·충주로 채워졌다. 천안시립문학관 꼬마 산타 행사는 12월 12일이라 날짜가 지났다. 공식 예약·안내 페이지를 직접 대조해 아산시 보도자료, 청주시 보도자료, 기관 공지와 지역 신문을 겹쳐 봤고 여러 곳에서 반복되는 날짜·대상·신청 방법만 남겼다.</p>
+<p>이번 편에서 새로 확인된 것도 있다. 지난 정리에서는 비용과 회차 시간이 <strong>미확인</strong>으로 남아 있던 곳이 많은데, 이번에는 문의문화유산단지와 국립충주기상과학관의 관람료, 충남안전체험관의 무료 여부와 휴관일까지 기관 안내에서 확인했다. 확인된 숫자는 본문에 넣고, 확인이 안 되는 항목은 그대로 미확인으로 적었다.</p>
+
+<p>나는 동탄에서 6살을 키우며 충청·대전은 1~1.5시간 거리라 주말 반나절에 갈 수 있는지부터 봤다. 차 안에서 6살이 버틸 수 있는 거리인지도 같이 계산했다.</p></div>
+
+<div class="cl-summary">
+<span class="cl-summary-t">3줄 요약</span>
+<ul>
+<li><strong>같은 날 두 곳이 겹친다.</strong> 12월 19일 토요일에 청주 문의문화유산단지 동지팥티와 아산 지중해마을 축제가 함께 열린다. 청주 쪽은 6살 입장료가 없고 만들기도 무료라 3인 가족이 2,000원으로 끝난다.</li>
+<li><strong>예약 없이 가는 곳은 네 곳이다.</strong> 아산 축제, 청주열린도서관 상설 체험, 청주금빛도서관(인형 40명·영화 현장 40명), 충남안전체험관이다. 금빛 인형 만들기는 12월 20일 13시 시작 40명이라 12시 50분 도착이 기준이다.</li>
+<li><strong>크리스마스 당일(12월 25일)에 문을 여는 곳은 충남안전체험관과 국립충주기상과학관이다.</strong> 금빛도서관은 정기 휴관일이 매주 금요일이라 25일에는 산타 찾기를 할 수 없다.</li>
+</ul>
+</div>
+
+<h2>한눈에 보기 — 12월 15일 기준, 충청에서 아직 남은 것</h2>
+
+<div class="cl-table-wrap">
+<table>
+<thead><tr><th>어디</th><th>뭐 하는 데</th><th>언제</th><th>누구</th><th>돈</th><th>예약</th></tr></thead>
+<tbody>
+<tr><td>아산 지중해마을</td><td>크리스마스 축제 — 마술쇼·뮤지컬·산타 퍼레이드·마켓</td><td>축제 12/19 토 11:00~16:00, 트리숲 ~2027/1/31</td><td>연령 제한 안내 없음</td><td>트리숲 입장료 없음(축제 입장료 안내 없음), 주차 유료(최대 1만 원)</td><td>예약 안내 없음, 현장</td></tr>
+<tr><td>청주 문의문화유산단지</td><td>동지팥티 — 공연, 달력·버선 키링·팥주머니 만들기</td><td>12/19 토~12/20 일 10:00~16:00, 공연 12/19 11:00·14:00</td><td>연령 제한 안내 없음</td><td>프로그램 무료, 입장료 어른 1,000원·7세 미만 면제</td><td>한지등만 사전예약, 나머지 현장</td></tr>
+<tr><td>청주열린도서관</td><td>산타의 도서관 — 비밀서재 포토존, 편지 쓰기, 겨울 마켓</td><td>~12/20 일, 마켓 12/19~20 13:00~17:00</td><td>어린이·동반 가족</td><td>미확인(행사 공지에 금액 없음)</td><td>상설 체험 현장, 마켓 부스별 상이</td></tr>
+<tr><td>청주금빛도서관</td><td>메리북스마스 — 인형 만들기, 책 속 산타 찾기, 영화</td><td>인형 12/20 일 13:00~17:00, 산타 찾기 12/20~26, 영화 12/26 토 14:00</td><td>어린이·동반 가족</td><td>미확인(공지에 금액 없음)</td><td>인형 현장 선착순 40명, 영화 사전 80명</td></tr>
+<tr><td>충남안전체험관(천안)</td><td>메리 세이프 크리스마스 — 카드미션, 마술공연, 산타찐빵</td><td>12/15~31, 마술 12/25~26 11:00·14:30</td><td>방문객 누구나</td><td>관람료·주차비 없음</td><td>행사는 예약 없이, 체험은 사전예약제</td></tr>
+<tr><td>국립충주기상과학관</td><td>리틀 산타의 크리스마스 — 스노우볼·트리 만들기, 플리마켓</td><td>12/25 금 10:00~17:00</td><td>어린이·가족</td><td>관람료 어른 2,000원·6세 이하 면제</td><td>현장참여, 회차당 50명</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>먼저 알아둘 것 — 신청 방식이 세 갈래로 갈리고, 12월 25일은 닫는 곳이 있다</h2>
+
+<p>이번 6곳은 예약 방식이 세 갈래다. 아산 축제와 청주열린도서관 상설 체험은 예약 안내 자체가 없고, 청주금빛도서관과 국립충주기상과학관은 예약 없이 가지만 회차마다 인원이 정해져 있다. 문의문화유산단지는 한지등 만들기만 청주시 통합예약으로 받는다. 같은 ‘현장 참여’라도 인원이 걸린 곳은 시작 시간보다 먼저 도착해야 한다는 뜻이다.</p>
+
+<p>12월 25일 성탄절은 시설마다 다르게 움직인다. 청주금빛도서관은 정기 휴관일이 매주 금요일이라 25일이 쉬는 날이다. 충남안전체험관과 국립충주기상과학관은 월요일 휴관이라 25일(금)에 문을 연다. 문의문화유산단지도 월요일 휴관이므로 12월 21일·28일에 갈 계획이면 일정을 다시 짜야 한다.</p>
+
+<p>비용은 ‘무료’와 ‘미확인’을 구분해서 읽어야 한다. 아산 트리숲, 문의문화유산단지 프로그램, 충남안전체험관 관람료는 안내에 무료 또는 금액 없음이 적혀 있어 무료로 확정했다. 반대로 청주 도서관 두 곳은 행사 공지에 금액이 없어 미확인으로 남겼다. 도서관 프로그램이 유료였다는 안내를 찾지 못했지만, 없는 것을 무료라고 바꿔 적지는 않았다.</p>
+
+<p>청주 세 곳은 19~20일 주말에 몰려 있다. 19일 오전에 문의문화유산단지를 보고 오후에 청주열린도서관 마켓(13~17시)으로 이동하면 하루에 두 곳을 볼 수 있고, 20일에는 금빛도서관 인형 만들기(13시)에 맞추면 된다. 세 곳이 모두 청주 안이라 이동 부담이 아산이나 충주보다 적다.</p>
+
+<h2>1. 아산 지중해마을 — 축제는 12월 19일 하루, 트리숲은 1월 말까지다</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v">2026년 12월 19일(토) <strong>11:00~16:00</strong> · 트리숲·포토존 12월 12일~2027년 1월 31일(12월 12일 기준 점등 18:00)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">아산시 탕정면 지중해마을 화합의 광장 · 탕정면로8번길 55-7</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">연령 제한 안내 없음, 가족 누구나</span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v">트리숲·포토존 입장료 없음(무료) · 축제는 입장료 안내 없음, 마켓·먹거리 별도 · 주차는 공영주차장, 30분 무료, 1시간까지 10분당 200원, 1시간 초과 10분당 300원, 하루 최대 10,000원</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v">사전예약 안내 없음, 현장 참여</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">아산시 문화예술과 예술공연팀 <strong>041-540-2922</strong></span></div>
+</div>
+
+<p>축제 이름은 ‘2026 지중해마을 크리스마스 축제 — SANTA WASSUP(산타 와썹)’이고, 하루 일정이 30분 간격으로 붙어 있다. 마술쇼가 11시와 14시, 뮤지컬이 11시 30분과 14시 30분, 산타 퍼레이드가 12시와 15시다. 11시에 도착하면 마술쇼를 보고, 30분 뒤 뮤지컬로 자리를 옮기고, 12시 퍼레이드까지 한 시간 반에 끝낼 수 있다.</p>
+
+<p>트리숲과 포토존은 축제 당일이 아니라 12월 12일부터 1월 31일까지 따로 운영되고, 입장료가 없다. 올해는 지난해보다 트리를 두 배 가까이 늘려 설치했다고 아산시가 안내했다. 공연을 포기하고 사진만 원하는 집이라면 19일 사람이 몰리는 날을 피해 1월 초에 가도 같은 트리를 볼 수 있다.</p>
+
+<p>빨간색이나 초록색 소품을 걸치고 가면 산타가 선물을 준다. 목도리 하나만 챙겨도 아이 몫 선물이 하나 생기는 셈인데, 준비 수량은 공지에 없어서 오후에 도착하면 남아 있을지는 알 수 없다.</p>
+
+<div class="cl-tip">
+<span class="cl-tip-t">확인 포인트 — 광장 이름이 두 가지로 적혀 있다</span>
+<p>아산시 보도자료와 포스터는 장소를 <strong>화합의 광장</strong>으로 적었고, 관광 달력 안내문에는 <strong>평화의 광장</strong>으로 적혀 있다. 같은 지중해마을 안이라 걸어서 옮겨 다닐 수 있는 거리지만, 처음 가는 집은 내비게이션에서 두 이름이 다르게 보일 수 있으니 도착하면 안내판을 먼저 보는 편이 낫다.</p>
+<p>축제 당일 주차 혼잡과 우천 시 공연 진행 여부는 공지에 없다. 주차 요금은 공영주차장 기준으로 안내돼 있어 하루 최대 1만 원까지 나올 수 있다.</p>
+</div>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>11시 마술쇼부터 12시 퍼레이드까지 세 개가 한 시간에 붙어 있어서 6살이 오전 한 타임으로 끝낼 수 있고, 결과물은 트리 앞에서 찍은 사진으로 남는다. 다만 전부 야외라 12월 중순 바람이 부는 날이면 공연 30분을 서서 보기 어렵고, 주차비가 최대 1만 원까지 나와 마켓에서 쓸 돈과 따로 계산해야 한다.</p>
+</div>
+
+<h2>2. 청주 문의문화유산단지 동지팥티 — 6살 입장료가 없고 만들기는 무료다</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v">2026년 12월 19일(토)~20일(일) <strong>10:00~16:00</strong> · 창작 공연 ‘팥죽 쑤는 날’ 12월 19일 <strong>11:00·14:00</strong> (2회)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">청주시 상당구 문의면 대청호반로 721, 문의문화유산단지</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">연령 제한 안내 없음, 가족 누구나</span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v">행사 프로그램 <strong>무료</strong> · 단지 입장료 어른 1,000원, 청소년·군인 800원, 어린이(7~13세) 500원, <strong>7세 미만 면제</strong> · 청주시민 50% 할인(신분증 확인)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v">한지등 만들기만 청주시 통합예약 사전예약(12월 14일 10:00부터) · 동지 달력·버선 키링·팥주머니·소원 나무는 현장 자유 참여</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">청주시 문화유산과 <strong>043-201-4256</strong> · 단지 관리사무소 <strong>043-201-0915</strong></span></div>
+</div>
+
+<p>크리스마스가 아니라 동지 행사라는 점이 이번 6곳에서 제일 다르다. 프로그램은 동지 달력(동지책력) 만들기, 버선 키링 만들기, 팥주머니 만들기, 한지등 만들기, 소원 나무에 소망 적기, 양갱 나눔으로 짜여 있다. 달력은 2027년 것이라 집에 가져오면 새해 한 해를 쓰는 물건이 된다.</p>
+
+<p>입장료를 계산하면 3인 가족 기준 2,000원이다. 어른 두 명이 각 1,000원이고, 6살은 7세 미만이라 면제된다. 만들기 세 가지가 모두 무료라서 결과물 세 개를 2,000원에 들고 나오는 셈이고, 이번 글에서 결과물 대비 돈이 제일 적게 드는 곳이다.</p>
+
+<p>공연 ‘팥죽 쑤는 날’은 19일에만 11시와 14시 두 번 한다. 20일 일요일에는 체험만 남으니, 공연까지 보려면 토요일 11시나 14시에 맞춰야 한다. 단지 자체는 동절기 기준 09:00~17:00에 열고 매주 월요일 쉬는데, 19·20일은 주말이라 행사 시간(10~16시) 안에 들어간다.</p>
+
+<div class="cl-tip">
+<span class="cl-tip-t">확인 포인트 — 한지등 잔여석과 문의 번호가 갈린다</span>
+<p>한지등 만들기는 12월 14일 10시에 사전예약이 열렸고, 회차별로 온라인과 현장 자리가 나뉜다고 안내돼 있다. 지금 남은 자리는 청주시 통합예약 페이지에 들어가야 보이므로, 이 글에서는 잔여석을 단정하지 않았다.</p>
+<p>문의 번호는 보도자료에 문화유산과 043-201-4256, 단지 안내에는 관리사무소 043-201-0915로 적혀 있다. 행사 당일 운영 상황은 현장을 지키는 관리사무소 쪽이 빠르다.</p>
+</div>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>6살 입장료가 없고 만들기 세 개가 무료라 3인 기준 2,000원으로 결과물 세 개를 들고 나오고, 달력은 2027년 것이라 크리스마스 장식보다 오래 남는다. 다만 공연이 19일에만 두 번이라 20일에 가면 만들기만 하고 오는 일정이 되고, 10시부터 16시까지 여섯 시간이라 낮잠 시간을 피해 11시나 14시 공연에 맞추는 편이 낫다.</p>
+</div>
+
+<h2>3. 청주열린도서관 산타의 도서관 — 마켓은 12월 19~20일 오후뿐이다</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v">2026년 12월 1일~<strong>20일</strong> · 핸드메이드 겨울 마켓 12월 19일~20일 <strong>13:00~17:00</strong> · 도서관 운영 10:00~20:00</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">청주시 청원구 상당로 314 문화제조창 본관 5층 · 마켓은 건물 안 키즈카페 앞</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">어린이·동반 가족</span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v">미확인(행사 공지에 금액 없음 · 도서관 시설 이용료를 따로 받지 않는다는 시설 안내만 있음)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v">포토존·산타 우체통·소감 남기기는 기간 내 상설 현장 체험 · 마켓 공예 체험은 부스별 상이 · 마술쇼 날짜 미확인</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">청주열린도서관 043-241-0651 (시설 안내자료 기준)</span></div>
+</div>
+
+<p>상설로 도는 건 세 가지다. 산타의 오두막 서재를 재현한 ‘산타의 비밀서재’ 포토존, 산타에게 편지를 넣는 우체통, 방문 소감을 포스트잇에 남기는 공간이다. 셋 다 예약 없이 기간 내내 열려 있어서, 아이가 사람 많은 자리를 싫어하면 평일 낮에 들르는 편이 낫다.</p>
+
+<p>날짜가 정해진 건 마지막 주말 마켓뿐이다. 19일과 20일 13시부터 17시까지 키즈카페 앞에서 청주 공예인 부스가 열리고, 부스마다 공예 체험을 따로 운영한다. 행사 자체가 20일에 끝나므로, 이 주말을 놓치면 포토존도 함께 사라진다.</p>
+
+<p>드론 배송 체험(12월 12~13일)과 미디어 체험 ‘산타의 마법 스튜디오’(12월 12일)는 이미 지났다. 이번 주말에 남은 건 마켓과 상설 체험뿐이라, 아이가 몸으로 노는 체험을 기대했다면 다른 곳을 보는 편이 맞다. 도서관이 문화제조창 본관 5층이고 마켓도 같은 건물 안이라, 비가 오는 날에도 이동이 끊기지 않는다.</p>
+
+<div class="cl-tip">
+<span class="cl-tip-t">확인 포인트 — 마술쇼 날짜와 마켓 체험비가 공지에 없다</span>
+<p>프로그램 목록에는 ‘크리스마스 마술쇼’가 들어 있는데, 날짜와 시간은 적혀 있지 않고 공식 홈페이지나 SNS에서 확인하라는 안내만 붙어 있다. 12월 15일 기준으로 확인된 날짜가 없어서 이 글에서는 시간표에 넣지 않았다.</p>
+<p>마켓 공예 체험비도 부스마다 달라 공지에 금액이 없다. 6살이 할 수 있는 부스가 있는지도 현장에서 봐야 한다.</p>
+</div>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>마켓이 19~20일 오후 두 시간만 열려서 그 주말 13시에 맞춰 가야 하고, 그 뒤로는 상설 포토존만 남는다. 편지 쓰기와 포토존은 예약 없이 바로 되지만 6살 손에 남는 결과물은 사진과 부스에서 산 물건 정도이고, 공예 부스 체험비는 현장에서 따로 확인해야 한다. 도서관과 마켓이 같은 건물 안이라 이동 시간이 들지 않는 점이 이곳의 몫이다.</p>
+</div>
+
+<figure class="cl-figure"><img alt="도서관 어린이 서가 옆에서 6살 아이와 엄마가 그림책을 함께 펼쳐 보고, 옆 낮은 탁자에는 만드는 중인 양말 인형과 스노우볼이 놓인 모습을 그린 수채화 일러스트" src="https://cdn.jsdelivr.net/gh/tokyonyang/Adsense@main/blog-assets/childlog/childlog-12-mid.jpg" /><figcaption>청주 도서관 두 곳은 12월 20일까지 포토존과 만들기·영화 프로그램을 이어간다. 스노우볼·트리 만들기는 같은 주 크리스마스 당일 충주기상과학관에서 한다. (일러스트)</figcaption></figure>
+
+<h2>4. 청주금빛도서관 메리북스마스 — 인형 만들기는 12월 20일 13시, 40명이다</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v">포토존 12월 1일~31일 · 책 속 산타를 찾아라 12월 20일~26일(평일 09:00~18:00, 일요일 13:00부터, <strong>12월 25일 금요일 휴관</strong>) · 인형 만들기 12월 20일 <strong>13:00~17:00</strong> · 영화 12월 26일 14:00~15:20</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">청주시 상당구 호미로 272, 1층 어린이자료실·로비·공연장</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">어린이·동반 가족</span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v">미확인(공지에 금액 없음)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v">인형 만들기 현장 선착순 <strong>40명</strong>(키트 40개) · 산타 찾기 현장 접수, 상품 80개 선착순 · 영화 120명(사전 80명 12월 7일 10:00부터 홈페이지, 현장 40명)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">청주금빛도서관 <strong>043-201-4135</strong></span></div>
+</div>
+
+<p>인형 만들기는 ‘책에서 온 크리스마스 친구들’이라는 이름으로 12월 20일 13시부터 17시까지 1층 로비에서 한다. 현장 선착순 40명이고 키트도 40개만 준비되며, 만드는 데 10~30분이 걸린다. 13시에 맞춰 12시 50분쯤 도착하는 계획이 맞다.</p>
+
+<p>산타 찾기는 12월 20일부터 26일까지 어린이자료실에서 열리고, 상품은 선착순 80개다. 상품이 떨어져도 프로그램은 26일까지 계속한다고 공지에 적혀 있다. 아이가 상품보다 책장을 뒤지는 놀이 자체를 즐긴다면 늦게 가도 일정이 성립한다.</p>
+
+<p>영화는 12월 26일 14시부터 80분간 ‘패트와 매트 우당탕탕 크리스마스’를 상영한다. 정원은 120명이고 사전 80명은 12월 7일 10시부터 홈페이지에서, 현장 40명은 당일 받는다. 6살이 80분을 앉아 있을 수 있는 날인지가 이 영화를 넣을지 정하는 기준이 된다.</p>
+
+<div class="cl-tip">
+<span class="cl-tip-t">확인 포인트 — 휴관일이 금요일이라 12월 25일은 쉬는 날이다</span>
+<p>금빛도서관 정기 휴관일은 매주 금요일이고, 공지에도 ‘금요일 휴관일 제외: 12월 25일(금)’이라고 적혀 있다. 크리스마스 당일에 산타 찾기를 하러 가면 문이 닫혀 있다는 뜻이다.</p>
+<p>20일 일요일은 프로그램 준비 때문에 13시부터 시작하고, 26일 토요일은 정상 운영이다. 사전 접수한 영화를 못 볼 상황이면 노쇼를 남기지 말고 미리 취소하는 편이 낫다.</p>
+</div>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>20일 13시에 인형 키트 40개가 한꺼번에 풀려서 12시 50분 도착이 기준이고, 만든 양말 인형은 집에 남는 결과물이 된다. 산타 찾기는 서가를 뒤지는 방식이라 6살 혼자보다 보호자가 같이 책장을 넘겨야 하고, 영화는 80분이라 낮잠을 거른 날에는 무리다. 실내라 날씨와 상관없이 갈 수 있는 점이 이곳의 강점이다.</p>
+</div>
+
+<h2>5. 충남안전체험관 메리 세이프 크리스마스 — 관람료가 없고, 마술은 25~26일이다</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v">2026년 12월 15일~31일(카드미션·행운권 상시) · 크리스마스 마법극장 <strong>12월 25일~26일 11:00·14:30</strong>(회당 30분) · 산타찐빵 12월 25일~27일 · 관람 09:30~17:00</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">천안시 동남구 태조산길 267-17, 충남안전체험관</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">방문객 누구나(체험 프로그램은 연령 제한 별도)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v"><strong>관람료·주차비 없음</strong>(공식 관람안내)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v">크리스마스 행사는 <strong>별도 예약 없이 참여</strong> · 체험관 체험 프로그램은 인터넷 사전예약제, 현장 접수는 사전예약 인원의 공석이 있을 때만</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">충남안전체험관 <strong>041-590-6300</strong></span></div>
+</div>
+
+<p>행사 기간 내내 도는 건 두 가지다. 체험관에 붙은 QR코드로 접속해 숨은 안전용품을 찾고 안전퀴즈를 푸는 카드미션, 선물 꾸러미 속 행운권을 찾는 이벤트다. 둘 다 상시라서 방문 시간에 맞춰 아무 때나 할 수 있고, 카드미션 참여자에게는 선물 꾸러미가 나간다.</p>
+
+<p>날짜를 골라야 하는 건 마술공연이다. 25일과 26일 이틀간 오전 11시와 오후 2시 30분, 회당 30분씩 두 번 하고 어린이 관람객에게 풍선아트를 준다. 6살이 앉아 있는 시간이 30분이라 미술관이나 공연장 프로그램보다 부담이 적다.</p>
+
+<p>SNS에 방문 인증을 하면 찐빵 교환 쿠폰을 주는 이벤트는 25일부터 27일까지다. 아이 간식 하나가 공짜로 생기는 셈인데, 인증은 보호자 휴대전화로 해야 하니 배터리를 미리 채워 두는 편이 낫다.</p>
+
+<p>관람 시간은 09:30~17:00이고 매주 월요일 문을 닫는다. 12월 21일과 28일이 월요일이라 그 두 날은 휴관이고, 25일(금)은 정상 운영이다. 안전체험관 본래 체험 프로그램은 크리스마스 행사와 따로 돌아가므로, 안전체험까지 하려면 홈페이지 사전예약이 먼저다.</p>
+
+<div class="cl-tip">
+<span class="cl-tip-t">확인 포인트 — 행사는 예약 없이, 체험은 예약이 따로다</span>
+<p>크리스마스 이벤트(마술·찐빵·카드미션)는 방문객 누구나 별도 예약 없이 참여한다. 반대로 안전체험관의 체험 프로그램은 인터넷 사전예약제로 운영되고, 현장 접수는 사전예약 인원의 공석이 있을 때만 받는다.</p>
+<p>체험은 시작 10분이 지나면 입장이 제한되고, 한 회차 인원이 5명 미만이면 당일 운영이 조정될 수 있다고 안내돼 있다. 마술만 볼 생각이면 예약 없이 가도 되지만, 아이가 소방 체험까지 원하면 예약이 먼저다.</p>
+</div>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>관람료와 주차비가 없어서 3인 기준으로 드는 돈은 천안까지 오가는 기름값뿐이고, 마술이 30분이라 6살이 앉아 보기에 알맞다. 11시 회차에 맞추면 풍선아트까지 받고 오전에 끝낼 수 있지만, 카드미션은 QR로 접속해 안전퀴즈를 풀어야 해서 6살 혼자는 어렵고 부모가 같이 눌러야 한다. 12월 21일·28일은 월요일 휴관이라 그 두 날은 피해야 한다.</p>
+</div>
+
+<h2>6. 국립충주기상과학관 리틀 산타의 크리스마스 — 12월 25일 하루, 회차마다 50명이다</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v">2026년 12월 25일(금) <strong>10:00~17:00</strong> · 스노우볼 10·11·13·14·15·16시, 트리 10·11·12·14·15·16시, 사이언스 공연 13·15시, 영상 11·14시, 산타 포토 11:00~17:00</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">충주시 번영대로 270-10 · 1층 로비·영상관·북카페, 2층 다목적체험실·안내데스크</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">어린이·가족 · 플리마켓 판매자는 판매할 물건이 있는 가족(어린이 보호자 동반)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v">관람료 어른 2,000원, 청소년·어린이(7~18세) 1,000원, <strong>6세 이하 면제</strong> · 체험 재료비 미확인</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v">포토 이벤트·플리마켓 구경·스노우볼·트리·공연·영상은 현장(스노우볼·트리 <strong>회차당 50명</strong>, 산타가 만들기와 레이싱 회차당 10명, Re:Toy 선착순 50명) · 플리마켓 판매자만 12월 8일 10:00~<strong>12월 22일 17:00</strong> 네이버폼, 오전·오후 따로</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">국립충주기상과학관 043-901-7060 · 전시행사팀 043-901-7066</span></div>
+</div>
+
+<p>하루에 여덟 가지가 겹쳐 있다. 1층 구름만들기 옆에서 스노우볼 만들기(10·11·13·14·15·16시, 회차당 50명), 2층 다목적체험실 옆에서 반짝 트리 만들기(10·11·12·14·15·16시, 회차당 50명)를 하고, 점심시간이 서로 엇갈려 있다. 사이언스 공연은 13시와 15시, 크리스마스 영상은 11시와 14시, 산타 포토 이벤트는 11시부터 17시까지 2층 입구에서 한다.</p>
+
+<p>10시 스노우볼 회차가 50명 현장접수라 9시 50분 도착이 기준이다. 스노우볼과 트리를 둘 다 만들면 10시부터 12시까지 두 시간이 꽉 차고, 그다음 13시 공연을 보고 나오는 동선이 된다. 스노우볼은 집에 가져와 겨울 내내 책상에 두는 물건이라 결과물이 분명하다.</p>
+
+<p>‘Re:Toy 고장난 장난감 자원순환’은 50cm 이하 플라스틱 장난감을 1인 3개까지 맡기는 프로그램으로, 선착순 50명이다. 집에서 안 쓰는 장난감을 챙겨 가면 아이가 직접 버리는 경험을 하게 되는데, 이것도 하루 일정에 넣으면 짐이 하나 늘어난다.</p>
+
+<p>입장료는 어른 2,000원, 6세 이하 면제라 3인 가족이 4,000원이다. 이번 글에서 관람료가 확인된 두 곳 중 하나이고, 무료인 충남안전체험관과 비교하면 이동 거리가 길어질수록 이 4,000원보다 기름값이 더 붙는다.</p>
+
+<div class="cl-tip">
+<span class="cl-tip-t">확인 포인트 — 재료비와 회차 마감 방식이 공지에 없다</span>
+<p>스노우볼·트리 만들기의 재료비가 공지에 없어서 무료라고 단정하지 않았다. 회차당 50명은 현장접수 방식이라 그 회차가 차면 한 시간 뒤 회차를 기다려야 한다. 회차 시간표는 전시행사팀(043-901-7066)에 전화하면 당일 상황을 확인할 수 있다.</p>
+<p>플리마켓 판매자 신청은 12월 22일 17시에 닫히고, 오전(10~13시)과 오후(14~17시) 신청서가 따로다. 물건을 팔 계획이 아니라면 구경은 현장참여로 예약이 필요 없다.</p>
+</div>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>10시 스노우볼 회차가 50명이라 9시 50분에 도착하는 계획이 맞고, 만든 스노우볼은 집에 가져와 겨울 내내 남는다. 6살이 관람료 면제라 어른 두 명 4,000원이면 되지만 충주까지 왕복 이동이 붙고, 스노우볼과 트리를 둘 다 하면 10시부터 12시까지 세 시간 가까이 앉아서 만들게 되어 점심은 밖에서 먹는 동선이 된다.</p>
+</div>
+
+<h2>우리 집 기준으로 고르면</h2>
+
+<p>6살, 주말에 갈 수 있는 부모, 예약 경쟁에 지친 집이라면 순서는 이렇다.</p>
+
+<ol>
+<li><strong>청주 문의문화유산단지 동지팥티 12/19~20</strong> — 6살 입장료가 없고 만들기 세 개가 무료라 3인 기준 2,000원이다. 19일 공연(11시·14시)까지 보면 결과물과 볼거리를 한 번에 챙긴다.</li>
+<li><strong>청주금빛도서관 메리북스마스 12/20</strong> — 13시 인형 만들기 40명, 키트 40개다. 실내이고 결과물이 남으며, 영화는 26일로 날짜가 따로다.</li>
+<li><strong>충남안전체험관 12/25~26</strong> — 관람료가 없고 마술이 30분이다. 예약 없이 갈 수 있어 크리스마스 당일 일정이 비는 집이 움직이기 쉽다.</li>
+<li><strong>국립충주기상과학관 12/25</strong> — 어른 4,000원, 10시 스노우볼 50명. 충주까지 이동이 붙지만 당일 행사 밀도가 가장 높다.</li>
+<li><strong>아산 지중해마을 12/19</strong> — 오전에 공연 세 개가 몰려 있어 반나절로 끝난다. 야외이고 주차비가 최대 1만 원까지 나온다.</li>
+<li><strong>청주열린도서관 12/20 마감</strong> — 이번 주말 오후 마켓이 마지막이다. 다른 일정과 겹치면 순위에서 밀리지만, 청주에 있다면 들를 만하다.</li>
+</ol>
+
+<p>19일에 한 곳, 20일에 한 곳으로 나누면 청주 안에서 두 곳을 하루씩 볼 수 있다. 19일 오전 문의문화유산단지에서 만들기를 하고 오후에 청주열린도서관 마켓으로 넘어간 뒤, 20일 13시 금빛도서관 인형 만들기로 마무리하는 순서다.</p>
+
+<h2>신청 전에 체크할 것</h2>
+
+<ul class="cl-checklist">
+<li>문의문화유산단지 한지등은 12월 14일 10시에 열린 사전예약이다. 잔여석은 청주시 통합예약에서 직접 확인해야 한다.</li>
+<li>문의문화유산단지 입장료는 어른 1,000원, 7세 미만 면제다. 청주시민이면 신분증을 챙겨 50% 할인을 받는다.</li>
+<li>문의문화유산단지 공연은 12월 19일 11시·14시 두 번뿐이다. 20일에는 만들기만 한다.</li>
+<li>금빛도서관 인형 만들기는 12월 20일 13시 시작, 키트 40개다. 12시 50분 도착을 기준으로 잡는다.</li>
+<li>금빛도서관 영화는 12월 26일 14시, 사전 80명은 12월 7일 10시부터 홈페이지에서 받고 현장은 40명이다.</li>
+<li>금빛도서관은 정기 휴관일이 매주 금요일이다. 12월 25일에는 산타 찾기를 할 수 없다.</li>
+<li>충남안전체험관은 매주 월요일 휴관이라 12월 21일·28일은 문을 닫는다. 마술은 25·26일 11시·14시 30분이다.</li>
+<li>충남안전체험관 체험 프로그램은 인터넷 사전예약제다. 크리스마스 행사만 예약 없이 참여한다.</li>
+<li>충주기상과학관 스노우볼·트리는 회차당 50명 현장접수다. 10시 회차를 노리면 9시 50분 도착이다.</li>
+<li>충주기상과학관 플리마켓 판매자 신청은 12월 22일 17시에 닫힌다. 오전·오후 신청서가 따로다.</li>
+</ul>
+
+<h2>자주 묻는 질문</h2>
+
+<div class="cl-faq">
+<p class="cl-faq-q"><span class="q">Q.</span>천안어린이꿈누리터와 대전 가오도서관은 왜 없나요?</p>
+<p class="cl-faq-a">꿈누리터 크리스마스 기획행사(12월 25~27일)는 <a href="https://childlog.blogspot.com/2026/12/12-6-6-12-2427.html">8편 연말 영유아 체험 글</a>에서, 대전 가오도서관 책놀이와 마음트리는 <a href="https://childlog.blogspot.com/2026/12/6-12-6.html">7편 도서관 프로그램 글</a>에서 이미 다뤘다. 같은 프로그램을 지역 글에서 반복하지 않으려고 이번에는 뺐다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>예약 없이 갈 수 있는 곳은 어디인가요?</p>
+<p class="cl-faq-a">아산 지중해마을 축제, 청주열린도서관 상설 체험, 충남안전체험관 크리스마스 행사는 예약 안내 없이 현장 참여다. 청주금빛도서관은 예약 없이 가지만 인형 만들기 40명과 영화 현장 40명이 선착순이고, 문의문화유산단지는 한지등만 사전예약이다. 충주기상과학관도 현장참여지만 스노우볼·트리가 회차당 50명이다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>크리스마스 당일(12월 25일)에 문을 여는 곳은 어디인가요?</p>
+<p class="cl-faq-a">충남안전체험관(관람 09:30~17:00, 마술 11시·14시 30분)과 국립충주기상과학관(10:00~17:00)이 25일에 연다. 반대로 청주금빛도서관은 정기 휴관일이 매주 금요일이라 25일이 쉬는 날이고, 문의문화유산단지는 월요일 휴관이라 21일·28일이 닫힌다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>3인 가족 기준으로 돈은 얼마나 드나요?</p>
+<p class="cl-faq-a">문의문화유산단지는 어른 2,000원에 6살이 면제라 만들기까지 2,000원이다. 국립충주기상과학관은 어른 4,000원에 6살 면제이고, 충남안전체험관은 관람료와 주차비가 없어 기름값만 든다. 아산은 트리숲 입장료가 없고 축제도 입장료 안내가 없지만, 주차비가 최대 1만 원까지 나올 수 있다. 청주 도서관 두 곳은 행사 공지에 금액이 없어 미확인으로 뒀다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>어떤 기준으로 골랐나요?</p>
+<p class="cl-faq-a">동탄에서 충청·대전까지 1~1.5시간 거리라 주말 반나절에 다녀올 수 있는지부터 봤다. 12월 15일 기준 날짜가 지나지 않았는지, 6살이 보호자와 함께 참여할 수 있는지, 예약이 필요한지 아닌지가 공지에 분명한지를 기준으로 골랐다. 아산시·청주시 보도자료와 기관 공지, 지역 신문을 겹쳐 확인했다.</p>
+</div>
+
+<h2>이 글은 어떻게 만들었나</h2>
+
+<p>기관 공지 하나만 보고 쓰지 않았다. 같은 행사에 대해 아산시 보도자료와 충남진, 지역 신문, 청주시 보도자료, 청주시립도서관 공지, 충청남도 안전체험관 관람안내, 국립충주기상과학관 행사 공지를 각각 3개 이상 겹쳐서 봤다. 여러 곳에서 반복되는 날짜·대상·신청 방법만 확정 정보로 남기고, 한 곳에서만 나오는 내용은 확인 포인트로 분리했다.</p>
+
+<p>비용은 무료와 미확인을 나눠 적었다. 공지에 금액이 없으면 무료로 바꾸지 않고 미확인으로 남겼고, 기관 관람안내에 무료라고 적힌 곳만 무료로 썼다. 문의문화유산단지와 국립충주기상과학관처럼 관람료 표가 공개된 곳은 연령별 요금을 그대로 옮겼다.</p>
+
+<p>한줄평은 우리 집 6살 기준으로 공지에 적힌 시간·정원·결과물을 따져 매긴 판단이다. 다른 집 아이와는 다를 수 있다.</p>
+
+<h2>출처</h2>
+
+<p class="cl-src">아산 지중해마을 크리스마스 축제 — <a href="https://asanplay.kr/bbs/board.php?bo_table=tangjeong1&amp;wr_id=15" rel="noopener" target="_blank">아산시 보도 ‘2026 지중해마을 크리스마스 축제 개최’</a> · <a href="https://chungnamzine.com/13714" rel="noopener" target="_blank">충남진 ‘산타가 온 아산 골목’</a> · <a href="https://chungnamzine.com/13804" rel="noopener" target="_blank">충남진 ‘아산에 빛나는 성탄마을’(트리숲·주차)</a> · <a href="https://asanwhat.kr/content/program/tour-event-2026071313534342594" rel="noopener" target="_blank">아산 문화관광 행사 안내</a></p>
+<p class="cl-src">청주 문의문화유산단지 동지팥티 — <a href="https://www.inews365.com/news/article.html?no=947843" rel="noopener" target="_blank">충북일보</a> · <a href="https://www.jbnews.com/news/articleView.html?idxno=1518306" rel="noopener" target="_blank">중부매일</a> · <a href="https://www.ggilbo.com/news/articleView.html?idxno=1199273" rel="noopener" target="_blank">금강일보</a> · <a href="https://www.cheongju.go.kr/sangdang/contents.do?key=17112" rel="noopener" target="_blank">청주시 상당구청 문의문화유산단지 관람안내(관람료·휴무)</a></p>
+<p class="cl-src">청주열린도서관 산타의 도서관 — <a href="https://chungbukzine.com/6549" rel="noopener" target="_blank">충북진 ‘청주 도서관의 성탄선물’</a> · <a href="https://www.gukjenews.com/news/articleView.html?idxno=3759300" rel="noopener" target="_blank">국제뉴스</a> · <a href="https://www.dynews.co.kr/news/articleView.html?idxno=873565" rel="noopener" target="_blank">동양일보</a> · <a href="https://www.viva100.com/article/20261122500464" rel="noopener" target="_blank">브릿지경제</a></p>
+<p class="cl-src">청주금빛도서관 메리북스마스 — <a href="https://library.cheongju.go.kr/lib/front/index.php?bb_code=703h0eo0kpb41ce&amp;bvLib=23&amp;g_page=community&amp;m_page=community01&amp;page=1&amp;sc=TOL&amp;view=read&amp;wd=2" rel="noopener" target="_blank">청주시립도서관 공지 ‘메리 북스마스 프로그램 운영 안내’</a> · <a href="https://chungbukzine.com/6549" rel="noopener" target="_blank">충북진</a> · <a href="https://chungbukzine.com/6480" rel="noopener" target="_blank">충북진 ‘책장 사이 열린 성탄마을’</a></p>
+<p class="cl-src">충남안전체험관 메리 세이프 크리스마스 — <a href="https://www.ajunews.com/view/20261213132015172" rel="noopener" target="_blank">아주경제</a> · <a href="https://www.kmib.co.kr/article/20261213500139" rel="noopener" target="_blank">국민일보</a> · <a href="https://www.ccdailynews.com/news/articleView.html?idxno=2456242" rel="noopener" target="_blank">충청일보</a> · <a href="https://safe.cn119.go.kr/kor/reserv/guide.do" rel="noopener" target="_blank">충청남도 안전체험관 이용안내(관람료·휴관·예약)</a></p>
+<p class="cl-src">국립충주기상과학관 리틀 산타의 크리스마스 — <a href="https://science.kma.go.kr/chungju/info/event_view?sel_search=&amp;txt_search=&amp;wm_id=878" rel="noopener" target="_blank">공식 행사 공지(프로그램 시간표)</a> · <a href="https://science.kma.go.kr/chungju/info/event_view?wm_id=876&amp;sel_search=&amp;txt_search=" rel="noopener" target="_blank">꼬마 산타 플리마켓 판매자 모집 공지</a> · <a href="https://scicenter.or.kr/bbs/board.php?bo_table=member_news&amp;page=2&amp;wr_id=16565" rel="noopener" target="_blank">한국과학관협회 회원기관 소식</a> · <a href="https://science.kma.go.kr/chungju/company/visitor" rel="noopener" target="_blank">관람안내(관람료·운영시간)</a></p>
+
+<div class="cl-note">
+<p><strong>면책:</strong> 이 글의 정보는 2026년 12월 15일 공개 검색 및 기관 공식 안내 기준이며, 주최 측 사정에 따라 일정·대상·비용이 변경될 수 있습니다. 신청·방문 전 반드시 공식 페이지나 전화로 최종 확인하세요.</p>
+<p>▶ 이어서 보기: <a href="https://childlog.blogspot.com/2026/12/2026-12-8-6.html">2026년 12월 전국 영유아 체험 8선</a> · <a href="https://childlog.blogspot.com/2026/12/12-7.html">12월 중순부터 연말까지 아직 신청 가능한 전국 영유아 크리스마스 체험 7선</a> · <a href="https://childlog.blogspot.com/2026/12/12-6-6.html">서울형 키즈카페 지점별 12월 프로그램 비교</a> · <a href="https://childlog.blogspot.com/2026/12/6-6-12.html">무료로만 가는 크리스마스·연말 영유아 체험 6선</a> · <a href="https://childlog.blogspot.com/2026/12/6-6.html">6살이 좋아하는 만들기 체험만 모았다</a> · <a href="https://childlog.blogspot.com/2026/12/12-6.html">경기도 육아종합지원센터 12월 프로그램</a> · <a href="https://childlog.blogspot.com/2026/12/6-12-6.html">전국 도서관 크리스마스 프로그램 모음</a> · <a href="https://childlog.blogspot.com/2026/12/12-6-6-12-2427.html">12월 마지막 주 연말 영유아 체험 6곳</a> · <a href="https://childlog.blogspot.com/2026/12/6-6-12-1323.html">예약 없이 당일 현장으로 가는 체험 6곳</a> · <a href="https://childlog.blogspot.com/2026/12/2027-1-6-6.html">2027년 1월 겨울방학 영유아 체험 미리보기</a> · <a href="https://childlog.blogspot.com/2026/12/6-12-1927-6.html">부산·경남 영유아 체험 모음</a></p>
+</div>
