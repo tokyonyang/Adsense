@@ -1,0 +1,572 @@
+<style>
+body, .post-body, .post-body p, .post-body li, .post-body td, .post-body th,
+.post-body h2, .post-body h3, .post-body div, .post-body span,
+.sidebar-container, .widget, .blog-name {
+font-family: 'Pretendard', 'Pretendard Variable', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+.post-body, .post-body p, .post-body li, .post-body td, .post-body th,
+.post-body h2, .post-body h3, .post-body div {
+word-break: keep-all;
+overflow-wrap: break-word;
+}
+body.item-view .page_body .centered { max-width: 1060px; }
+body.item-view .blog-posts .post-outer-container {
+box-sizing: border-box;
+max-width: 966px;
+margin-left: auto;
+margin-right: auto;
+padding: 38px 48px 44px;
+}
+.post-body { font-size: 16.5px; line-height: 1.85; color: #25303c; }
+.post-body p { margin: 0 0 1.3em; }
+.post-body h2 {
+display: block;
+font-size: 1.3em;
+font-weight: 800;
+line-height: 1.45;
+color: #0f172a;
+letter-spacing: -0.01em;
+margin: 2.5em 0 0.85em;
+padding: 2px 0 2px 14px;
+border-left: 5px solid #2563eb;
+}
+.post-body h2:first-child { margin-top: 0; }
+.post-body h3 {
+font-size: 1.07em;
+font-weight: 700;
+color: #1e293b;
+margin: 1.9em 0 0.6em;
+padding-bottom: 6px;
+border-bottom: 1px solid #e8eef5;
+}
+.post-body strong { color: #111827; font-weight: 700; }
+.post-body a { color: #1d4ed8; text-decoration: none; border-bottom: 1px solid #cddcfa; }.post-body a:hover { border-bottom-color: #1d4ed8; }
+.cl-lead {
+background: #f8fafc;
+border: 1px solid #e6edf5;
+border-radius: 14px;
+padding: 18px 22px;
+margin: 0 0 1.7em;
+}
+.cl-lead p { margin: 0 0 0.75em; }
+.cl-lead p:last-child { margin: 0; }
+.cl-summary {
+background: #fffbeb;
+border: 1px solid #fde68a;
+border-left: 4px solid #d97706;
+border-radius: 12px;
+padding: 16px 20px 14px;
+margin: 0 0 2.2em;
+}
+.cl-summary .cl-summary-t {
+display: block;
+font-weight: 800;
+color: #b45309;
+font-size: 0.92em;
+letter-spacing: 0.02em;
+margin-bottom: 8px;
+}
+.cl-summary ul { margin: 0; padding-left: 1.15em; }
+.cl-summary li { margin: 3px 0; }
+.cl-info {
+background: #f8fafc;
+border: 1px solid #e2e8f0;
+border-radius: 14px;
+padding: 4px 18px;
+margin: 14px 0 24px;
+}
+.cl-info-row {
+display: flex;
+align-items: flex-start;
+gap: 12px;
+padding: 9px 0;
+border-top: 1px dashed #e2e8f0;
+line-height: 1.7;
+}
+.cl-info-row:first-child { border-top: 0; }
+.cl-info-k {
+flex: 0 0 72px;
+color: #64748b;
+font-weight: 700;
+font-size: 0.9em;
+padding-top: 1px;
+}
+.cl-info-v { flex: 1 1 auto; min-width: 0; }
+.cl-tip {
+background: #fff7ed;
+border: 1px solid #fed7aa;
+border-left: 4px solid #d97706;
+border-radius: 12px;
+padding: 14px 18px;
+margin: 18px 0 24px;
+}
+.cl-tip .cl-tip-t {
+display: block;
+font-weight: 800;
+color: #b45309;
+font-size: 0.92em;
+margin-bottom: 6px;
+}
+.cl-tip p { margin: 0 0 0.5em; }.cl-tip p:last-child { margin: 0; }
+.cl-review {
+background: #f2f7ff;
+border: 1px solid #d8e6ff;
+border-left: 4px solid #2563eb;
+border-radius: 12px;
+padding: 14px 18px;
+margin: 18px 0 34px;
+}
+.cl-review .cl-review-t {
+display: block;
+font-weight: 800;
+color: #1d4ed8;
+font-size: 0.92em;
+margin-bottom: 4px;
+}
+.cl-review p { margin: 0; }
+.cl-table-wrap {
+overflow-x: auto;
+-webkit-overflow-scrolling: touch;
+margin: 6px 0 28px;
+border: 1px solid #e2e8f0;
+border-radius: 14px;
+background: #ffffff;
+}
+.post-body .cl-table-wrap table {
+width: 100%;
+min-width: 780px;
+border-collapse: collapse;
+margin: 0;
+font-size: 14.5px;
+line-height: 1.62;
+}
+.post-body table th {
+background: #f8fafc;
+color: #334155;
+font-weight: 700;
+text-align: left;
+padding: 11px 12px;
+border-bottom: 2px solid #e2e8f0;
+border-right: 1px solid #eef2f7;
+vertical-align: middle;
+white-space: nowrap;
+}
+.post-body table td {
+padding: 11px 12px;
+border-top: 1px solid #eef2f7;
+border-right: 1px solid #eef2f7;
+vertical-align: top;
+}
+.post-body table th:last-child,
+.post-body table td:last-child { border-right: 0; }
+.post-body table tbody tr:nth-child(even) { background: #fcfdff; }
+.cl-checklist { list-style: none; margin: 0 0 28px; padding: 0; }
+.cl-checklist li {
+position: relative;
+margin: 0;
+padding: 11px 0 11px 30px;
+border-bottom: 1px dashed #e8edf3;
+list-style: none;
+}
+.cl-checklist li:last-child { border-bottom: 0; }.cl-checklist li:before {
+content: "\2714";
+position: absolute;
+left: 2px;
+top: 12px;
+color: #2563eb;
+font-weight: 800;
+font-size: 0.92em;
+}
+.cl-faq { margin: 0 0 26px; }
+.cl-faq-q { font-weight: 800; color: #1e293b; margin: 20px 0 6px; }
+.cl-faq-q:first-child { margin-top: 0; }
+.cl-faq-q .q { color: #2563eb; margin-right: 6px; }
+.cl-faq-a { color: #475569; margin: 0; padding-left: 1.2em; }
+.cl-source-title { font-size: 1.02em; }
+.cl-src {
+font-size: 0.92em;
+color: #475569;
+line-height: 1.75;
+margin: 0 0 7px;
+padding-left: 1.1em;
+text-indent: -1.1em;
+}
+.cl-src a { word-break: break-all; }
+.cl-note {
+background: #f8fafc;
+border-radius: 12px;
+padding: 14px 18px;
+font-size: 0.9em;
+color: #64748b;
+line-height: 1.72;
+margin: 20px 0 0;
+}
+.cl-figure { margin: 0 0 30px; }
+.cl-figure img {
+display: block;
+width: 100%;
+height: auto;
+border-radius: 16px;
+box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+}
+.cl-figure figcaption {
+font-size: 0.86em;
+color: #94a3b8;
+line-height: 1.6;
+margin-top: 9px;
+text-align: center;
+}
+@media screen and (max-width: 800px) {
+body.item-view .page_body .centered { max-width: none; }
+body.item-view .blog-posts .post-outer-container { padding: 22px 18px 30px; max-width: none; }
+.post-body { font-size: 16px; line-height: 1.8; }
+.post-body h2 { font-size: 1.18em; margin: 2.2em 0 0.7em; padding-left: 11px; border-left-width: 4px; }.cl-info-row { display: block; padding: 10px 0; }
+.cl-info-k { display: block; flex: none; margin-bottom: 2px; }
+.cl-table-wrap { margin-left: -4px; margin-right: -4px; }
+.post-body .cl-table-wrap table { min-width: 660px; font-size: 13.5px; }
+.cl-figure img { border-radius: 12px; }
+}
+.cl-checklist li:before { content: '&#10003;'; }
+</style>
+<style>.cl-table-wrap th,.cl-table-wrap td{word-break:keep-all;}.cl-checklist li:before{content:"" !important;width:10px;height:5px;border-left:2.5px solid #2563eb;border-bottom:2.5px solid #2563eb;transform:rotate(-45deg);font-size:0;top:15px;left:2px;margin-top:1px;}.sidebar-container .widget.Profile,.sidebar_top .widget.Profile{display:none !important;}</style>
+<figure class="cl-figure"><img alt="눈 내린 화천천 얼음낚시터에서 아빠와 6살 여자아이가 얼음 구멍에 낚싯대를 드리우고 산천어를 잡은 수채화 일러스트. 뒤로 선등거리 등불과 얼음성이 보인다" src="https://cdn.jsdelivr.net/gh/tokyonyang/Adsense@childlog-hwacheon-2027/blog-assets/childlog/hwacheon-2027/hero.jpg"><figcaption>화천천 얼음낚시터는 1월 9일(토) 문을 연다. 미취학 아동은 보호자와 함께면 무료다. (이미지는 이해를 돕기 위한 일러스트입니다)</figcaption></figure>
+
+<div class="cl-lead">
+<p>겨울방학에 아이와 강원까지 하루 나들이를 잡으려면 먼저 갈 것이 정해져야 한다. 화천 산천어축제는 여섯 살에게 무엇이 공짜이고, 무엇을 직접 타고, 무엇은 나이&#183;키에서 막히는지가 시설마다 다르다. 이 글은 6살 부모 눈으로 세 가지를 가른 정리다. 첫째, 6살이 표를 사야 하는지. 둘째, 예매를 잡아야 하는지. 셋째, 6살이 실제로 탈 수 있는 것과 못 타는 것이 무엇인지다.</p>
+<p>12월 31일(목) 오후 3시가 첫 관문이었다. 2027 얼음나라 화천 산천어축제(2027년 1월 9일 토요일~31일 일요일, 23일간)의 예약접수 얼음낚시 온라인 예매가 12월 31일 15시부터 우리은행 투더문(2TM) 홈페이지와 앱에서 열렸다. 축제장인 화천천 일원에서는 본행사보다 먼저 12월 26일(토) 선등거리와 세계 최대 실내얼음조각광장이 문을 열었다. 다만 올겨울 이상고온과 겨울비로 화천천 결빙이 늦어져, 12월 21일 공식 공지는 기상 및 결빙 여건에 따라 축제 일정이 조정될 수 있다고 알렸다. 예매 전에는 공식 누리집 공지사항에서 예매 시각이나 개막 일정이 바뀌지 않았는지 한 번 더 확인하는 게 맞다. 1월 1일 기준으로 축제 일정 변경 공지는 새로 올라오지 않았다.</p>
+<p>지난 글 <a href="https://childlog.blogspot.com/2026/12/hwarangdae-sled-2026-2027.html">27편 &#12300;화랑대 철도공원 썰매장&#12301;</a>과 <a href="https://childlog.blogspot.com/2026/12/6-6_01441544692.html">28편 &#12300;겨울 눈썰매장 6곳&#12301;</a>은 서울&#183;수도권 썰매장이었다. 이번 글은 강원 화천 축제 하나를 하루 동선 단위로 깊게 다룬다. 평창 송어축제, 홍천 꽁꽁축제 등 다른 강원 겨울축제는 이번 글에서 뺐다.</p>
+</div>
+
+<div class="cl-summary">
+<span class="cl-summary-t">3줄 요약</span>
+<ul>
+<li><strong>예약 얼음낚시 표는 12월 31일(목) 오후 3시, 우리은행 2TM에서 열렸다.</strong> 축제는 2027년 1월 9일(토)~31일(일) 23일간이다. 미취학 아동은 예매하지 않아도 되고, 보호자와 함께 가면 무료다.</li>
+<li><strong>6살은 얼음낚시&#183;실내얼음조각광장이 무료다.</strong> 초등학생 미만은 보호자 동반 시 무료이고 상품권은 나오지 않는다. 어른은 얼음낚시 25,000원(15,000원 환급, 실부담 10,000원)&#183;우대 20,000원, 실내얼음조각광장 15,000원(10,000원 환급)&#183;우대 12,000원이다.</li>
+<li><strong>6살이 타는 것과 못 타는 것은 나이&#183;키에서 갈린다.</strong> 눈썰매(튜브, 보호자 동반 탑승 불가)&#183;얼음썰매&#183;피겨스케이트(7세 미만 보호자 동반 시 가능)&#183;스노우 펀파크(무료)는 되고, 맨손잡기는 14세 이상만, 봅슬레이는 키 130cm 미만 불가다.</li>
+</ul>
+</div>
+
+<h2>한눈에 보기 &#8212; 6살이 뭘 할 수 있고, 얼마를 내는지</h2>
+
+<p>시설별로 운영 시간과 6살 기준, 요금, 예약 방법이 어떻게 다른지 먼저 펼쳐 놓는다. 모든 수치는 2026년 12월 31일 공식 누리집과 공지 기준이다.</p>
+
+<div class="cl-table-wrap">
+<table>
+<thead><tr><th>어디</th><th>뭐 하는 데</th><th>언제</th><th>6살 기준</th><th>돈</th><th>예약</th></tr></thead>
+<tbody>
+<tr><td>예약 얼음낚시<br>(상류)</td><td>얼음구멍 낚시, 유료 1인 4마리</td><td>평일 09:00~18:00<br>주말 08:30~18:00</td><td>미취학 무료<br>(보호자 동반)</td><td>일반 25,000원<br>우대 20,000원<br>(15,000원 환급)</td><td>12/31 15:00<br>2TM 예매</td></tr>
+<tr><td>현장 얼음낚시<br>(하류)</td><td>같음</td><td>평일 09:00~18:00<br>주말 08:30~18:00</td><td>미취학 무료<br>(보호자 동반)</td><td>같음</td><td>당일 현장<br>선착순</td></tr>
+<tr><td>실내얼음조각광장</td><td>얼음조각 30종&#183;대형 미끄럼틀&#183;이글루</td><td>12/26~2/9<br>09:00~21:00</td><td>미취학 무료</td><td>일반 15,000원<br>우대 12,000원<br>(10,000원 환급)</td><td>없음<br>(현장)</td></tr>
+<tr><td>눈썰매</td><td>40m 눈&#183;100m 아이스 슬로프 튜브</td><td>09:00~18:00<br>(접수 09:00~17:00)</td><td>전용 튜브 1대, 보호자 동반 탑승 불가</td><td>5,000원<br>(3,000원 환급)<br>평일 3회&#183;주말 2회</td><td>없음<br>(현장)</td></tr>
+<tr><td>세계얼음썰매</td><td>얼음 위 썰매 60분</td><td>09:00~18:00<br>(접수 09:00~17:00)</td><td>1인용~가족용</td><td>5,000~10,000원<br>(3,000~5,000원 환급)</td><td>없음<br>(현장)</td></tr>
+<tr><td>피겨스케이트</td><td>3,200&#13217; 빙판 60분</td><td>09:00~18:00<br>(접수 09:00~17:00)</td><td>7세 미만 보호자 동반 시 가능</td><td>5,000원<br>(3,000원 환급)</td><td>없음<br>(현장)</td></tr>
+<tr><td>맨손잡기</td><td>맨손으로 산천어 잡기</td><td>10:00~16:00 매시</td><td>14세 이상만</td><td>일반 25,000원<br>우대 20,000원<br>(15,000원 환급)</td><td>현장&#183;<br>20분 전 마감</td></tr>
+<tr><td>스노우 펀파크</td><td>눈사람&#183;미니 이글루 만들기</td><td>09:00~18:00</td><td>누구나</td><td>무료</td><td>없음<br>(자율)</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>먼저 알아둘 것 &#8212; 기간&#183;요금 개편&#183;결빙 변수</h2>
+
+<p>2027 얼음나라 화천 산천어축제는 2027년 1월 9일(토)부터 31일(일)까지 23일간, 강원특별자치도 화천군 화천읍 화천천 일원(산천어길 137)에서 열린다. 화천군이 주최하고 재단법인 나라가 주관한다. 축제장 입장 자체는 무료이고, 체험마다 따로 요금을 낸다. 선등거리와 세계 최대 실내얼음조각광장은 2026년 12월 26일(토)에 먼저 문을 열어 축제 전부터 볼 수 있다.</p>
+
+<p>올해 가장 큰 변화는 얼음낚시터 입장료다. 지난 시즌까지 10여 년간 15,000원이던 얼음낚시 체험료가 25,000원으로 오르고, 대신 돌려받는 농특산물 교환권과 화천사랑상품권이 5,000원에서 15,000원 상당으로 늘었다. 화천군은 환급액을 고려하면 관광객의 실질 부담은 예년과 같은 10,000원이라고 설명한다. 돌려받는 것은 현금이 아니라 화천에서 쓸 수 있는 상품권과 교환권이다. 공식 안내에는 농특산물 교환권(C)과 화천사랑상품권(H)을 날짜에 따라 번갈아 지급한다고 적혀 있고, 예시로는 오늘 농특산물 10,000원권+화천사랑상품권 5,000원권, 내일 농특산물 5,000원권+화천사랑상품권 10,000원권이 나와 있다.</p>
+
+<p>초등학생 미만(미취학)은 보호자와 함께 가면 얼음낚시와 실내얼음조각광장 입장이 무료다. 미취학 아동에게는 상품권과 교환권을 주지 않는다. 12월 21일 공지에는 &#8220;미취학 아동은 예매하지 않으셔도 됩니다&#8221;라고까지 적혀 있다. 우대 요금은 초등학생(2027년 1월 기준 재학생), 다자녀(미성년 자녀 2명 이상 가족 모두), 만 65세 이상, 장애인, 국가유공자와 배우자, 외국인, 병역의무 복무 군장병, 병역명문가에게 적용되는데, 확인용 증명서를 반드시 챙겨야 하고 우대 혜택을 중복 적용받을 수는 없다.</p>
+
+<div class="cl-tip">
+<span class="cl-tip-t">예매 전에 해 둘 것</span>
+<p>우리은행 투더문(2TM, 2tm.co.kr) 회원가입과 로그인을 미리 끝내 둔다. 가려는 날짜와 인원, 우대 대상 여부를 정해 두고, 우대라면 증명서를 챙긴다. 예매 직전에 축제 공식 누리집 공지사항을 한 번 더 열어 예매 시각이나 개막 일정이 바뀌지 않았는지 확인한다.</p>
+</div>
+
+<h2>1. 예약접수 얼음낚시 &#8212; 12월 31일 오후 3시, 우리은행 2TM에서 열렸다</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v">2027년 1월 9일(토)~31일(일) 상설. 평일 09:00~18:00(접수 08:30~17:00), 주말 08:30~18:00(접수 07:00~17:00)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">예약 낚시터 &#8212; 축제장 상류(배머리교 하단~배머리보). 최대 동시 수용 5,400명. 주말 2개소&#183;평일 1개소 운영</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">중등생 이상 유료, 초등학생 미만(미취학)은 보호자 동반 시 무료. 우대 대상은 증명서 지참</span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v">일반 25,000원, 우대 20,000원, 초등학생 미만 무료. 유료 체험객 1인당 농특산물 교환권+화천사랑상품권 15,000원 상당(격일 교차 지급)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v">2026년 12월 31일(목) 15:00부터 우리은행 2TM(2tm.co.kr) 홈페이지&#183;앱. 온라인 선예매 후 이용일 당일 예약접수처에서 본인 확인&#183;발권</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">재단법인 나라 1688-3005 / 2TM 고객센터 1544-1755(평일 10:00~19:00)</span></div>
+</div>
+
+<p>재단법인 나라는 12월 21일 공지 &#12300;2027 화천산천어축제 예약 얼음낚시 온라인 예매 일정 및 유의사항 안내&#12301;에서 예매가 12월 31일(목) 오후 3시부터 우리은행 투더문(2TM) 홈페이지와 앱에서 시작될 예정이라고 밝혔다. 예매 대상은 산천어 예약접수 얼음낚시 하나다. 2TM 오픈 소식에도 같은 날짜와 시각으로 상품이 올라와 있고, 31일 오전 기준으로 카드에 &#8220;오늘 15:00&#8221; 표시가 붙어 있다. 지난 시즌 예매처였던 NOL 인터파크가 아니니, 공지에 없는 사이트에서 결제하지 않는다.</p>
+
+<p>2TM 안내에 따르면 2TM 회원가입 후 이용일을 고르는 방식이고, 예매 기간에는 주말과 공휴일에도 24시간 예매할 수 있다. 표는 우편으로 오지 않는다. 이용 당일 예매자 본인이 예약접수처에서 예매 내역과 본인 확인을 거쳐 입장권을 받는다. 한 사람이 일행 몫까지 예매했다면 예매한 본인이 함께 가야 일행 표가 나온다. 예약되지 않은 잔여석은 당일 현장 접수로 판매한다.</p>
+
+<p>6살 기준으로 보면 예매할 표는 어른 몫뿐이다. 미취학 아동은 예매하지 않아도 되고 표값도 0원이다. 어른 둘이 일반 요금으로 예매하면 결제는 50,000원, 돌려받는 상품권&#183;교환권은 30,000원 상당이라 화천에서 다 쓰면 실부담은 20,000원이 된다. 결제 화면에서 미취학 아이를 굳이 넣지 않아도 되는지 한 번 확인하고, 아이 몫 산천어 반출은 유료입장객 기준이라 접수처에서 따로 물어보는 편이 안전하다.</p>
+
+<h3>확인 포인트 &#8212; 15시는 '예정', 1인당 매수와 취소 시각은 2TM 화면에서</h3>
+<p>12월 21일 공지에는 예매 일정이 시스템 준비 상황과 운영 여건에 따라 바뀔 수 있고, 바뀌면 공식 누리집에 다시 공지한다고 적혀 있다. 12월 29일 경제일보 보도는 화천군이 이사회를 거쳐 1월 9일 정상 개최 여부를 정하고, 얼음이 목표 두께에 못 미치면 개막을 일주일가량 늦추는 방안도 검토한다고 전했다. 그래서 오후 3시 전에 공지사항을 한 번 더 본다.</p>
+<p>한 사람이 살 수 있는 매수는 공식 공지에 없다. 12월 31일 라이프톡 보도와 일부 정리 글은 1인 6매로 전하지만, 공식 공지가 아니니 2TM 예매 화면에서 확인한다. 취소 규정은 2TM 안내에 &#8220;안내된 취소 마감시간까지는 수수료 없이 전액 환불, 마감 이후 취소 및 미방문 시 환불 불가&#8221;로만 적혀 있고 시각은 공지에 없다. 마감 시각과 날짜 변경 가능 여부도 예매 화면에서 확인해야 한다.</p>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>15시에 앉아서 2TM 회원가입부터 하면 날짜를 고르는 사이에 주말 오전이 먼저 빠진다. 미리 로그인해 두고, 주말 오전이 아니라면 평일 낮으로 잡는 편이 낫다. 6살은 표가 없으니 어른 둘 몫만 잡으면 되고, 아이 몫 산천어 반출은 유료입장객 4마리 기준에 미취학이 들어가는지 그 자리에서 물어봐야 한다.</p>
+</div>
+
+<h2>2. 현장접수 얼음낚시와 밤낚시 &#8212; 상류와 하류, 낮과 밤이 갈린다</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v">2027년 1월 9일(토)~31일(일) 상설. 평일 09:00~18:00(접수 08:30~17:00), 주말 08:30~18:00(접수 07:00~17:00)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">현장 낚시터 &#8212; 축제장 하류(제1터널~가동보), 최대 동시 8,000명. 밤낚시 &#8212; 제2현장접수 얼음낚시터, 최대 동시 1,900명</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">중등생 이상 유료, 초등학생 미만 무료(보호자 동반). 밤낚시는 당일 화천군 관내 숙박업소 이용 관광객과 일반 관광객</span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v">낮 현장낚시 25,000원&#183;우대 20,000원(교환권+상품권 15,000원 상당). 밤낚시 일반 25,000원&#183;우대 20,000원(화천사랑상품권 15,000원), 숙박영수증은 금액에 따라 이용권 1~3매(상품권 없음)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v">현장접수 선착순. 밤낚시 19:00~21:00(접수 18:30~20:00)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">재단법인 나라 1688-3005</span></div>
+</div>
+
+<p>예약 낚시터는 축제장 상류, 현장 낚시터는 하류에 따로 떨어져 있다. 체험료와 운영 시간은 같다. 주말에는 현장 낚시터 접수가 오전에 마감되는 경우가 많다고 공식 안내에 적혀 있어, 멀리서 출발하는 가족은 예약이 사실상 먼저다. 예약을 놓쳤다면 예약 낚시터에 남은 잔여석을 당일 현장에서 살 수 있다.</p>
+
+<p>밤낚시는 19:00~21:00, 접수는 18:30~20:00까지 제2현장접수 얼음낚시터에서 한다. 이용 대상은 이용일 당일에 화천군 관내 숙박업소를 이용하는 관광객과 일반 관광객이다. 일반 참가자는 25,000원(우대 20,000원)을 내고 화천사랑상품권 15,000원을 받는다. 미취학 아동은 무료이고 상품권은 나오지 않는다.</p>
+
+<p>화천군 밖에서 온 사람이 화천군 관내 등록 숙박업소를 이용하면 숙박 영수증 금액에 따라 얼음낚시 이용권을 받는다. 10만 원 미만 1매 이내, 10만 원 이상 15만 원 미만 2매 이내, 15만 원 이상 3매 이내다. 평일(월~금)에는 주간이나 야간 중 하나를 고르고, 주말(토&#183;일)에는 밤낚시에만 쓸 수 있다. 이 이용권에는 상품권이 붙지 않는다.</p>
+
+<h3>확인 포인트 &#8212; 밤낚시는 19시 시작이 공식, 18시로 적힌 목록도 있다</h3>
+<p>공식 밤낚시 페이지와 체험료 페이지는 19:00~21:00(접수 18:30~20:00)을 운영 시간으로 적는다. 다만 문화체육관광부 지역축제 목록에는 &#8220;밤낚시 18:00~21:00&#8221;으로, 12월 29일 일부 보도는 야간 낚시가 18시부터 21시까지 이어진다고 적었다. 더 구체적인 공식 페이지 시간을 기준으로 잡는다.</p>
+<p>밤낚시 일반 참가자에게는 상품권이 화천사랑상품권 15,000원으로만 나온다. 낮 얼음낚시의 농특산물 교환권+화천사랑상품권 혼합 지급과 다르다.</p>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>주말에 아이를 데리고 낮에 가려면 예약이 사실상 필수다. 현장 접수는 주말 오전에 마감되는 날이 많다고 공식 안내에 적혀 있어, 6살 아침잠을 깨워 7시부터 줄을 서는 하루가 될 수 있다. 밤낚시는 19시 시작이라 6살에게는 늦은 시간이니, 화천에서 숙박하는 날 저녁 선택지로만 본다.</p>
+</div>
+
+<h2>3. 실내얼음조각광장 &#8212; 12월 26일 이미 문을 열었다, 미취학은 무료</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v">2026년 12월 26일(토)~2027년 2월 9일(화). 축제 기간 09:00~21:00, 폐막 뒤(2월 1일~) 10:00~20:00</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">화천읍 하리 서화산 다목적광장(화천읍 상승로2길 25-10, 산천어시네마 옆). 1,700&#13217;(100m&#215;17m)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">중등생 이상 유료, 우대자 12,000원, 미취학 무료(보호자 동반)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v">일반 15,000원(화천사랑상품권 1만 원권 1매 제공), 우대 12,000원, 미취학 무료</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v">현장 구매(온라인 예매 없음). 12월 26일 개장식 뒤 당일 무료 운영</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">033-442-3654</span></div>
+</div>
+
+<p>하얼빈 빙등제와 자매결연을 맺은 중국 조각기술자 30여 명이 한 달 남짓 조각한 30여 종 작품이 들어선다. 오스트리아 글리에테, 파키스탄 바드샤히 모스크, 경복궁 향원정, 창덕궁 애련정 같은 세계 유명 건축물과 대형 미끄럼틀, 회전 눈썰매, 이글루 만들기 체험존, 키즈존, 포토존, 아이스호텔, 아이스바가 있다. 실내라 바람을 막아 주고, 축제 기간에는 밤 9시까지 연다.</p>
+
+<p>12월 26일 17시 30분 개장식(타빙식)이 열리고 개장식 이후 당일은 무료로 운영됐다. 본행사(1월 9일) 전부터 열려 있어 연말에 화천을 찾는 가족에게는 먼저 볼 거리다. 입장료는 얼음낚시와 비슷한 수준이라, 하루에 둘 다 넣으면 지출이 빠르게 오른다.</p>
+
+<h3>확인 포인트 &#8212; 입장료는 15,000원이 공식, 5,000원으로 적은 초기 안내와 다르다</h3>
+<p>12월 중순 일부 안내와 기사에서 실내얼음조각광장 입장료를 &#8220;5,000원(3,000원 환급)&#8221;으로 적은 곳이 있었다. 그러나 12월 31일 확인한 공식 체험료 페이지와 실내얼음조각광장 페이지는 중등생 이상 15,000원에 화천사랑상품권 1만 원권 1매, 우대 12,000원, 미취학 무료로 적는다. 공식 기준을 따랐다.</p>
+<p>선등거리 운영기간도 페이지마다 다르다. 선등거리 페이지는 2026년 12월 26일~2027년 1월 31일, 축제개요 페이지는 선등거리와 실내얼음조각광장을 2026년 12월 26일~2027년 2월 9일(이후 별도 운영 예정)로 적는다. 2월 초에 갈 계획이면 공지로 확인해야 한다.</p>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>실내라 6살이 추위에 덜 노출되고, 대형 미끄럼틀과 이글루 체험존, 키즈존이 있어 아이가 머물 시간이 길다. 다만 어른 둘에 30,000원(상품권 20,000원)이 붙어 얼음낚시와 합치면 하루 지출이 금방 올라간다. 미취학은 무료라 아이 표값이 0원이라는 점이 크고, 어른이 이 비싼 표를 낼 가치가 있느냐로 결정하게 된다.</p>
+</div>
+
+<figure class="cl-figure"><img alt="실내얼음조각광장에서 6살 여자아이가 핑크색 코트를 입고 얼음 미끄럼틀을 타며 웃고, 부모가 박수를 치는 수채화 일러스트. 뒤로 얼음성과 얼음 산천어 조형물이 보인다" src="https://cdn.jsdelivr.net/gh/tokyonyang/Adsense@childlog-hwacheon-2027/blog-assets/childlog/hwacheon-2027/mid.jpg"><figcaption>실내얼음조각광장은 12월 26일 먼저 문을 열었다. 미취학은 무료지만 어른은 15,000원에 10,000원을 상품권으로 돌려받는다. (이미지는 이해를 돕기 위한 일러스트입니다)</figcaption></figure>
+
+<h2>4. 눈썰매&#183;얼음썰매 &#8212; 6살이 혼자 타야 하는 튜브썰매</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v">축제기간(1월 9일~31일) 상설 09:00~18:00(접수 09:00~17:00)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">눈썰매 &#8212; 출렁다리 상류(매표소 눈썰매장 옆). 얼음썰매 &#8212; 얼음썰매 광장(얼곰이성 앞)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">눈썰매는 전용 튜브 1대, 보호자 동반 탑승 불가. 얼음썰매는 1인용&#183;1~2인용&#183;3~4인용</span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v">눈썰매 5,000원(화천사랑상품권 3,000원), 평일 3회&#183;주말 2회. 얼음썰매 1인용 5,000원(3,000원), 1~2인용&#183;3~4인용 10,000원(5,000원), 대여 1시간</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v">현장 매표. 얼음썰매는 썰매 반납 때 상품권으로 교환(발급 당일 대여표만)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">재단법인 나라 1688-3005</span></div>
+</div>
+
+<p>눈썰매는 40m 눈슬로프와 100m 아이스 슬로프를 전용 튜브썰매로 내려오는 시설이다. 접수한 뒤 받은 튜브 한 대로 정해진 횟수만큼 타고, 평일은 3회, 주말은 2회다. 다른 썰매는 쓸 수 없다. 얼음썰매는 얼곰이성 앞 얼음썰매 광장에서 빌리는 썰매로, 1인용(얼곰이 얼음썰매, 동물 썰매) 5,000원, 1~2인용(북극썰매, 2인승, 자동차) 10,000원, 3~4인용 가족썰매 10,000원이다. 대여 시간은 1시간이고 반납하면서 상품권을 받는다.</p>
+
+<h3>확인 포인트 &#8212; 눈썰매 나이&#183;키 기준이 공식 안내에 없다</h3>
+<p>공식 눈썰매 페이지에는 &#8220;전용 튜브썰매 이용(보호자 동반 탑승 불가) / 기타 썰매 사용 불가&#8221;만 있고 연령이나 키 제한이 없다. 6살이 혼자 튜브에 타 내려와야 하는 구조라는 뜻이라, 키가 작거나 겁이 많은 아이는 현장 안전요원에게 기준을 한 번 확인해야 한다.</p>
+<p>얼음썰매 3~4인용 가족썰매는 10,000원에 5,000원을 상품권으로 돌려받아, 4인 가족이 한 번에 타기 좋다. 1인용 5,000원은 60분 대여라 아이가 지겨워하기 전에 다른 것과 번갈아 타면 된다.</p>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>40m 눈슬로프와 100m 아이스 슬로프에 5,000원은 값이 착하다. 문제는 6살이 혼자 타야 한다는 점이라, 부모가 아래에서 받을 준비를 하고 서 있어야 한다. 얼음썰매 1인용 5,000원은 60분 대여라 아이가 두세 바퀴 타고 지겨워하기 전에 가족썰매로 바꿔 타기 좋다.</p>
+</div>
+
+<h2>5. 피겨스케이트&#183;봅슬레이&#183;스노우 펀파크 &#8212; 나이와 키에서 갈린다</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v">피겨스케이트&#183;봅슬레이 09:00~18:00(접수 09:00~17:00). 스노우 펀파크 09:00~18:00</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">피겨스케이트 &#8212; 출렁다리 상류(매표소 화천갤러리 아래). 봅슬레이 &#8212; 얼곰이성 옆 산천어 타워. 스노우 펀파크 &#8212; 배머리교 하단 맨손잡기장 부근</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">피겨스케이트 &#8212; 7세 미만 어린이는 보호자 동반 시 체험 가능, 스케이트 190~280mm, 안전모 필수. 봅슬레이 &#8212; 키 130cm 미만 이용 제한(보호자 동행 이용 불가). 스노우 펀파크 &#8212; 자율 참여</span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v">피겨스케이트 5,000원(3,000원 환급)&#183;1인 60분. 봅슬레이 5,000원(3,000원 환급)&#183;1대 3회. 스노우 펀파크 무료</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v">현장 매표&#183;발권</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">재단법인 나라 1688-3005</span></div>
+</div>
+
+<p>피겨스케이트장은 3,200&#13217;로, 스케이트(190~280mm)와 안전모를 빌려 1인 60분 탄다. 7세 미만 어린이는 보호자 동반 시 체험할 수 있어 6살도 빙판에 오를 수 있다. 봅슬레이는 산천어 타워에서 축제장까지 이어지는 눈 트랙을 전용 매트로 내려오는 시설이고, 1대당 3회 5,000원이다. 키 130cm 미만은 이용할 수 없고 보호자 동행도 안 된다.</p>
+
+<p>스노우 펀파크는 약 2,000&#13217;로, 눈사람 제작 틀을 이용한 눈사람&#183;미니 이글루 만들기와 눈조각&#183;조형물 눈놀이 동선이 무료로 열린다. 얼음 볼링(공식 명칭 파크골프 체험)은 출렁다리 상류에서 09:00~17:00(접수 09:00~16:00) 무료로 운영하고, 어린이와 미성년자는 반드시 보호자와 함께 이용해야 한다. 놀이기구촌은 겨울문화촌 앞 빙판에서 09:00~18:00(접수 09:00~17:00) 현장 접수로 운영한다.</p>
+
+<h3>확인 포인트 &#8212; 피겨스케이트 동반 보호자도 표를 낸다</h3>
+<p>피겨스케이트 페이지는 &#8220;7세 미만 어린이는 보호자 동반 시 체험 가능&#8221;이라고 적으면서 체험료는 1인 60분 5,000원으로 안내한다. 동반 보호자를 무료로 한다는 문구가 없어, 빙판에 함께 오르는 보호자도 5,000원을 낸다고 계산해 두는 게 안전하다. 놀이기구촌의 체험료는 공식 페이지에 없어 확인이 필요하다.</p>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>6살이 겨울 놀이 가운데 가장 오래 버티는 건 피겨스케이트다. 60분 한 타임이고 보호자 동반이 가능해 6살 옆에 붙어 있을 수 있다. 봅슬레이는 키 130cm 미만이면 안 되고 보호자 동행도 안 되니 6살이면 대개 빠진다고 먼저 계산해 둔다. 스노우 펀파크는 무료라 옷이 젖어도 부담이 없어 대기 시간을 채우기 좋다.</p>
+</div>
+
+<h2>6. 돈이 안 드는 것 &#8212; 겨울문화촌&#183;산타우체국&#183;선등거리</h2>
+
+<p>겨울문화촌은 눈썰매장 상류(배머리교 아래)에서 09:00~18:00 운영한다. 마시멜로&#183;뻥튀기&#183;쫀드기 같은 겨울 간식체험과 보드게임, 다루마오토시, 만화방, 오락실, 대형빙고, 윷놀이 같은 세계 놀이문화존이 있다. 당일 현장 접수로 이용한다. 산타우체국 대한민국 본점은 정보산업고등학교 앞(화천군 화천읍 산수화로 10)에서 09:00~18:00 열고, 핀란드 산타마을에서 답장이 오는 산타우편, 기념품 판매, 종이공예&#183;목편공예&#183;쿠키체험을 운영한다. 문의는 033-442-9400이다.</p>
+
+<p>선등거리는 매일 18:00~23:00 점등하고 자율관람이다. 주요 경관 연출구간은 화천국민문화체육센터에서 화천대교 오거리까지 약 370m이고, 산천어 한지등과 LED등, 레이저&#183;고보 조명이 물결과 산천어 유영을 연출한다. 축제 기간 토요일 밤에는 선등거리가 차 없는 거리로 바뀐다. 설레임 동심 놀이터는 1월 9일~31일 09:00~20:00, 화천문화예술회관 옆 물레방아공원(상승로 95)에서 포대 눈썰매 체험, 눈사람 만들기, 소망나무 소원메시지, 눈조각 포토존을 운영한다. 문의는 033-440-2166이다.</p>
+
+<p>추위를 피할 곳도 있다. 몸녹임/유아쉼터는 07:00~18:00, 현장 1 접수처 옆과 예약접수처 옆에서 운영하고 유모차&#183;휠체어 대여와 수유실을 제공한다. 종합안내센터는 청소년수련관 중앙계단 오른쪽에서 24시간 열고, 미아 발생 신고와 분실물, 숙박 안내를 맡는다.</p>
+
+<h3>확인 포인트 &#8212; 무료로 적은 시설의 체험 요금은 공지에 없다</h3>
+<p>겨울문화촌의 간식체험과 산타우체국의 종이공예&#183;쿠키체험, 설레임 동심 놀이터의 체험은 공식 페이지에 요금이 적혀 있지 않다. 무료라고 단정하지 않고 현장에서 확인한다. 스노우 펀파크와 얼음 볼링, 선등거리는 무료 또는 자율관람으로 안내돼 있다.</p>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>6살이면 산타우체국의 종이공예&#183;쿠키체험과 선등거리 야간 산책이 하루 마무리로 좋다. 얼음낚시가 18시에 끝나고 선등거리 점등이 18시라 시간이 딱 맞물린다. 다만 점등은 밤 11시까지라, 6살이면 30분~1시간만 보고 숙소로 들어가는 게 현실적이다.</p>
+</div>
+
+<h2>7. 잡은 산천어 먹기 &#8212; 구이터&#183;회센터 1마리 3,000원</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v">축제기간 상설 09:00~18:00</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">산천어 구이터 3개소(현장 낚시터 2, 예약 낚시터 1). 회센터는 현장 낚시터 양쪽과 예약 낚시터</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">잡은 산천어. 별도 판매는 하지 않음</span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v">1마리 3,000원(상품권 제공 없음)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v">현장</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">재단법인 나라 1688-3005</span></div>
+</div>
+
+<p>구이터는 잡은 산천어를 쿠킹호일로 싸서 초대형 구이통에 넣고 15~20분 기다리는 방식이다. 개별 석쇠나 번개탄을 살 필요가 없다. 회센터는 잡은 산천어를 가져가면 10분 정도 뒤 회로 받는다. 산천어 크기가 비슷해도 회로 떠지는 양은 다를 수 있고, 잔가시가 있을 수 있다. 산천어는 유료입장객 1인당 4마리까지 낚시터 밖으로 가져갈 수 있다.</p>
+
+<h3>확인 포인트 &#8212; 미취학 무료 아이도 산천어 4마리를 가져올 수 있는지</h3>
+<p>공식 안내는 &#8220;산천어는 유료입장객 1인당 4마리까지 반출이 허용됩니다&#8221;라고만 적는다. 무료로 입장한 미취학 아동의 몫이 따로 있는지는 공지에 없어 접수처에서 확인해야 한다. 구이터 이용료는 잡은 마리 수대로 1마리 3,000원이 붙고 상품권 환급이 없다.</p>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>6살이 잡은 산천어를 바로 구워 먹이면 체험의 마무리가 된다. 다만 구이터 1마리 3,000원에 상품권 환급이 없어 두 마리면 현금 6,000원이 더 든다. 회는 잔가시가 있어 6살에게는 잘 구운 구이에서 가시를 발라 주는 쪽이 안전하다.</p>
+</div>
+
+<h2>하루 지출 계산 &#8212; 4인 가족으로 돌려 보면 61,000원</h2>
+
+<p>결제할 때는 금액이 크게 보이지만 돌려받는 상품권&#183;교환권이 그만큼 커진다. 아래는 어른 2명, 초등 1명, 미취학 1명(4인 가족)이 하루에 예약 얼음낚시, 실내얼음조각광장, 눈썰매 2대, 얼음썰매 1대, 피겨스케이트 3인, 구이터 3마리를 했을 때의 계산이다. 상품권과 교환권은 화천 안에서 다 쓴다고 가정했다.</p>
+
+<div class="cl-table-wrap">
+<table>
+<thead><tr><th>항목</th><th>인원</th><th>결제</th><th>환급(상품권&#183;교환권)</th><th>실부담</th></tr></thead>
+<tbody>
+<tr><td>예약 얼음낚시</td><td>일반 2 + 초등 우대 1 (미취학 무료)</td><td>70,000원</td><td>45,000원</td><td>25,000원</td></tr>
+<tr><td>실내얼음조각광장</td><td>일반 2 + 우대 1 (미취학 무료)</td><td>42,000원</td><td>30,000원</td><td>12,000원</td></tr>
+<tr><td>눈썰매 2대</td><td>초등 1 + 미취학 1</td><td>10,000원</td><td>6,000원</td><td>4,000원</td></tr>
+<tr><td>얼음썰매 1~2인용 1대</td><td>60분 대여</td><td>10,000원</td><td>5,000원</td><td>5,000원</td></tr>
+<tr><td>피겨스케이트</td><td>아이 2 + 보호자 1</td><td>15,000원</td><td>9,000원</td><td>6,000원</td></tr>
+<tr><td>구이터</td><td>산천어 3마리</td><td>9,000원</td><td>0원</td><td>9,000원</td></tr>
+<tr><td><strong>합계</strong></td><td></td><td><strong>156,000원</strong></td><td><strong>95,000원</strong></td><td><strong>61,000원</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<p>어른 둘과 6살, 3인 가족이 같은 순서로(피겨스케이트는 6살과 보호자 1인, 구이터는 두 마리) 돌면 결제 106,000원, 환급 62,000원, 실부담 44,000원이다. 주말에 위라리 둔치 주차장을 이용하면 얼음조각광장&#183;얼음썰매&#183;눈썰매&#183;봅슬레이&#183;피겨스케이트 가운데 1인 1매 무료권이 나와 이 계산에서 더 줄어든다. 반대로 화천에서 상품권을 쓸 일이 없으면 실부담은 결제액 그대로다.</p>
+
+<h2>가는 길&#183;주차&#183;셔틀 &#8212; 내부 셔틀은 무료, 주말엔 위라리 둔치 무료권</h2>
+
+<p>네비게이션에는 &#8216;화천 산천어축제&#8217; 또는 &#8216;화천군청&#8217;을 찍고, 주소는 강원특별자치도 화천군 화천읍 산천어길 137이다. 축제 기간에는 축제장 주변 도로 일부가 일방통행으로 운영된다. 임시 주차장은 청소년수련관(산천어길 79), 화천갤러리(산천어길 91), (재)나라(산천어길 137), 정보산업고등학교(상승로 69), 제2터널 앞, 위라리 둔치(하남면 위라리 509-2) 등 9곳 안팎이고, 캠핑카&#183;카라반 전용 주차장은 제3터널 둔치(하리 53-11)다. 제일교회 주차장은 일요일에 쓸 수 없다.</p>
+
+<p>축제장 안에서는 전기 셔틀 4대(11인승)가 무료로 다닌다. 평일 08:30~18:00, 휴일 07:30~18:00에 내부셔틀 부스 앞에서 재단법인 나라 앞 계단, 맨손잡기장, 눈썰매장 앞까지 간다. 주말에는 외부 셔틀(25인승)이 09:00~18:00, 20분 간격으로 화천체육관&#8594;청소년수련관&#8594;화천실버복지센터&#8594;구 헌병대&#8594;정보산업고&#8594;시외버스터미널&#8594;배수펌프장&#8594;화천체육관 순으로 돈다. 대중교통은 동서울 버스터미널에서 화천행이 06:45(첫차)~18:10(막차), 2시간 55분, 일반 14,400원(중고생 11,500원, 아동 7,200원)이다. 춘천 버스터미널에서는 07:00~21:00, 30분~1시간 간격으로 5,800원(아동 2,900원)이다. ITX청춘으로 청량리에서 춘천까지 약 1시간(9,600원), 용산에서 춘천까지 1시간 15분(9,800원) 걸리고, 거기서 화천행 시외버스로 갈아탄다.</p>
+
+<h3>확인 포인트 &#8212; 주차요금은 공지에 없고, 주말 무료권은 교환 절차가 있다</h3>
+<p>공식 주차장 페이지에 주차요금은 적혀 있지 않아 미확인이다. 주말 위라리 둔치 주차장 무료권은 축제 기간 토&#183;일 위라리 둔치 주차장 이용객만 받는다. 차량번호와 날짜를 적은 &#8216;무료이용 교환권&#8217;을 발급받아 종합안내센터에서 &#8216;무료 이용권&#8217;으로 바꿔야 하고, 얼음조각광장&#183;얼음썰매&#183;눈썰매&#183;봅슬레이&#183;피겨스케이트 다섯 가운데 1인 1매다. 셔틀 운행 시간은 현장 상황에 따라 바뀔 수 있다.</p>
+
+<h2>준비물 &#8212; 얼음 위에서 6살이 버티는 두 시간</h2>
+
+<p>얼음낚시 준비물은 공식 안내에 낚시도구(견지대 또는 소형 릴대), 미끼, 의자, 얼음끌대로 적혀 있다. 얼음끌대는 현장에 비치돼 있고, 산천어를 담을 채집봉투는 운영부스에서 받는다. 미끼는 생미끼가 금지돼 웜&#183;메탈 같은 인조미끼를 쓰고, 친환경 낚시도구 인증 제품만 쓸 수 있다. 낚싯대를 현장에서 빌릴 수 있는지는 공지에 없어 미확인이다.</p>
+
+<p>낚시터에는 음식물을 반입할 수 없고, 아이스박스&#183;쿨러&#183;스티로폼&#183;종이박스&#183;살림통도 가져갈 수 없다. 시야를 가리는 바람막이&#183;텐트와 화기(난로, 가스레인지 등)도 금지다. 낚시터 전 지역이 금연이고 반려동물은 출입할 수 없다. 6살에게는 방한장갑, 핫팩, 방수부츠, 두꺼운 양말, 모자, 목도리와 여분 장갑을 챙긴다. 추위에 지치면 몸녹임&#183;유아쉼터(07:00~18:00)에서 쉬면 된다.</p>
+
+<h2>우리 집 기준으로 고르면 &#8212; 6살, 하루 동선으로</h2>
+
+<p>6살, 겨울방학에 하루를 통째로 내주고 강원까지 갈 수 있는 집이라면 순서는 이렇다.</p>
+
+<ol>
+<li><strong>예약 얼음낚시.</strong> 6살은 무료, 어른은 실부담 10,000원이고 강원까지 온 목적 자체다. 오전에 끝내면 하루가 길어진다.</li>
+<li><strong>실내얼음조각광장.</strong> 추위와 바람을 피하면서 6살이 오래 머무는 시설이다. 미취학 무료, 어른 15,000원(10,000원 환급).</li>
+<li><strong>눈썰매&#183;얼음썰매.</strong> 5,000원(3,000원 환급)으로 부담이 적다. 눈썰매는 6살 혼자 타야 한다는 점만 확인한다.</li>
+<li><strong>피겨스케이트.</strong> 7세 미만 보호자 동반 가능, 60분 5,000원(3,000원 환급).</li>
+<li><strong>스노우 펀파크&#183;겨울문화촌.</strong> 무료로 대기 시간을 채운다.</li>
+<li><strong>산타우체국&#183;선등거리.</strong> 18시 이후 마무리 동선. 6살이면 30분~1시간이 적당하다.</li>
+</ol>
+
+<p>6살 기준으로 이번 글에서 뺀 것도 있다. 맨손잡기는 &#8220;안전을 위해 14세 이상만 참가 가능&#8221;이라 빠졌고, 봅슬레이는 키 130cm 미만 이용 제한에 보호자 동행도 안 되며, 하늘가르기는 몸무게 30kg 이상~100kg 이하에 미취학 아동 단독 이용이 불가하다. 쇼핑과 먹거리터는 이번 글의 범위가 아니라 다루지 않았다.</p>
+
+<h2>신청 전에 체크할 것</h2>
+
+<p>결제 버튼을 누르기 전에 우리 집이 확인하는 순서다.</p>
+
+<ul class="cl-checklist">
+<li><strong>공지 재확인:</strong> 축제 공식 누리집 공지사항에서 예매 시각과 개막 일정이 바뀌지 않았는지 본다. 1월 1일 기준 새 일정 변경 공지는 없다.</li>
+<li><strong>2TM 가입&#183;로그인:</strong> 우리은행 투더문(2tm.co.kr) 회원가입과 로그인을 예매 전에 끝낸다.</li>
+<li><strong>미취학 아이 표:</strong> 6살은 예매하지 않아도 되고 무료다. 어른 몫만 예매한다.</li>
+<li><strong>우대 증명서:</strong> 초등(2027년 1월 기준 재학생)&#183;다자녀&#183;만 65세 이상 등 우대는 증명서가 있어야 하고 중복 적용이 안 된다.</li>
+<li><strong>취소 마감 시각:</strong> 2TM 예매 화면의 취소 마감 시각을 확인하고 캡처해 둔다. 지나면 환불되지 않는다.</li>
+<li><strong>당일 본인 확인:</strong> 표는 이용 당일 예매자 본인이 예약접수처에 가서 받는다. 일행 몫을 대신 예매했다면 그 사람도 함께 간다.</li>
+<li><strong>주말은 예약으로:</strong> 현장 접수는 주말 오전에 마감되는 날이 많다.</li>
+<li><strong>상품권 사용처:</strong> 화천사랑상품권은 화천 관내에서만 쓰고, 하나로마트 등 일부 매장에서는 쓸 수 없다.</li>
+<li><strong>눈썰매 동반 기준:</strong> 보호자 동반 탑승이 안 되니 6살이 혼자 타도 되는지 현장에서 확인한다.</li>
+<li><strong>반입 금지 물품:</strong> 음식물, 아이스박스, 텐트, 난로를 챙겼다면 차에 둔다.</li>
+<li><strong>방한:</strong> 방수부츠, 핫팩, 여분 장갑, 두꺼운 양말을 챙긴다.</li>
+<li><strong>일정 변경 시:</strong> 결빙으로 개막이나 운영이 바뀌면 환불 안내가 따로 나오는지 공지사항을 본다.</li>
+</ul>
+
+<h2>자주 묻는 질문</h2>
+
+<div class="cl-faq">
+<p class="cl-faq-q"><span class="q">Q.</span>어떤 자료로 확인했나요?</p>
+<p class="cl-faq-a">6살 아이 부모 시선으로, 2026년 12월 31일 기준으로 화천 산천어축제 공식 누리집과 공지사항, 우리은행 2TM 예매 안내, 한국관광공사 대한민국 구석구석, 화천군&#183;재단법인 나라 관련 보도를 겹쳐 확인해 정리했다. 한줄평은 6살 아이를 키우는 부모 시선의 판단이다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>예매는 언제 열렸나요?</p>
+<p class="cl-faq-a">2026년 12월 31일(목) 오후 3시, 우리은행 투더문(2TM, 2tm.co.kr) 홈페이지와 앱에서 열렸다. 시스템 준비 상황과 운영 여건에 따라 바뀔 수 있다고 공지에 적혀 있으니, 잔여석은 2TM에서 확인한다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>6살 표도 사야 하나요?</p>
+<p class="cl-faq-a">아니다. 초등학생 미만(미취학)은 보호자와 함께 가면 무료이고, 12월 21일 공지에 &#8220;미취학 아동은 예매하지 않으셔도 됩니다&#8221;라고 적혀 있다. 다만 미취학 아동에게는 상품권과 교환권이 지급되지 않는다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>얼음낚시 실제 부담은 얼마인가요?</p>
+<p class="cl-faq-a">일반은 25,000원을 내고 농특산물 교환권과 화천사랑상품권을 합쳐 15,000원 상당을 돌려받는다. 화천에서 다 쓰면 실부담은 10,000원이다. 우대는 20,000원에 같은 15,000원 상당을 돌려받는다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>예약을 못 하면 얼음낚시를 못 하나요?</p>
+<p class="cl-faq-a">아니다. 예약 낚시터에 남은 잔여석을 당일 현장에서 팔고, 하류의 현장 낚시터도 선착순으로 받는다. 다만 주말에는 현장 접수가 오전에 마감되는 경우가 많다고 공식 안내에 적혀 있다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>밤낚시는 몇 시인가요?</p>
+<p class="cl-faq-a">19:00~21:00이고 접수는 18:30~20:00까지 제2현장접수 얼음낚시터에서 한다. 일반 참가자는 25,000원(우대 20,000원)에 화천사랑상품권 15,000원을 받는다. 미취학은 무료다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>얼음이 얼지 않으면 축제가 열리나요?</p>
+<p class="cl-faq-a">12월 21일 공지는 기상 및 결빙 여건에 따라 축제 일정이 조정될 수 있다고 알렸다. 12월 29일 보도에서는 화천군이 얼음 두께 20cm를 목표로 개막 여부를 정하고, 부족하면 일주일가량 연기하는 방안도 검토한다고 전했다. 바뀐 내용은 공식 누리집 공지사항에 올라온다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>화천에서 숙박하면 낚시가 공짜인가요?</p>
+<p class="cl-faq-a">다 무료는 아니다. 화천군 밖에서 온 사람이 화천군 관내 등록 숙박업소를 이용하고 영수증이나 확인증을 내면 숙박 금액에 따라 얼음낚시 이용권을 1~3매 받는다. 평일에는 주간이나 야간 중 하나, 주말에는 밤낚시에만 쓸 수 있고 상품권은 없다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>맨손잡기도 6살이 할 수 있나요?</p>
+<p class="cl-faq-a">아니다. 공식 맨손잡기 페이지와 체험료 페이지에 &#8220;안전을 위해 14세 이상만 참가 가능&#8221;이라고 적혀 있다. 6살은 참가할 수 없다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>6살이 무료로 들어갈 수 있는 곳은 어디인가요?</p>
+<p class="cl-faq-a">얼음낚시, 실내얼음조각광장, 맨손잡기(14세 이상 제한)가 미취학 무료이고, 스노우 펀파크와 얼음 볼링, 선등거리도 무료 또는 자율관람이다. 무료 시설도 보호자 동반이 조건이다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>이전에 다룬 썰매장 글과 무엇이 다른가요?</p>
+<p class="cl-faq-a"><a href="https://childlog.blogspot.com/2026/12/hwarangdae-sled-2026-2027.html">27편 화랑대 철도공원 썰매장</a>은 서울 노원의 썰매장 하나, <a href="https://childlog.blogspot.com/2026/12/6-6_01441544692.html">28편 겨울 눈썰매장 6곳</a>은 수도권 포함 눈썰매장 비교였다. 이번 글은 강원 화천 축제 하나를 하루 동선으로 다뤘고, 평창 송어축제와 홍천 꽁꽁축제는 뺐다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>개막식은 언제인가요?</p>
+<p class="cl-faq-a">공식 &#8216;축제 여는마당&#8217; 페이지는 1월 9일(토) 18시 얼곰이성 앞 특설무대로, 주요 일정표는 1월 10일(토) 17시 20분 청소년수련관 특설무대로 적어 서로 다르다. 확인이 필요하다.</p>
+</div>
+
+<h2>이 글은 어떻게 만들었나</h2>
+
+<p>2026년 12월 31일 오전에 화천 산천어축제 공식 누리집(재단법인 나라)의 축제개요, 체험료, 예약접수&#183;현장접수 얼음낚시, 밤낚시, 맨손잡기, 실내얼음조각광장, 눈썰매, 세계얼음썰매, 피겨스케이트, 봅슬레이, 스노우 펀파크, 주차장, 셔틀, 찾아오시는 길 페이지와 12월 21일 공지사항을 직접 열어 확인했다. 여기에 우리은행 투더문(2TM)의 예매 상품 안내, 한국관광공사 대한민국 구석구석 축제 정보, 화천군&#183;재단법인 나라 관련 보도(연합뉴스, 뉴스1, 매일경제, 동아일보, 강원일보, 파이낸셜뉴스, 쿠키뉴스, 라이프톡, 경제일보, 아주경제 등)를 겹쳐 봤다.</p>
+
+<p>여러 곳에서 같은 내용이 나오는 항목만 확정으로 적었고, 공지에 없는 항목은 단정하지 않고 &#8216;확인 필요&#8217;로 남겼다. 안내끼리 어긋난 부분은 본문의 확인 포인트에 따로 적었다. 실내얼음조각광장 입장료(공식 15,000원과 초기 기사 5,000원), 밤낚시 시간(공식 19:00~21:00과 일부 목록 18:00~21:00), 주말 개장 시각(공식 08:30과 관광공사 목록 09:00), 선등거리 운영기간, 개막식 날짜&#183;장소가 그 예다.</p>
+
+<p>대표 이미지와 중간 이미지는 이해를 돕기 위한 수채화 일러스트다. 한줄평은 6살 아이를 키우는 부모 기준으로 시간&#183;나이&#183;비용&#183;이동을 따져 쓴 판단이다.</p>
+
+<h2 class="cl-source-title">출처</h2>
+
+<p class="cl-src">&#183; 얼음나라화천 산천어축제 공식 누리집 &#8212; 축제개요: <a href="https://www.narafestival.com/01_icenara/?wr_id=4&amp;lang=ko">https://www.narafestival.com/01_icenara/?wr_id=4&amp;lang=ko</a></p>
+<p class="cl-src">&#183; 공식 체험료 안내: <a href="https://www.narafestival.com/01_icenara/?wr_id=89&amp;lang=ko">https://www.narafestival.com/01_icenara/?wr_id=89&amp;lang=ko</a></p>
+<p class="cl-src">&#183; 예약접수 얼음낚시: <a href="https://www.narafestival.com/01_icenara/?wr_id=15&amp;lang=ko">https://www.narafestival.com/01_icenara/?wr_id=15&amp;lang=ko</a> / 현장접수 얼음낚시: <a href="https://www.narafestival.com/01_icenara/?wr_id=14&amp;lang=ko">?wr_id=14&amp;lang=ko</a></p>
+<p class="cl-src">&#183; 밤(야간)낚시: <a href="https://www.narafestival.com/01_icenara/?wr_id=18&amp;lang=ko">https://www.narafestival.com/01_icenara/?wr_id=18&amp;lang=ko</a> / 맨손잡기: <a href="https://www.narafestival.com/01_icenara/?wr_id=19&amp;lang=ko">?wr_id=19&amp;lang=ko</a></p>
+<p class="cl-src">&#183; 실내얼음조각광장: <a href="https://www.narafestival.com/01_icenara/?wr_id=71&amp;lang=ko">https://www.narafestival.com/01_icenara/?wr_id=71&amp;lang=ko</a></p>
+<p class="cl-src">&#183; 눈썰매: <a href="https://www.narafestival.com/01_icenara/?wr_id=12&amp;lang=ko">?wr_id=12&amp;lang=ko</a> / 세계얼음썰매: <a href="https://www.narafestival.com/01_icenara/?wr_id=25&amp;lang=ko">?wr_id=25&amp;lang=ko</a> / 피겨스케이트: <a href="https://www.narafestival.com/01_icenara/?wr_id=87&amp;lang=ko">?wr_id=87&amp;lang=ko</a> / 봅슬레이: <a href="https://www.narafestival.com/01_icenara/?wr_id=23&amp;lang=ko">?wr_id=23&amp;lang=ko</a></p>
+<p class="cl-src">&#183; 스노우 펀파크: <a href="https://www.narafestival.com/01_icenara/?wr_id=171&amp;lang=ko">?wr_id=171&amp;lang=ko</a> / 얼음 볼링: <a href="https://www.narafestival.com/01_icenara/?wr_id=170&amp;lang=ko">?wr_id=170&amp;lang=ko</a> / 겨울문화촌: <a href="https://www.narafestival.com/01_icenara/?wr_id=32&amp;lang=ko">?wr_id=32&amp;lang=ko</a></p>
+<p class="cl-src">&#183; 산천어 구이터: <a href="https://www.narafestival.com/01_icenara/?wr_id=62&amp;lang=ko">?wr_id=62&amp;lang=ko</a> / 구이터&#183;회센터 안내: <a href="https://www.narafestival.com/01_icenara/?wr_id=21&amp;lang=ko">?wr_id=21&amp;lang=ko</a></p>
+<p class="cl-src">&#183; 주차장&#183;셔틀: <a href="https://www.narafestival.com/01_icenara/?wr_id=151&amp;lang=ko">?wr_id=151&amp;lang=ko</a> / 내부 셔틀 <a href="https://www.narafestival.com/01_icenara/?wr_id=53&amp;lang=ko">?wr_id=53&amp;lang=ko</a> / 주말 셔틀 <a href="https://www.narafestival.com/01_icenara/?wr_id=121&amp;lang=ko">?wr_id=121&amp;lang=ko</a> / 찾아오시는 길 <a href="https://www.narafestival.com/01_icenara/?wr_id=8&amp;lang=ko">?wr_id=8&amp;lang=ko</a></p>
+<p class="cl-src">&#183; 공지사항 &#12300;2027 화천산천어축제 예약 얼음낚시 온라인 예매 일정 및 유의사항 안내&#12301;(2026-12-21): <a href="https://www.narafestival.com/bbs/board.php?site_code=news&amp;bo_table=N000&amp;wr_id=74449">https://www.narafestival.com/bbs/board.php?site_code=news&amp;bo_table=N000&amp;wr_id=74449</a></p>
+<p class="cl-src">&#183; 우리은행 투더문(2TM) &#12300;2027 화천산천어축제 얼음낚시 티켓 예약 오픈&#12301;: <a href="https://2tm.co.kr/home/open-news/781">https://2tm.co.kr/home/open-news/781</a></p>
+<p class="cl-src">&#183; 한국관광공사 대한민국 구석구석 &#12300;얼음나라화천 산천어축제&#12301;(2026-12-15 갱신): <a href="https://korean.visitkorea.or.kr/kfes/detail/fstvlDetail.do?fstvlCntntsId=02a1c2ab-bce7-404a-9c8f-4eb4ac69acb3">https://korean.visitkorea.or.kr/kfes/detail/fstvlDetail.do?fstvlCntntsId=02a1c2ab-bce7-404a-9c8f-4eb4ac69acb3</a></p>
+<p class="cl-src">&#183; 연합뉴스 &#12300;화천산천어축제 입장료 2만5천원&#8230;환급액 1만5천원으로 확대&#12301;(2026-12-14): <a href="https://www.yna.co.kr/view/AKR20261214150500062">https://www.yna.co.kr/view/AKR20261214150500062</a></p>
+<p class="cl-src">&#183; 라이프톡 &#12300;화천 얼음낚시 예매, 12월 31일 오후 3시 예정&#12301;(2026-12-26): <a href="https://lifetalknews.co.kr/news/local/20261226-001/">https://lifetalknews.co.kr/news/local/20261226-001/</a></p>
+<p class="cl-src">&#183; 경제일보 &#12300;1000억원 경제효과 산천어축제&#8230;얼음 부족하면 개막 연기 검토&#12301;(2026-12-29): <a href="https://www.kyungjeilbo.com/view/20261229080655355">https://www.kyungjeilbo.com/view/20261229080655355</a></p>
+<p class="cl-src">&#183; 연합뉴스 &#12300;강원 겨울축제장 수질 &#8216;안전&#183;깨끗&#8217;&#12301;(2026-12-30): <a href="https://www.yna.co.kr/view/AKR20261230039000062">https://www.yna.co.kr/view/AKR20261230039000062</a></p>
+<p class="cl-src">&#183; 강원일보 &#12300;체감온도 -20도 &#8230; 화천천 결빙 &#8216;가속 페달&#8217;&#12301;(2026-12-27): <a href="https://www.kwnews.co.kr/article/20261227500118">https://www.kwnews.co.kr/article/20261227500118</a></p>
+
+<div class="cl-note">
+<p>이 글의 정보는 2026년 12월 31일 공개 확인 기준이며, 주최 측 사정에 따라 일정&#183;대상&#183;비용이 변경될 수 있습니다. 신청&#183;방문 전 반드시 공식 페이지에서 최종 확인하세요.</p>
+<p>&#9654; 이어서 보기: <a href="https://childlog.blogspot.com/2026/12/2026-12-8-6.html">2026년 12월 전국 영유아 체험 8선</a> &#183; <a href="https://childlog.blogspot.com/2026/12/12-7.html">12월 중순부터 연말까지 아직 신청 가능한 전국 영유아 크리스마스 체험 7선</a> &#183; <a href="https://childlog.blogspot.com/2026/12/12-6-6.html">서울형 키즈카페 지점별 12월 프로그램 비교</a> &#183; <a href="https://childlog.blogspot.com/2026/12/6-6-12.html">무료로만 가는 크리스마스&#183;연말 영유아 체험 6선</a> &#183; <a href="https://childlog.blogspot.com/2026/12/6-6.html">6살이 좋아하는 만들기 체험만 모았다</a> &#183; <a href="https://childlog.blogspot.com/2026/12/12-6.html">경기도 육아종합지원센터 12월 프로그램</a> &#183; <a href="https://childlog.blogspot.com/2026/12/6-12-6.html">전국 도서관 크리스마스 프로그램 모음</a> &#183; <a href="https://childlog.blogspot.com/2026/12/12-6-6-12-2427.html">12월 마지막 주 연말 영유아 체험 6곳</a> &#183; <a href="https://childlog.blogspot.com/2026/12/6-6-12-1323.html">예약 없이 당일 현장으로 가는 체험 6곳</a> &#183; <a href="https://childlog.blogspot.com/2026/12/2027-1-6-6.html">2027년 1월 겨울방학 영유아 체험 미리보기</a> &#183; <a href="https://childlog.blogspot.com/2026/12/6-12-1927-6.html">부산&#183;경남 영유아 체험 모음</a> &#183; <a href="https://childlog.blogspot.com/2026/12/6-12-1927-6_0108850212.html">충청&#183;대전 영유아 체험 모음</a> &#183; <a href="https://childlog.blogspot.com/2026/12/6-12-1827-6.html">호남&#183;광주&#183;전북 영유아 체험 모음</a> &#183; <a href="https://childlog.blogspot.com/2026/12/6-12-1927-6_01183134102.html">대구&#183;경북 영유아 체험 모음</a> &#183; <a href="https://childlog.blogspot.com/2026/12/6-12-1927-6_01310252770.html">강원 영유아 체험 모음</a> &#183; <a href="https://childlog.blogspot.com/2026/12/6-12-1926-6.html">제주 겨울 영유아 체험 모음</a> &#183; <a href="https://childlog.blogspot.com/2026/12/6-567-12-20.html">연령별로 나눠 본 영유아 체험 6곳</a> &#183; <a href="https://childlog.blogspot.com/2026/12/6-6-12-21.html">엄마아빠와 함께 만드는 요리 체험 3곳</a> &#183; <a href="https://childlog.blogspot.com/2026/12/6-year-old-first-experience-checklist.html">6살 첫 체험, 신청 전에 챙길 것</a> &#183; <a href="https://childlog.blogspot.com/2026/12/6-6-12-22.html">추운 날 실내 영유아 체험 5곳</a> &#183; <a href="https://childlog.blogspot.com/2026/12/1-6.html">1월 6일 표는 오늘 자정에 열렸다 &#8212; 국립중앙박물관 어린이박물관 예약 날짜 계산법</a> &#183; <a href="https://childlog.blogspot.com/2026/12/blog-post.html">서울형 키즈카페 예약, 화요일 몇 시에 열리는지는 구가 정한다</a> &#183; <a href="https://childlog.blogspot.com/2026/12/1-2.html">장난감도서관 연회비 1만원인 곳과 2만원인 곳, 가입 전에 갈리는 건 지점 이동이다</a> &#183; <a href="https://childlog.blogspot.com/2026/12/6.html">국립어린이과학관은 6살이 공짜인 대신 차를 가져가면 안 되는 곳이다</a> &#183; <a href="https://childlog.blogspot.com/2026/12/6-6_01128488025.html">육아종합지원센터 놀이체험실, 6살도 들어갈 수 있을까? 지역 6곳 나이&#183;회차&#183;이용료 비교</a> &#183; <a href="https://childlog.blogspot.com/2026/12/blog-post_28.html">공공도서관 영유아 프로그램 신청 순서, 공지 뜨는 날부터 대기 확인까지</a> &#183; <a href="https://childlog.blogspot.com/2026/12/hwarangdae-sled-2026-2027.html">화랑대 철도공원 썰매장, 6살이 타는 건 90m가 아니라 30m 어린이 슬라이드다 &#8212; 요금&#183;회차&#183;셔틀 정리</a> &#183; <a href="https://childlog.blogspot.com/2026/12/6-6_01441544692.html">겨울 눈썰매장 6곳, 6살 요금보다 보호자 동반 규칙이 먼저 갈린다</a> &#183; <a href="https://childlog.blogspot.com/2026/12/12.html">백화점 문화센터 겨울학기, 12월 말에 신청하면 늦은 걸까?</a> &#183; <a href="https://childlog.blogspot.com/2026/12/5-6.html">인천부터 대전까지 어린이 과학관 5곳 예약&#183;요금, 6살이 무료인 곳은 한 곳뿐이었다</a> (이 글은 30편입니다)</p>
+</div>
