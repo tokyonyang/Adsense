@@ -1,0 +1,529 @@
+<style>
+body, .post-body, .post-body p, .post-body li, .post-body td, .post-body th,
+.post-body h2, .post-body h3, .post-body div, .post-body span,
+.sidebar-container, .widget, .blog-name {
+font-family: 'Pretendard', 'Pretendard Variable', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+.post-body, .post-body p, .post-body li, .post-body td, .post-body th,
+.post-body h2, .post-body h3, .post-body div {
+word-break: keep-all;
+overflow-wrap: break-word;
+}
+body.item-view .page_body .centered { max-width: 1060px; }
+body.item-view .blog-posts .post-outer-container {
+box-sizing: border-box;
+max-width: 966px;
+margin-left: auto;
+margin-right: auto;
+padding: 38px 48px 44px;
+}
+.post-body { font-size: 16.5px; line-height: 1.85; color: #25303c; }
+.post-body p { margin: 0 0 1.3em; }
+.post-body h2 {
+display: block;
+font-size: 1.3em;
+font-weight: 800;
+line-height: 1.45;
+color: #0f172a;
+letter-spacing: -0.01em;
+margin: 2.5em 0 0.85em;
+padding: 2px 0 2px 14px;
+border-left: 5px solid #2563eb;
+}
+.post-body h2:first-child { margin-top: 0; }
+.post-body h3 {
+font-size: 1.07em;
+font-weight: 700;
+color: #1e293b;
+margin: 1.9em 0 0.6em;
+padding-bottom: 6px;
+border-bottom: 1px solid #e8eef5;
+}
+.post-body strong { color: #111827; font-weight: 700; }
+.post-body a { color: #1d4ed8; text-decoration: none; border-bottom: 1px solid #cddcfa; }.post-body a:hover { border-bottom-color: #1d4ed8; }
+.cl-lead {
+background: #f8fafc;
+border: 1px solid #e6edf5;
+border-radius: 14px;
+padding: 18px 22px;
+margin: 0 0 1.7em;
+}
+.cl-lead p { margin: 0 0 0.75em; }
+.cl-lead p:last-child { margin: 0; }
+.cl-summary {
+background: #fffbeb;
+border: 1px solid #fde68a;
+border-left: 4px solid #d97706;
+border-radius: 12px;
+padding: 16px 20px 14px;
+margin: 0 0 2.2em;
+}
+.cl-summary .cl-summary-t {
+display: block;
+font-weight: 800;
+color: #b45309;
+font-size: 0.92em;
+letter-spacing: 0.02em;
+margin-bottom: 8px;
+}
+.cl-summary ul { margin: 0; padding-left: 1.15em; }
+.cl-summary li { margin: 3px 0; }
+.cl-info {
+background: #f8fafc;
+border: 1px solid #e2e8f0;
+border-radius: 14px;
+padding: 4px 18px;
+margin: 14px 0 24px;
+}
+.cl-info-row {
+display: flex;
+align-items: flex-start;
+gap: 12px;
+padding: 9px 0;
+border-top: 1px dashed #e2e8f0;
+line-height: 1.7;
+}
+.cl-info-row:first-child { border-top: 0; }
+.cl-info-k {
+flex: 0 0 72px;
+color: #64748b;
+font-weight: 700;
+font-size: 0.9em;
+padding-top: 1px;
+}
+.cl-info-v { flex: 1 1 auto; min-width: 0; }
+.cl-tip {
+background: #fff7ed;
+border: 1px solid #fed7aa;
+border-left: 4px solid #d97706;
+border-radius: 12px;
+padding: 14px 18px;
+margin: 18px 0 24px;
+}
+.cl-tip .cl-tip-t {
+display: block;
+font-weight: 800;
+color: #b45309;
+font-size: 0.92em;
+margin-bottom: 6px;
+}
+.cl-tip p { margin: 0 0 0.5em; }.cl-tip p:last-child { margin: 0; }
+.cl-review {
+background: #f2f7ff;
+border: 1px solid #d8e6ff;
+border-left: 4px solid #2563eb;
+border-radius: 12px;
+padding: 14px 18px;
+margin: 18px 0 34px;
+}
+.cl-review .cl-review-t {
+display: block;
+font-weight: 800;
+color: #1d4ed8;
+font-size: 0.92em;
+margin-bottom: 4px;
+}
+.cl-review p { margin: 0; }
+.cl-table-wrap {
+overflow-x: auto;
+-webkit-overflow-scrolling: touch;
+margin: 6px 0 28px;
+border: 1px solid #e2e8f0;
+border-radius: 14px;
+background: #ffffff;
+}
+.post-body .cl-table-wrap table {
+width: 100%;
+min-width: 780px;
+border-collapse: collapse;
+margin: 0;
+font-size: 14.5px;
+line-height: 1.62;
+}
+.post-body table th {
+background: #f8fafc;
+color: #334155;
+font-weight: 700;
+text-align: left;
+padding: 11px 12px;
+border-bottom: 2px solid #e2e8f0;
+border-right: 1px solid #eef2f7;
+vertical-align: middle;
+white-space: nowrap;
+}
+.post-body table td {
+padding: 11px 12px;
+border-top: 1px solid #eef2f7;
+border-right: 1px solid #eef2f7;
+vertical-align: top;
+}
+.post-body table th:last-child,
+.post-body table td:last-child { border-right: 0; }
+.post-body table tbody tr:nth-child(even) { background: #fcfdff; }
+.cl-checklist { list-style: none; margin: 0 0 28px; padding: 0; }
+.cl-checklist li {
+position: relative;
+margin: 0;
+padding: 11px 0 11px 30px;
+border-bottom: 1px dashed #e8edf3;
+list-style: none;
+}
+.cl-checklist li:last-child { border-bottom: 0; }.cl-checklist li:before {
+content: "\2714";
+position: absolute;
+left: 2px;
+top: 12px;
+color: #2563eb;
+font-weight: 800;
+font-size: 0.92em;
+}
+.cl-faq { margin: 0 0 26px; }
+.cl-faq-q { font-weight: 800; color: #1e293b; margin: 20px 0 6px; }
+.cl-faq-q:first-child { margin-top: 0; }
+.cl-faq-q .q { color: #2563eb; margin-right: 6px; }
+.cl-faq-a { color: #475569; margin: 0; padding-left: 1.2em; }
+.cl-source-title { font-size: 1.02em; }
+.cl-src {
+font-size: 0.92em;
+color: #475569;
+line-height: 1.75;
+margin: 0 0 7px;
+padding-left: 1.1em;
+text-indent: -1.1em;
+}
+.cl-src a { word-break: break-all; }
+.cl-note {
+background: #f8fafc;
+border-radius: 12px;
+padding: 14px 18px;
+font-size: 0.9em;
+color: #64748b;
+line-height: 1.72;
+margin: 20px 0 0;
+}
+.cl-figure { margin: 0 0 30px; }
+.cl-figure img {
+display: block;
+width: 100%;
+height: auto;
+border-radius: 16px;
+box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+}
+.cl-figure figcaption {
+font-size: 0.86em;
+color: #94a3b8;
+line-height: 1.6;
+margin-top: 9px;
+text-align: center;
+}
+@media screen and (max-width: 800px) {
+body.item-view .page_body .centered { max-width: none; }
+body.item-view .blog-posts .post-outer-container { padding: 22px 18px 30px; max-width: none; }
+.post-body { font-size: 16px; line-height: 1.8; }
+.post-body h2 { font-size: 1.18em; margin: 2.2em 0 0.7em; padding-left: 11px; border-left-width: 4px; }.cl-info-row { display: block; padding: 10px 0; }
+.cl-info-k { display: block; flex: none; margin-bottom: 2px; }
+.cl-table-wrap { margin-left: -4px; margin-right: -4px; }
+.post-body .cl-table-wrap table { min-width: 660px; font-size: 13.5px; }
+.cl-figure img { border-radius: 12px; }
+}
+.cl-checklist li:before { content: '&#10003;'; }
+</style>
+<style>.cl-table-wrap th,.cl-table-wrap td{word-break:keep-all;}.cl-checklist li:before{content:"" !important;width:10px;height:5px;border-left:2.5px solid #2563eb;border-bottom:2.5px solid #2563eb;transform:rotate(-45deg);font-size:0;top:15px;left:2px;margin-top:1px;}.sidebar-container .widget.Profile,.sidebar_top .widget.Profile{display:none !important;}</style>
+<figure class="cl-figure"><img alt="엄마와 6살 딸이 어린이박물관에서 커다란 배의 키를 돌리며 모형 등대와 바다 전시를 바라보는 수채화 일러스트" src="https://cdn.jsdelivr.net/gh/tokyonyang/Adsense@childlog-31/blog-assets/childlog/childlog-31-hero.jpg"><figcaption>어린이박물관은 무료인 곳일수록 예약 날짜를 먼저 챙겨야 한다. (이미지는 이해를 돕기 위한 일러스트입니다)</figcaption></figure>
+
+<div class="cl-lead">
+<p>어린이박물관을 고를 때 우리 집이 먼저 본 건 표값이 아니었다. 첫째, 예약이 열리는 날을 놓치면 그날 일정 자체가 사라지는지. 둘째, 6살이 회차 시간 안에 지치지 않고 놀 수 있는지. 셋째, 보호자 두 명까지 합친 총액이 얼마인지다. 이 기준으로 서울&#183;인천&#183;전주&#183;김해&#183;용인&#183;고양 여섯 곳을 비교했고, 요금과 예약 수치는 2027년 1월 1일 기준으로 각 기관 공식 안내를 직접 열어 확인했다. 국립중앙박물관 어린이박물관은 <a href="https://childlog.blogspot.com/2026/12/1-6.html">20편</a>에서 예약 날짜 계산법을 따로 다뤘기 때문에 이번 글에서는 뺐고, 과학관 쪽이 궁금하면 <a href="https://childlog.blogspot.com/2026/12/5-6.html">인천부터 대전까지 어린이 과학관 5곳</a> 편을 같이 보면 된다.</p>
+<p>한 가지 먼저 갈라 둔다. 무료인 네 곳(국립민속&#183;국립인천해양&#183;국립전주&#183;국립김해)과 돈을 내는 두 곳(경기도&#183;고양)은 예약 방식이 완전히 다르다. 무료인 곳은 현장 입장이 없거나 잔여석만 받는 반면, 돈을 내는 곳은 회차가 3시간 30분으로 길고 온라인 예매 비중이 높다. 그래서 &#8220;무료니까 더 편하다&#8221;가 아니라, 무료인 곳일수록 예약 달력을 먼저 봐야 한다.</p>
+</div>
+
+<div class="cl-summary">
+<span class="cl-summary-t">3줄 요약</span>
+<ul>
+<li><strong>무료인 네 곳 중 예약 없이 개인이 들어가는 곳은 국립전주박물관 어린이박물관 한 곳뿐이다.</strong> 국립민속&#183;국립인천해양은 현장 입장이 없고, 국립김해는 잔여석만 당일 현장 접수를 받는다. 무료와 예약 없음은 다른 얘기다.</li>
+<li><strong>예약이 열리는 날이 네 갈래로 갈린다.</strong> 국립민속은 매일 오전 9시에 하루씩(14일 전), 국립인천해양은 매월 1일&#183;15일 오전 9시에 2주분, 국립김해는 관람일 30일 전 0시, 고양은 매달 20일 오전 10시다. 경기도는 관람일 7일 전부터 당일까지다.</li>
+<li><strong>돈을 내는 두 곳은 3인 총액이 6,000~15,000원이다.</strong> 경기도어린이박물관은 정가 4,000원이지만 온라인 사전예약(GGC 멤버스)이면 예약자 본인과 동반 5명까지 50%가 붙어 3인 6,000원이고, 고양어린이박물관은 1인 5,000원으로 3인 15,000원(고양시민 30%면 10,500원)이다. 대신 회차가 3시간 30분이다.</li>
+</ul>
+</div>
+
+<h2>한눈에 보기 &#8212; 6곳 요금&#183;예약&#183;회차</h2>
+
+<p>여섯 곳을 어디서, 무엇을, 언제, 6살 기준으로 누구까지, 얼마에, 어떻게 예약하는지 순서로 펼쳐 놓는다. 요금과 회차는 2027년 1월 1일 기준이고, 6살 아이 1명과 성인 보호자 1명을 전제로 적었다.</p>
+
+<div class="cl-table-wrap">
+<table>
+<thead><tr><th>어디</th><th>뭐 하는 데</th><th>언제</th><th>6살 기준</th><th>돈</th><th>예약</th></tr></thead>
+<tbody>
+<tr><td>국립민속박물관 어린이박물관(서울 종로)</td><td>전통 생활문화 체험 전시(상설전시 1&#183;2)</td><td>09:30~16:50, 09:30&#183;11:00&#183;12:30&#183;14:00&#183;15:30 다섯 회차 각 80분. 1/1&#183;설&#183;추석 당일 휴관(매주 월요일 개관)</td><td>어린이 동반 가족(별도 연령 제한 표기 없음). 개인 2~9명, 어린이 1명당 성인 최대 2명, 어린이 4명당 성인 1명 이상</td><td>무료(경복궁 관람은 별도 유료)</td><td>온라인만. 매일 09:00에 14일 전 날짜가 하루씩. 현장&#183;전화 없음</td></tr>
+<tr><td>국립인천해양박물관 어린이박물관(인천 월미도)</td><td>&#8220;꼬마 항해사의 바다 모험&#8221; 체험 전시</td><td>10:10~17:40, 일곱 회차 각 40분(10:10&#183;11:10&#183;13:00&#183;14:00&#183;15:00&#183;16:00&#183;17:00). 월&#183;1/1&#183;설&#183;추석 당일 휴관</td><td>권장 미취학~초등학생. 회차당 50명(어린이&#183;인솔자 포함). 36개월 미만도 인원 포함</td><td>무료(본관 상설전시도 무료)</td><td>온라인만. 매월 1일&#183;15일 09:00에 2주분. 문자 QR로 입장</td></tr>
+<tr><td>국립전주박물관 어린이박물관(전주)</td><td>영유아&#183;초등 체험 전시</td><td>10:00~17:30. 점검 12:00~13:00&#183;15:00~15:30. 1/1&#183;명절 당일&#183;매달 셋째 주 월요일 휴관</td><td>영유아&#183;초등학생(보호자 동반). 단체 10~100명</td><td>무료</td><td>개인은 예약 없이 자유 관람(혼잡 시 제한). 단체만 평일 사전예약</td></tr>
+<tr><td>국립김해박물관 어린이박물관(김해)</td><td>가야 역사&#183;문화 놀이 전시</td><td>10:00~17:50, 일곱 회차 각 50분(12:00~13:00 준비시간). 월&#183;1/1&#183;설&#183;추석 당일 휴관</td><td>6~10세 주 대상, 보호자 동반. 회차당 60명(보호자&#183;인솔자 포함)</td><td>무료(본관 상설전시도 무료)</td><td>온라인 30일 전 00:00~전날. 잔여석만 당일 현장</td></tr>
+<tr><td>경기도어린이박물관(용인)</td><td>어린이 체험 전시(&#8220;두 개의 DMZ&#8221;, 튼튼놀이터 등)</td><td>1회 10:00~13:30 / 2회 14:00~17:30. 회차 종료 1시간 전 입장 마감, 재입장 불가. 월(공휴일이면 다음 평일)&#183;1/1&#183;설&#183;추석 당일 휴관</td><td>초등 6학년 이하 어린이 보호자 동반. 12개월 미만 무료</td><td>개인 4,000원, 단체 2,000원. 온라인 사전예약(GGC 멤버스) 50%</td><td>온라인 80%&#183;현장 20%. 관람일 7일 전~당일, 1인 1회 최대 6명</td></tr>
+<tr><td>고양어린이박물관(고양 화정)</td><td>어린이 체험 전시</td><td>1회 10:00~13:30 / 2회 14:00~17:30(13:30~14:00 정비&#183;소독). 회차 내 재입장 가능. 월(공휴일이면 다음날)&#183;1/1&#183;설&#183;추석 당일 휴관</td><td>만 18세 이하 미성년자는 성인 보호자 동반. 36개월 미만 무료. 회차당 750명</td><td>1인 5,000원, 고양시민 30%</td><td>100% 온라인. 매달 20일 10:00에 다음 달분</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>표에서 먼저 갈리는 칸은 예약이다. 무료인 네 곳 가운데 현장에서 바로 들어갈 수 있는 곳은 국립전주 한 곳이고, 국립김해는 잔여석이 있을 때만 현장 접수를 받는다. 돈을 내는 두 곳은 회차가 3시간 30분이라 오전이나 오후 한 타임을 통째로 쓰는 구조다.</p>
+
+<h2>보호자 둘에 6살 하나, 입장료만 더하면</h2>
+
+<p>아이 표값만 보면 0원과 5,000원의 차이로 보이지만, 보호자 표까지 같은 값으로 붙는 곳에서는 총액이 세 배가 된다. 아래는 보호자 2명과 6살 1명, 할인 없이 계산한 값이다.</p>
+
+<div class="cl-table-wrap">
+<table>
+<thead><tr><th>곳</th><th>1인 요금</th><th>3인 합계</th><th>할인이 걸리면</th></tr></thead>
+<tbody>
+<tr><td>국립민속&#183;국립인천해양&#183;국립전주&#183;국립김해</td><td>무료</td><td>0원</td><td>해당 없음</td></tr>
+<tr><td>경기도어린이박물관</td><td>4,000원</td><td>12,000원</td><td>온라인 사전예약(GGC 멤버스)이면 본인+동반 5명 50% → 6,000원. 경기도민 50%는 본인만 → 10,000원. 1월 무료 운영일(2&#183;3&#183;16&#183;17일)은 0원</td></tr>
+<tr><td>고양어린이박물관</td><td>5,000원</td><td>15,000원</td><td>고양시민 30% → 10,500원(증빙 지참). 만 65세 이상 등 무료 대상 별도</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>용인과 고양은 정가대로면 3인 12,000~15,000원이라, 무료 박물관 네 곳과 비교하면 간식값이 아니라 외식 한 끼에 가까운 차이가 난다. 다만 경기도어린이박물관은 온라인으로 예약하면 50%가 붙어 3인 6,000원까지 내려간다. 대신 3시간 30분 회차라 비 오는 날 반나절을 통째로 맡길 수 있고, 무료인 곳의 40~80분 회차와는 체류 시간 자체가 다르다. 짧게 보고 다른 일정과 붙일지, 한 곳에서 반나절을 보낼지가 총액보다 먼저 정할 문제다.</p>
+
+<h2>먼저 알아둘 것 &#8212; 여는 날과 예약 창이 네 갈래로 갈린다</h2>
+
+<p>1월 1일(금)은 여섯 곳 모두 휴관이다. 1월 4일(월)은 국립인천해양&#183;국립김해&#183;경기도&#183;고양이 월요일 휴관이고, 국립민속과 국립전주는 연다. 국립민속 어린이박물관은 매주 월요일이 아니라 1월 1일과 설&#183;추석 당일만 쉬고, 국립전주는 매달 셋째 주 월요일(2027년 1월은 18일)에 쉰다. 경기도어린이박물관의 1월 휴관일은 1월 1일과 4&#183;11&#183;18&#183;25일이다. 월요일이 공휴일이면 국립인천해양은 다음 첫 평일, 경기도는 다음 평일, 고양은 다음 날인 화요일에 쉰다.</p>
+<p>무료 대상 나이도 기관마다 다르다. 국립 네 곳은 관람 자체가 무료라 6살도 표값이 0원이다. 경기도어린이박물관은 12개월 미만, 고양어린이박물관은 36개월 미만이 무료다. 국립김해박물관 어린이박물관은 주 대상이 6~10세라 6살이 딱 맞지만, 5살 동생은 대상 밖이라 체험 가능한 공간을 전날 문의하는 편이 낫다.</p>
+<p>예약 창은 네 갈래다. 국립민속은 매일 오전 9시에 14일 전 날짜가 하루씩, 국립인천해양은 매월 1일&#183;15일 오전 9시에 2주분씩, 국립김해는 관람일 30일 전 0시부터, 고양은 매달 20일 오전 10시부터 다음 달분, 경기도는 관람일 7일 전부터 당일까지다. 예약 없이 개인이 들어갈 수 있는 곳은 국립전주 한 곳이고, 국립김해는 잔여석 현장 접수, 경기도는 표의 20% 현장 판매가 남아 있다. 주차는 국립민속이 박물관 안에 주차장이 없어 경복궁 주차장 같은 외부 유료 주차장을 써야 하고, 고양은 전시관람객 승용차에 한해 최초 3시간 1,000원이다(이후 5분 초과마다 190원).</p>
+
+<h2>1. 국립민속박물관 어린이박물관 &#8212; 매일 9시, 하루씩 열린다</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v">09:30~16:50, 09:30&#183;11:00&#183;12:30&#183;14:00&#183;15:30 다섯 회차, 각 80분(마지막 회차 15:30~16:50)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">서울 종로구 삼청로 37, 국립민속박물관 안(경복궁 뒤편)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">영유아&#183;어린이 동반 가족. 개인 2~9명, 유아&#183;어린이 4명당 성인 1명 이상, 어린이 1명당 성인 최대 2명</span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v">무료(경복궁 관람은 별도 유료)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v">누리집 온라인만. 매일 오전 9시에 2주 안 날짜가 하루씩 열림(관람일 14일 전). 1인 1일 1회, 현장&#183;전화 예약 없음</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">02-3704-3014, 3015</span></div>
+</div>
+
+<p>경복궁 뒤편 국립민속박물관 안쪽에 있어서, 회차 앞뒤로 궁 산책이나 본관 관람을 붙이기 좋은 위치다. 관람 시간은 오전 9시 30분부터 오후 4시 50분까지이고, 80분짜리 회차가 하루 다섯 번 있다. 1회차 09:30~10:50, 2회차 11:00~12:20, 3회차 12:30~13:50, 4회차 14:00~15:20, 5회차 15:30~16:50이다. 회차 하나를 예약하면 그 시간 동안 상설전시 1과 상설전시 2를 모두 볼 수 있다.</p>
+<p>예약 규칙은 여섯 곳 중 가장 촘촘하다. 회차 시작 후 30분 안에 안내데스크에서 예약 확인을 받아야 하고, 30분이 지나면 예약이 자동 취소된다. 비어 있는 자리는 회차 시작 30분 뒤부터 20분 동안만 온라인으로 다시 열린다(1회차라면 10:01~10:20). 예약하고 취소 없이 두 번 불참하면 마지막 불참일부터 60일간 예약이 막히고 이미 잡아 둔 예약도 자동 취소된다. 예약 뒤 인원 추가나 날짜&#183;회차 변경은 안 되니, 가족 인원을 먼저 확정하고 예약한다.</p>
+<p>휴관일은 1월 1일, 설 당일, 추석 당일뿐이라 매주 월요일에도 연다. 1월 4일(월) 일정이 비어 있다면 이곳이 후보다. 박물관 안에서는 음료와 음식 섭취가 안 되고, 주차장이 없어 경복궁 주차장(유료) 같은 외부 주차장을 이용해야 한다. 자녀가 3명 이상인 다자녀 가족은 남는 인원만 예약한 뒤, 현장에서 가족관계증명서나 다둥이 카드를 보여주면 미예약 인원도 함께 들어갈 수 있다.</p>
+
+<h3>확인 포인트 &#8212; 회차 정원은 공식 안내에 숫자가 없다</h3>
+<p>회차별 모집 정원은 공식 안내문에 적혀 있지 않고, 예약 화면에서 날짜를 골라야 잔여 인원이 보인다. 주말과 방학 날짜는 오전 9시 직후에 빠르게 차는 편이라, 원하는 날이 정해졌으면 14일 전 오전 9시 정각에 맞춰 접속한다. 경복궁 관람은 별도 유료이니 궁까지 들어갈 계획이면 입장료를 따로 계산한다.</p>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>80분 회차는 6살이 상설전시 두 곳을 한 바퀴 돌고 마음에 드는 코너에 한 번 더 가는 데 맞는 길이다. 다만 예약이 매일 9시에 하루씩 열리는 방식이라, 원하는 토요일을 잡으려면 14일 전 아침 9시를 달력에 표시해 둬야 한다.</p>
+</div>
+
+<h2>2. 국립인천해양박물관 어린이박물관 &#8212; 1일과 15일 오전 9시가 전부다</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v">매일 10:10~17:40, 일곱 회차 각 40분(10:10&#183;11:10&#183;13:00&#183;14:00&#183;15:00&#183;16:00&#183;17:00, 12시대 회차 없음)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">인천광역시 제물포구 월미로 294, 국립인천해양박물관 1층</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">권장 연령 미취학 아동~초등학생. 회차당 50명(어린이&#183;인솔자 포함). 어린이 4명당 보호자 1명 필수, 36개월 미만도 예약 인원 포함</span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v">무료(본관 상설전시도 무료, 예약 없이 관람)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v">온라인 사전예약만. 매월 1일&#183;15일 오전 9시에 2주분씩 오픈. 문자로 받은 QR코드로 입장, 회차 시작 후 10분 내 미입장 자동 취소</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">032-620-1095, 032-620-1096</span></div>
+</div>
+
+<p>&#8220;꼬마 항해사의 바다 모험&#8221;이라는 주제로, 바람&#183;태양&#183;구름&#183;파도&#183;별 다섯 가지 자연물을 활용한 항해 미션을 체험하는 공간이다. 회차는 40분이고 하루 일곱 번, 첫 회차가 10시 10분, 마지막 회차가 17시에 시작한다. 회차마다 50명(어린이와 인솔자 포함)이라 자리가 넉넉하지 않다.</p>
+<p>본관 상설전시(해양교류사실&#183;해운항만실&#183;해양문화실)는 예약 없이 무료로 볼 수 있어서, 어린이박물관 40분 회차 앞뒤로 본관을 붙이는 동선이 자연스럽다. 예약은 매월 1일과 15일 오전 9시에 2주분씩 열린다. 1월 1일 오전 9시에 1월 15~31일분이 열렸고, 다음 창은 1월 15일 오전 9시(2월 1~14일분)다.</p>
+<p>회차 시작 후 10분 안에 입장하지 않으면 예약이 자동 취소되고 QR코드도 무효가 된다. 그렇게 비어 버린 자리는 회차 시작 10분 뒤부터 10분 동안만 온라인 선착순으로 다시 풀리며, 현장에서 줄을 서는 대기 입장은 없다. 같은 예약자 이름(휴대폰 번호)으로는 당일 중복 예약이 안 된다. 유모차는 어린이박물관 안으로 못 들어가 입구 앞 보관 구역에 두고, 음식물은 반입&#183;섭취할 수 없어 2층 피크닉존을 써야 한다. 장우산&#183;삼각대&#183;셀카봉도 반입이 안 된다. 휴관은 매주 월요일과 1월 1일, 설&#183;추석 당일이고, 월요일이 공휴일이면 그다음 첫 평일이 휴관이다.</p>
+
+<h3>확인 포인트 &#8212; 36개월 미만 동생도 예약 인원에 넣는다</h3>
+<p>36개월 미만 영유아도 예약 인원에 포함된다. 어린이 4명당 보호자 1명이 꼭 함께해야 하고, 단체는 어린이 10명당 인솔자 1명 이상이 필요하다. 미입장으로 생긴 취소표는 현장 대기 없이 온라인으로만 풀리니, 아침 창을 놓쳤다면 회차 시작 10분 뒤를 다시 확인하는 편이 낫다.</p>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>40분은 여섯 곳 중 가장 짧아서, 월미도까지 이동한 시간에 비하면 어린이박물관만 보고 오기엔 아쉽다. 본관 무료 전시를 묶어 반나절로 만들 수 있는 집, 그리고 1일&#183;15일 오전 9시 알람을 맞출 수 있는 집에 맞는다.</p>
+</div>
+
+<h2>3. 국립전주박물관 어린이박물관 &#8212; 개인은 예약이 아예 없다, 대신 점검시간을 피한다</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v">10:00~17:30. 점검시간 12:00~13:00&#183;15:00~15:30에는 전시실 이용 불가(점검 후 재입장 가능)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">전북특별자치도 전주시 완산구 쑥고개로 249, 국립전주박물관</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">영유아 및 초등학생, 보호자 동반. 어린이를 동반하지 않은 성인은 사전 승인 필요</span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v">무료</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v">개인은 예약 없이 자유 관람(전시실 혼잡 시 입구에서 인원 제한). 단체만 누리집 사전예약(학기 중 평일, 10~100명)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">063-220-1035, 1016</span></div>
+</div>
+
+<p>여섯 곳 중 유일하게 예약 달력을 안 봐도 되는 곳이다. 개인은 예약 없이 자유롭게 관람하고, 전시실이 혼잡하면 입구에서 인원을 제한할 수 있다. 대신 2026년 10월 1일부터 점검시간이 생겼다. 낮 12시~1시와 오후 3시~3시 30분에는 전시실을 비워야 하니, 10시나 13시에 맞춰 들어가면 관람 시간이 끊기지 않는다.</p>
+<p>휴관일은 1월 1일, 명절 당일, 그리고 매달 셋째 주 월요일이다. 2027년 1월 셋째 주 월요일은 18일이라, 1월 4일&#183;11일&#183;25일(월)은 본관과 함께 어린이박물관도 연다. 다만 시설 점검 같은 임시휴관이 붙을 수 있어 출발 전에 공지사항을 확인하는 게 안전하다.</p>
+<p>단체는 평일만 사전예약을 받고 현장 접수는 없다. 2026년 11월 1일부터 회차가 7회에서 6회로 줄고 인원이 80명에서 100명으로 늘었다. 회차는 10:00, 11:00, 13:00, 14:00, 15:30, 16:30 시작이고 각 60분이다. 단체 예약은 관람일 60일 전 0시부터 열리고, 취소는 일주일 전까지 가능하다.</p>
+
+<h3>확인 포인트 &#8212; 매주 월요일이 아니라 매달 셋째 주 월요일이 휴관이다</h3>
+<p>&#8220;월요일에도 여는 곳&#8221;으로만 기억하면 1월 18일(월)에 헛걸음한다. 본관은 2017년부터 매주 월요일에도 개관하지만, 어린이박물관 휴관일은 1월 1일&#183;명절 당일&#183;매달 셋째 주 월요일이다. 또 점검시간과 단체 회차는 2026년 10~11월에 바뀐 새 규칙이라, 유치원이나 학교 단체가 몰리는 평일 오전에는 개인 관람 동선이 겹칠 수 있다.</p>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>회차 제한이 없어 6살이 좋아하는 코너에 오래 머물 수 있고, 지치면 바로 나올 수 있는 게 가장 크다. 대신 점검시간 두 번을 피해서 10시나 13시에 들어가야 관람 시간이 끊기지 않는다.</p>
+</div>
+
+<figure class="cl-figure"><img alt="아빠와 6살 아들이 어린이박물관 한옥 놀이 공간에서 나무 기와를 얹는 수채화 일러스트" src="https://cdn.jsdelivr.net/gh/tokyonyang/Adsense@childlog-31/blog-assets/childlog/childlog-31-mid.jpg"><figcaption>회차가 없는 곳은 아이 속도에 맞춰 머무는 시간이 달라진다. (일러스트)</figcaption></figure>
+
+<h2>4. 국립김해박물관 어린이박물관 &#8212; 30일 전부터 열리고, 6살이 막내가 아니다</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v">10:00~17:50, 일곱 회차 각 50분(10:00&#183;11:00&#183;13:00&#183;14:00&#183;15:00&#183;16:00&#183;17:00 시작). 12:00~13:00 준비시간 미운영. 매시 20분까지 입장 가능</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">경남 김해시 가야의길 190, 국립김해박물관 가야누리(교육관) 1층</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">6~10세 어린이가 주 대상, 보호자와 함께 입장. 회차당 60명(보호자&#183;인솔자 포함)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v">무료(본관 상설전시도 무료)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v">온라인 사전예약은 관람일 30일 전 0시부터 전날까지. 잔여 인원은 당일 현장 접수 가능</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">055-320-6827</span></div>
+</div>
+
+<p>가야 역사와 문화를 놀이로 만나는 공간이라, 대상 연령 하한이 6세로 적힌 여섯 곳 중 유일한 곳이다. 6살이 막내가 아니라 딱 맞는 나이로 들어가는 셈이다. 관람 시간은 오전 10시부터 오후 5시 50분까지이고, 50분짜리 회차가 하루 일곱 번 있다. 낮 12시~1시는 준비시간이라 그 회차는 없다.</p>
+<p>예약은 관람일 30일 전 0시부터 전날까지 온라인으로 받고, 남은 자리는 당일 현장에서 선착순으로 접수한다. 매시 20분까지 입장하지 않으면 예약이 자동 취소되니, 늦을 것 같으면 미리 유선으로 당일 취소를 하는 편이 낫다. 본관 상설전시도 무료라 회차 앞뒤에 붙이기 쉽고, 가야누리 1층에는 어린이박물관과 함께 영상체험실, 수유실, 어린이 인형극장이 있다. 휴관은 매주 월요일과 1월 1일, 설&#183;추석 당일이다.</p>
+
+<h3>확인 포인트 &#8212; 정원은 회당 60명, 마지막 회차는 17시에 시작한다</h3>
+<p>공식 예약 안내는 정원을 회당 60명(보호자&#183;인솔자 포함)으로 적는다. 예전 정리 글에 남은 50명 표기와 섞이기 쉬우니 공식 수치를 기준으로 잡는다. 마지막 회차는 17:00~17:50이라 17시가 넘으면 더 들어갈 수 없다. 6~10세는 주 대상일 뿐 입장 하한이 아니므로, 더 어린 동생과 함께라면 이용 가능한 공간과 보호자 조건을 전날 문의한다.</p>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>주 대상이 6~10세라 전시 난이도가 6살에게 낮지 않고, 50분 회차라 집중력이 떨어지기 전에 끝난다. 예약이 30일 전부터 열려 있어 여행 일정이 정해지는 대로 잡아 둘 수 있는 것도 다른 무료 박물관과 다르다.</p>
+</div>
+
+<h2>5. 경기도어린이박물관 &#8212; 온라인으로 예약하면 반값, 현장 20%가 남는다</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v">1회차 10:00~13:30 / 2회차 14:00~17:30. 각 회차 종료 1시간 전 입장 마감, 재입장 불가</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">경기 용인시 기흥구 상갈로 6</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">어린이와 보호자. 초등학교 6학년 이하 어린이는 보호자 동반 필수. 12개월 미만 무료</span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v">개인 1인 4,000원(성인&#183;청소년&#183;초등&#183;유아 동일), 단체(20인 이상) 2,000원. 온라인 사전예약(GGC 멤버스)이면 본인+동반 5명 50%, 경기도민 50%(본인)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v">온라인 80%&#183;현장 20%. 인터넷 예매는 관람일 7일 전부터 당일까지, 1인 1회 최대 6명. 방문 인원 전원 예매(영유아&#183;무료 대상 포함). 취소는 예매시간 5분 전까지</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">031-270-8600(단체 8636)</span></div>
+</div>
+
+<p>매월 첫째&#183;셋째 주 토&#183;일요일은 무료 운영일이다. 2026년 12월 30일 공지 기준 1월 무료 운영일은 2일(토)&#183;3일(일)&#183;16일(토)&#183;17일(일)이다. 무료 운영일에도 예매는 필요하고, 공지에는 20% 현장발권&#183;80% 인터넷 사전예매라고 적혀 있다. 평소에는 표의 20%를 현장에서 팔기 때문에 온라인 예약을 놓쳐도 개관 시간에 맞춰 가면 가능성이 남지만, 무료 운영일과 주말은 그 비율이 달라질 수 있어 온라인으로 먼저 잡는 편이 안전하다.</p>
+<p>표값은 정가 4,000원인데, 공식 할인정책에 &#8220;GGC 멤버스 사전예약자 본인과 동반 5명 50%&#8221;가 있다. 지지씨멤버스(GGC 멤버스)에서 온라인으로 예약하면 성인&#183;아이 구분 없이 2,000원이 되어 3인 6,000원이다. 경기도민 50%는 예약자 본인에게만 붙어서 3인이면 2,000+4,000+4,000=10,000원이 된다. 감면은 중복 적용되지 않고, 발권할 때 예약 QR 화면과 증빙을 보여줘야 한다.</p>
+<p>방문 인원은 영유아와 무료 대상까지 전원 예매해야 하고, 예약한 시간대에만 입장할 수 있으며 재입장은 안 된다. 예매를 취소하지 않고 오지 않으면 예매 부도일로부터 6개월간 예매가 제한된다. 휴관은 매주 월요일(월요일이 공휴일이면 개관하고 다음 평일에 휴관), 1월 1일, 설&#183;추석 당일이다. 박물관 입장권과 교육 프로그램 예약은 따로 운영된다.</p>
+
+<h3>확인 포인트 &#8212; 온라인 예약 할인과 무료일 예매 비율</h3>
+<p>공식 할인정책의 &#8220;GGC 멤버스 사전예약자 50%(본인&#183;동반 5명)&#8221;는 온라인 예약만으로 표 정가를 절반으로 낮춘다. 다만 예약 화면의 QR과 감면 증빙을 발권 때 제시해야 적용된다. 무료 운영일의 현장 비율은 1월 공지가 &#8220;20% 현장발권, 80% 인터넷 사전예매&#8221;인데, 경기문화재단 누리집의 이용안내는 &#8220;주말은 100% 인터넷(모바일) 예매제&#8221;로 적어 서로 다르다. 무료 운영일에는 현장표를 기대하지 말고 온라인으로 먼저 잡는다.</p>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>3시간 30분 회차라 6살 체력으로는 중간에 쉬는 시간을 넣어야 하고, 오전 회차에 들어가 점심 전에 나오는 동선이 무난하다. 온라인으로 예약하면 3인 6,000원까지 내려가서, 무료 박물관 예약에 실패한 주말의 대안으로 계산이 선다.</p>
+</div>
+
+<h2>6. 고양어린이박물관 &#8212; 다음 달 표가 20일 오전 10시에 한꺼번에 열린다</h2>
+
+<div class="cl-info">
+<div class="cl-info-row"><span class="cl-info-k">일시</span><span class="cl-info-v">1회차 10:00~13:30 / 2회차 14:00~17:30. 13:30~14:00 정비&#183;소독. 회차 내 재입장 가능</span></div>
+<div class="cl-info-row"><span class="cl-info-k">장소</span><span class="cl-info-v">경기 고양시 덕양구 화중로 26(3호선 화정역 2번 출구 도보 10분)</span></div>
+<div class="cl-info-row"><span class="cl-info-k">대상</span><span class="cl-info-v">어린이와 보호자. 만 18세 이하 미성년자는 성인 보호자와 함께 관람. 회차당 750명. 36개월 미만 무료</span></div>
+<div class="cl-info-row"><span class="cl-info-k">비용</span><span class="cl-info-v">1인 5,000원. 고양시민 30%(3,500원), 만 65세 이상&#183;기초생활수급자 등 무료</span></div>
+<div class="cl-info-row"><span class="cl-info-k">예약</span><span class="cl-info-v">100% 온라인 사전예약. 개인은 매달 20일 오전 10시부터 다음 달분. 취소&#183;환불은 회차 시작 30분 전까지</span></div>
+<div class="cl-info-row"><span class="cl-info-k">문의</span><span class="cl-info-v">031-839-0300</span></div>
+</div>
+
+<p>여섯 곳 중 1인 요금이 가장 비싸고, 예약 방식도 가장 앞당겨져 있다. 다음 달 한 달치 표가 매달 20일 오전 10시에 한꺼번에 열린다. 2월 주말에 가려면 1월 20일 오전 10시가 그 창이고, 그 전에는 2월 표를 잡을 수 없다. 반대로 1월 16일(토)분은 2026년 12월 20일 오전 10시에 이미 열려 있다.</p>
+<p>예약은 100% 온라인 사전예약제다. 현장 예매는 온라인 이용이 어려운 경우(외국인&#183;장애인 등)에 한해 안내데스크에서 도와드리는 것으로, 일반 관람객은 온라인으로 잡아야 한다. 만 18세 이하 미성년자는 성인 보호자와 함께 관람해야 하고, 회차마다 750명이 들어간다. 13:30~14:00은 정비&#183;소독 시간이고, 같은 회차 안에서는 다시 들어갈 수 있다.</p>
+<p>휴관은 매주 월요일과 1월 1일, 설&#183;추석 당일이고, 월요일이 법정 공휴일이면 다음 날인 화요일에 쉰다. 할인과 무료 대상은 증빙을 챙겨야 하고, 고양시에 사는 어린이는 보호자 신분증과 별도로 아이의 주민등록등본이 있어야 할인된다. 주차는 전시관람객 승용차에 한해 최초 3시간 1,000원(티켓 제시), 이후 5분 초과마다 190원이다. 주차장 운영 시간은 07:00~22:00이고 자리가 좁아 대중교통이 낫다.</p>
+
+<h3>확인 포인트 &#8212; 현장 예매는 예외이고, 취소는 회차 30분 전까지</h3>
+<p>&#8220;현장에서 표를 살 수 있다&#8221;는 안내는 온라인 이용이 어려운 분에 한한 도움이다. 일반 관람객은 100% 온라인 사전예약제로 보고, 못 가게 되면 회차 시작 30분 전까지 취소한다. 환불은 카드사에 따라 3~5일가량 걸릴 수 있고, 결제한 수단으로만 돌려받는다.</p>
+
+<div class="cl-review">
+<span class="cl-review-t">우리 집 6살 기준 한줄평</span>
+<p>회차가 길어 전시를 다 돌고도 시간이 남는 대신, 3인 15,000원은 여섯 곳 중 가장 비싸다. 고양시민 할인으로 10,500원이 되거나, 화정역에서 걸어 들어오는 일정과 붙일 수 있을 때 순위가 올라간다.</p>
+</div>
+
+<h2>1월 16일(토)에 가려면, 예약은 언제 잡아야 하나</h2>
+
+<p>예약 규칙을 날짜로 바꿔 보면 차이가 더 선명해진다. 2027년 1월 16일 토요일 관람을 기준으로 우리 집이 역산한 표다.</p>
+
+<div class="cl-table-wrap">
+<table>
+<thead><tr><th>곳</th><th>1월 16일 표가 열리는 때</th><th>놓쳤을 때</th></tr></thead>
+<tbody>
+<tr><td>국립민속박물관</td><td>1월 2일(토) 오전 9시</td><td>취소분만 회차 시작 30분 뒤 20분간</td></tr>
+<tr><td>국립인천해양박물관</td><td>1월 1일(금) 오전 9시(1월 15~31일분)</td><td>회차 시작 10분 뒤 10분간 취소표 온라인</td></tr>
+<tr><td>국립전주박물관</td><td>예약 없음</td><td>점검시간(12~13시, 15~15:30)만 피하면 됨</td></tr>
+<tr><td>국립김해박물관</td><td>2026년 12월 17일 0시부터 전날까지</td><td>잔여석 당일 현장 접수</td></tr>
+<tr><td>경기도어린이박물관</td><td>1월 9일(토)부터 당일까지(1월 16일은 무료 운영일)</td><td>현장 표 20% 노리기(무료일은 예매 필요)</td></tr>
+<tr><td>고양어린이박물관</td><td>2026년 12월 20일 오전 10시에 이미 열림</td><td>잔여석 확인뿐, 현장 예매는 예외적</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>달력에 표시할 날은 세 개면 된다. 국립인천해양은 1일과 15일, 고양은 20일, 국립민속은 가려는 날에서 14일을 뺀 날 오전 9시다. 오늘(1월 1일) 오전 9시에 국립인천해양의 1월 15~31일분이 열렸으니 16일을 노린다면 지금이 그 창이다. 국립김해와 경기도는 기간이 길어 일정이 정해지면 바로 잡으면 되고, 국립전주는 표시할 날 자체가 없다. 1월 16일(토)은 경기도어린이박물관의 무료 운영일이기도 하다.</p>
+
+<h2>우리 집 기준으로 고르면 &#8212; 1월, 상황별로</h2>
+
+<p>예약을 최대한 줄이고 싶은지, 6살에게 맞는 대상을 먼저 보는지, 아니면 오래 머물며 총액을 낮추는지에 따라 순서가 달라진다.</p>
+<ul>
+<li><strong>예약 없이 당일 결정을 좋아한다면 국립전주.</strong> 개인 예약이 없고 무료다. 점검시간 12~13시와 15~15:30만 피하면 되고, 매달 셋째 주 월요일만 휴관이다.</li>
+<li><strong>6살이 주 대상인 곳을 원한다면 국립김해.</strong> 6~10세 주 대상, 30일 전 0시부터 예약, 무료다. 여행 일정이 정해지는 대로 잡아 두면 된다.</li>
+<li><strong>토요일 오전 알람에 익숙하고 80분이면 충분하다면 국립민속.</strong> 매일 9시에 14일 전 날짜가 하루씩 열린다. 경복궁 산책을 붙이기 좋다.</li>
+<li><strong>짧고 가볍게 무료로 한 번 더 가고 싶다면 국립인천해양.</strong> 40분 회차라 본관 전시와 묶어 반나절로 만든다. 창이 1일&#183;15일 두 번뿐이다.</li>
+<li><strong>비 오는 날 반나절을 통째로 맡기고 싶다면 경기도.</strong> 3시간 30분 회차, 온라인 예약이면 3인 6,000원. 1월 16일(토)은 무료 운영일이다.</li>
+<li><strong>다음 달 일정을 미리 짜 두는 집이라면 고양.</strong> 20일 오전 10시에 다음 달 표가 한꺼번에 열린다. 고양시민이면 30% 할인이다.</li>
+</ul>
+
+<p>순위를 하나로 줄이면, 예약 부담이 없는 국립전주를 1순위로 두되 6살 눈높이를 맞추려면 국립김해, 총액을 낮추며 오래 머물려면 경기도, 80분 안에 끝내려면 국립민속 순이다. 국립인천해양은 1일&#183;15일 두 번 열리는 창을 맞출 수 있는 집에 맞는다.</p>
+
+<h2>신청 전에 체크할 것</h2>
+
+<ul class="cl-checklist">
+<li>1월 1일(금)은 여섯 곳 모두 휴관이다. 1월 4일(월)은 국립인천해양&#183;국립김해&#183;경기도&#183;고양이 쉬고, 국립민속&#183;국립전주는 연다. 국립전주는 1월 18일(월) 셋째 주 월요일에 쉰다.</li>
+<li>무료인 네 곳 중 예약 없이 들어가는 곳은 국립전주뿐이다. 국립민속&#183;국립인천해양은 현장 입장이 없고, 국립김해는 잔여석만 당일 현장 접수다.</li>
+<li>국립민속은 매일 오전 9시에 14일 전 날짜가 하루씩 열린다. 1월 16일(토)을 보려면 1월 2일(토) 오전 9시다. 1인 1일 1회, 회차 시작 30분 내 미입장 자동 취소, 두 번 불참 시 60일 제한.</li>
+<li>국립인천해양은 매월 1일&#183;15일 오전 9시에 2주분이 열린다. 1월 15~31일분은 1월 1일 9시, 2월 1~14일분은 1월 15일 9시다. 36개월 미만도 인원에 넣고, 어린이 4명당 보호자 1명이 함께한다.</li>
+<li>국립김해는 관람일 30일 전 0시에 열린다. 회차당 60명, 매시 20분까지 입장, 12:00~13:00은 준비시간이다.</li>
+<li>국립전주는 점검시간(12:00~13:00, 15:00~15:30)에 전시실을 비운다. 매달 셋째 주 월요일(2027년 1월 18일)은 휴관.</li>
+<li>경기도는 온라인 예약(GGC 멤버스)이면 예약자 본인과 동반 5명까지 50%다. 발권 때 예약 QR 화면과 감면 증빙을 보여준다.</li>
+<li>경기도 무료 운영일은 1월 2&#183;3&#183;16&#183;17일이다. 무료일에도 예매가 필요하고, 노쇼 시 6개월간 예매가 제한된다.</li>
+<li>고양은 매달 20일 오전 10시에 다음 달 표가 열린다. 취소&#183;환불은 회차 시작 30분 전까지, 할인 증빙은 현장에서 제시한다.</li>
+<li>주차는 국립민속이 박물관 안에 주차장이 없어 경복궁 주차장 같은 외부 유료 주차장을 써야 하고, 고양은 전시관람객 승용차 최초 3시간 1,000원이다.</li>
+<li>1월 1일 기준이니 출발 전에 각 기관 공식 안내에서 휴관일&#183;요금&#183;회차를 다시 확인한다.</li>
+</ul>
+
+<h2>자주 묻는 질문</h2>
+
+<div class="cl-faq">
+<p class="cl-faq-q"><span class="q">Q.</span>어떤 자료로 확인했나요?</p>
+<p class="cl-faq-a">6살 아이 부모 시선으로, 2027년 1월 1일 기준으로 국립민속박물관 어린이박물관&#183;국립인천해양박물관 어린이박물관&#183;국립전주박물관 어린이박물관&#183;국립김해박물관 어린이박물관&#183;경기도어린이박물관&#183;고양어린이박물관의 공식 누리집 관람안내&#183;예약안내&#183;요금&#183;공지를 직접 열어 겹쳐 확인해 정리했다. 한줄평은 6살 아이를 키우는 부모 기준으로 시간&#183;비용&#183;회차를 따져 쓴 판단이다. 안내에 없는 항목은 단정하지 않고 확인 포인트로 남겼다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>무료인 곳은 그냥 가도 되나요?</p>
+<p class="cl-faq-a">여섯 곳 중 개인이 예약 없이 들어가는 곳은 국립전주뿐이다. 국립민속&#183;국립인천해양은 현장 입장이 없고, 국립김해는 잔여석만 현장 접수를 받는다. 무료와 예약 없음은 다른 얘기다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>국립중앙박물관 어린이박물관은 왜 없나요?</p>
+<p class="cl-faq-a">20편에서 예약 날짜 계산법을 따로 다뤘기 때문에 이번 비교에서는 뺐다. 관람일 14일 전 0시에 열리는 방식은 20편에 정리해 뒀다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>6살이 가장 오래 놀 수 있는 곳은 어디인가요?</p>
+<p class="cl-faq-a">체류 시간만 보면 용인과 고양의 3시간 30분 회차가 가장 길다. 다만 6살 체력으로는 중간 휴식이 필요하고, 짧은 회차인 국립민속 80분이나 국립김해 50분은 다른 일정과 붙이기 쉽다. 오래 노는 것과 하루를 잘 쓰는 것은 다르다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>1월에 쉬는 날은 언제인가요?</p>
+<p class="cl-faq-a">1월 1일(금)은 여섯 곳 모두 휴관이다. 1월 4일(월)은 국립인천해양&#183;국립김해&#183;경기도&#183;고양이 쉬고 국립민속&#183;국립전주는 연다. 국립전주는 매달 셋째 주 월요일인 1월 18일(월)에 쉰다. 경기도의 1월 휴관일은 1월 1일과 4&#183;11&#183;18&#183;25일이다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>경기도어린이박물관은 4,000원인가요, 2,000원인가요?</p>
+<p class="cl-faq-a">정가는 1인 4,000원이지만, 공식 할인정책에 GGC 멤버스 사전예약자 본인과 동반 5명까지 50%가 있다. 지지씨멤버스(GGC 멤버스)에서 온라인으로 예약하면 3인 6,000원이다. 경기도민 50%는 예약자 본인만 해당하므로 3인이면 10,000원이다. 감면은 중복되지 않는다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>국립김해 회차 정원이 50명인가요, 60명인가요?</p>
+<p class="cl-faq-a">공식 예약 안내는 회당 60명(보호자&#183;인솔자 포함)이다. 오래된 정리 글에 50명으로 적힌 곳이 있어 섞이기 쉬우니 공식 수치 60명을 기준으로 본다.</p>
+<p class="cl-faq-q"><span class="q">Q.</span>이전 글과 겹치나요?</p>
+<p class="cl-faq-a">국립중앙박물관 어린이박물관은 <a href="https://childlog.blogspot.com/2026/12/1-6.html">20편</a>에서, 국립어린이과학관은 <a href="https://childlog.blogspot.com/2026/12/6.html">23편</a>에서, 지역 어린이 과학관은 <a href="https://childlog.blogspot.com/2026/12/5-6.html">인천부터 대전까지 어린이 과학관 5곳</a>에서, 겨울 눈썰매장은 <a href="https://childlog.blogspot.com/2026/12/6-6_01441544692.html">27편</a>, 화천 산천어축제는 <a href="https://childlog.blogspot.com/2026/12/hwacheon-sancheoneo-2.html">30편</a>에서 따로 다뤘다. 이 글은 전국의 어린이박물관 여섯 곳만 다룬다.</p>
+</div>
+
+<h2>이 글은 어떻게 만들었나</h2>
+
+<p>6살 아이를 키우는 부모 시선으로, 국립민속박물관 어린이박물관&#183;국립인천해양박물관 어린이박물관&#183;국립전주박물관 어린이박물관&#183;국립김해박물관 어린이박물관&#183;경기도어린이박물관&#183;고양어린이박물관의 공식 누리집 관람안내&#183;예약안내&#183;요금&#183;공지를 2027년 1월 1일 직접 열어 겹쳐 확인했다. 여러 곳에서 같은 내용이 나오는 항목만 확정으로 적었고, 안내끼리 어긋나거나 빠진 항목은 확인 포인트에 따로 적었다.</p>
+<p>대표 이미지와 중간 이미지는 이해를 돕기 위한 수채화 일러스트다. 한줄평은 6살 아이를 키우는 부모 기준으로 시간&#183;비용&#183;회차를 따져 쓴 판단이다.</p>
+
+<h2 class="cl-source-title">출처</h2>
+
+<p class="cl-src">&#183; 국립민속박물관 어린이박물관 관람안내: <a href="https://nfm.go.kr/home/subIndex/1186.do?act=intro&amp;schM=child">https://nfm.go.kr/home/subIndex/1186.do?act=intro&amp;schM=child</a></p>
+<p class="cl-src">&#183; 국립민속박물관 어린이박물관 전시관람 예약: <a href="https://www.nfm.go.kr/kids/nfmkid/exhibition/selectReserveView.do">https://www.nfm.go.kr/kids/nfmkid/exhibition/selectReserveView.do</a></p>
+<p class="cl-src">&#183; 국립민속박물관 어린이박물관 찾아오시는 길: <a href="https://www.nfm.go.kr/kids/user/content.do?pageId=PAGE_000000000000008">https://www.nfm.go.kr/kids/user/content.do?pageId=PAGE_000000000000008</a></p>
+<p class="cl-src">&#183; 국립인천해양박물관 어린이박물관 전시&#183;관람안내: <a href="https://www.inmm.or.kr/page/ko/selectPage.do?menuSeq=3577&amp;pageSeq=5603">https://www.inmm.or.kr/page/ko/selectPage.do?menuSeq=3577&amp;pageSeq=5603</a></p>
+<p class="cl-src">&#183; 국립인천해양박물관 시설안내(층별): <a href="https://www.inmm.or.kr/page/ko/selectPage.do?menuSeq=3353&amp;pageSeq=3704">https://www.inmm.or.kr/page/ko/selectPage.do?menuSeq=3353&amp;pageSeq=3704</a></p>
+<p class="cl-src">&#183; 국립전주박물관 어린이박물관 관람안내: <a href="https://jeonju.museum.go.kr/menu.es?mid=a50201000000">https://jeonju.museum.go.kr/menu.es?mid=a50201000000</a></p>
+<p class="cl-src">&#183; 국립전주박물관 어린이박물관 점검시간 신설 및 단체 예약 안내(2026-10-01): <a href="https://jeonju.museum.go.kr/board.es?act=view&amp;bid=0001&amp;list_no=8998&amp;mid=a10105010000">https://jeonju.museum.go.kr/board.es?act=view&amp;bid=0001&amp;list_no=8998&amp;mid=a10105010000</a></p>
+<p class="cl-src">&#183; 국립전주박물관 어린이박물관 단체관람 안내: <a href="https://jeonju.museum.go.kr/menu.es?mid=a50202010000">https://jeonju.museum.go.kr/menu.es?mid=a50202010000</a></p>
+<p class="cl-src">&#183; 국립김해박물관 어린이박물관 예약&#183;관람안내: <a href="https://gimhae.museum.go.kr/kr/html/sub01/010205.html">https://gimhae.museum.go.kr/kr/html/sub01/010205.html</a></p>
+<p class="cl-src">&#183; 국립김해박물관 관람정보(관람시간&#183;휴관일&#183;관람료): <a href="https://gimhae.museum.go.kr/kr/html/sub01/0101.html">https://gimhae.museum.go.kr/kr/html/sub01/0101.html</a></p>
+<p class="cl-src">&#183; 국립김해박물관 시설소개(가야누리): <a href="https://gimhae.museum.go.kr/kr/html/sub06/0603.html">https://gimhae.museum.go.kr/kr/html/sub06/0603.html</a></p>
+<p class="cl-src">&#183; 경기도어린이박물관 관람시간 및 관람료: <a href="https://gcm.ggcf.kr/boards/visit/articles/610">https://gcm.ggcf.kr/boards/visit/articles/610</a></p>
+<p class="cl-src">&#183; 경기도어린이박물관 관람예매: <a href="https://gcm.ggcf.kr/pages/ticketing">https://gcm.ggcf.kr/pages/ticketing</a></p>
+<p class="cl-src">&#183; 경기도어린이박물관 공지, 1월 무료운영일 및 휴관일 안내(2026-12-30): <a href="https://gcm.ggcf.kr/boards/news/articles/958">https://gcm.ggcf.kr/boards/news/articles/958</a></p>
+<p class="cl-src">&#183; 고양어린이박물관 이용안내(회차&#183;휴관일&#183;예약): <a href="https://www.goyangcm.or.kr/home/display/region/content/JSVFN292VTkxTjIrUTd4bWEyNUpyNDV3OE5GdHpIVERHSklzc2NXNkdyVkxZcz0=">https://www.goyangcm.or.kr/home/display/region/content/JSVFN292VTkxTjIrUTd4bWEyNUpyNDV3OE5GdHpIVERHSklzc2NXNkdyVkxZcz0=</a></p>
+<p class="cl-src">&#183; 고양어린이박물관 예매안내(할인&#183;환불&#183;현장예매): <a href="https://www.goyangcm.or.kr/product/ticketguide">https://www.goyangcm.or.kr/product/ticketguide</a></p>
+<p class="cl-src">&#183; 고양어린이박물관 오시는 길(주차): <a href="https://www.goyangcm.or.kr/home/display/region/content/JSVFRmlNcGowN09jZWxyN1BpRjdGekMwR0kxblVDbW9XelYwSW9temN5TDcxdz0=">https://www.goyangcm.or.kr/home/display/region/content/JSVFRmlNcGowN09jZWxyN1BpRjdGekMwR0kxblVDbW9XelYwSW9temN5TDcxdz0=</a></p>
+
+<div class="cl-note">
+<p>이 글의 정보는 2027년 1월 1일 공개 확인 기준이며, 주최 측 사정에 따라 일정&#183;대상&#183;비용이 변경될 수 있습니다. 신청&#183;방문 전 반드시 공식 페이지에서 최종 확인하세요.</p>
+<p>&#9654; 이어서 보기: <a href="https://childlog.blogspot.com/2026/12/2026-12-8-6.html">2026년 12월 전국 영유아 체험 8선</a> &#183; <a href="https://childlog.blogspot.com/2026/12/12-7.html">12월 중순부터 연말까지 아직 신청 가능한 전국 영유아 크리스마스 체험 7선</a> &#183; <a href="https://childlog.blogspot.com/2026/12/12-6-6.html">서울형 키즈카페 지점별 12월 프로그램 비교</a> &#183; <a href="https://childlog.blogspot.com/2026/12/6-6-12.html">무료로만 가는 크리스마스&#183;연말 영유아 체험 6선</a> &#183; <a href="https://childlog.blogspot.com/2026/12/6-6.html">6살이 좋아하는 만들기 체험만 모았다</a> &#183; <a href="https://childlog.blogspot.com/2026/12/12-6.html">경기도 육아종합지원센터 12월 프로그램</a> &#183; <a href="https://childlog.blogspot.com/2026/12/6-12-6.html">전국 도서관 크리스마스 프로그램 모음</a> &#183; <a href="https://childlog.blogspot.com/2026/12/12-6-6-12-2427.html">12월 마지막 주 연말 영유아 체험 6곳</a> &#183; <a href="https://childlog.blogspot.com/2026/12/6-6-12-1323.html">예약 없이 당일 현장으로 가는 체험 6곳</a> &#183; <a href="https://childlog.blogspot.com/2026/12/2027-1-6-6.html">2027년 1월 겨울방학 영유아 체험 미리보기</a> &#183; <a href="https://childlog.blogspot.com/2026/12/6-12-1927-6.html">부산&#183;경남 영유아 체험 모음</a> &#183; <a href="https://childlog.blogspot.com/2026/12/6-12-1927-6_0108850212.html">충청&#183;대전 영유아 체험 모음</a> &#183; <a href="https://childlog.blogspot.com/2026/12/6-12-1827-6.html">호남&#183;광주&#183;전북 영유아 체험 모음</a> &#183; <a href="https://childlog.blogspot.com/2026/12/6-12-1927-6_01183134102.html">대구&#183;경북 영유아 체험 모음</a> &#183; <a href="https://childlog.blogspot.com/2026/12/6-12-1927-6_01310252770.html">강원 영유아 체험 모음</a> &#183; <a href="https://childlog.blogspot.com/2026/12/6-12-1926-6.html">제주 겨울 영유아 체험 모음</a> &#183; <a href="https://childlog.blogspot.com/2026/12/6-567-12-20.html">연령별로 나눠 본 영유아 체험 6곳</a> &#183; <a href="https://childlog.blogspot.com/2026/12/6-6-12-21.html">엄마아빠와 함께 만드는 요리 체험 3곳</a> &#183; <a href="https://childlog.blogspot.com/2026/12/6-year-old-first-experience-checklist.html">6살 첫 체험, 신청 전에 챙길 것</a> &#183; <a href="https://childlog.blogspot.com/2026/12/6-6-12-22.html">추운 날 실내 영유아 체험 5곳</a> &#183; <a href="https://childlog.blogspot.com/2026/12/1-6.html">1월 6일 표는 오늘 자정에 열렸다 &#8212; 국립중앙박물관 어린이박물관 예약 날짜 계산법</a> &#183; <a href="https://childlog.blogspot.com/2026/12/blog-post.html">서울형 키즈카페 예약, 화요일 몇 시에 열리는지는 구가 정한다</a> &#183; <a href="https://childlog.blogspot.com/2026/12/1-2.html">장난감도서관 연회비 1만원인 곳과 2만원인 곳, 가입 전에 갈리는 건 지점 이동이다</a> &#183; <a href="https://childlog.blogspot.com/2026/12/6.html">국립어린이과학관은 6살이 공짜인 대신 차를 가져가면 안 되는 곳이다</a> &#183; <a href="https://childlog.blogspot.com/2026/12/6-6_01128488025.html">육아종합지원센터 놀이체험실, 6살도 들어갈 수 있을까? 지역 6곳 나이&#183;회차&#183;이용료 비교</a> &#183; <a href="https://childlog.blogspot.com/2026/12/blog-post_28.html">공공도서관 영유아 프로그램 신청 순서, 공지 뜨는 날부터 대기 확인까지</a> &#183; <a href="https://childlog.blogspot.com/2026/12/hwarangdae-sled-2026-2027.html">화랑대 철도공원 썰매장, 6살이 타는 건 90m가 아니라 30m 어린이 슬라이드다 &#8212; 요금&#183;회차&#183;셔틀 정리</a> &#183; <a href="https://childlog.blogspot.com/2026/12/6-6_01441544692.html">겨울 눈썰매장 6곳, 6살 요금보다 보호자 동반 규칙이 먼저 갈린다</a> &#183; <a href="https://childlog.blogspot.com/2026/12/12.html">백화점 문화센터 겨울학기, 12월 말에 신청하면 늦은 걸까?</a> &#183; <a href="https://childlog.blogspot.com/2026/12/5-6.html">인천부터 대전까지 어린이 과학관 5곳 예약&#183;요금, 6살이 무료인 곳은 한 곳뿐이었다</a> &#183; <a href="https://childlog.blogspot.com/2026/12/hwacheon-sancheoneo-2.html">화천 산천어축제 얼음낚시, 6살은 공짜지만 맨손잡기는 14세부터다 &#8212; 12월 31일 예매 오픈&#183;요금 정리</a> (이 글은 31편입니다)</p>
+</div>
