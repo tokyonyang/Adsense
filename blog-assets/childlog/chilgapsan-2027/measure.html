@@ -1,0 +1,26 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>measure</title></head>
+<body><div id="status">loading</div>
+<script>
+(async ()=>{
+  try{
+  const html = await (await fetch('live-m-snapshot.html')).text();
+  const out = {};
+  for (const w of [384, 390]) {
+    const f = document.createElement('iframe');
+    f.style.width = w + 'px'; f.style.height = '800px'; f.style.border='0';
+    document.body.appendChild(f);
+    f.srcdoc = html;
+    await new Promise(r => setTimeout(r, 4500));
+    const d = f.contentDocument, win = f.contentWindow;
+    const wraps = [...d.querySelectorAll('.cl-table-wrap')].map(x=>({cw:x.clientWidth,sw:x.scrollWidth}));
+    const over = [...d.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect(); return r.width>0 && r.right > win.innerWidth+1 && !e.closest('.cl-table-wrap');}).slice(0,10).map(e=>e.tagName+'.'+(e.className||'').toString().slice(0,40));
+    const imgs = [...d.querySelectorAll('.cl-figure img')].map(i=>({src:i.src.split('/').pop(),nw:i.naturalWidth,nh:i.naturalHeight,complete:i.complete}));
+    const info = d.querySelector('.cl-info-row');
+    out[w] = { innerW: win.innerWidth, docCW: d.documentElement.clientWidth, docSW: d.documentElement.scrollWidth, bodySW: d.body.scrollWidth, wraps, over, imgs, bodyFont: win.getComputedStyle(d.querySelector('.post-body')).fontSize, infoDisplay: info ? win.getComputedStyle(info).display : null };
+    f.remove();
+  }
+  window.__result = out;
+  document.getElementById('status').textContent = JSON.stringify(out);
+  }catch(e){ document.getElementById('status').textContent = 'ERR '+e.message; }
+})();
+</script></body></html>
